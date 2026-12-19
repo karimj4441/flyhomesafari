@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fly Home Safari — flight booking requests and hotel reservations from Zanzibar to destinations worldwide.">
+  <meta name="theme-color" content="#102b46">
+  <title>Fly Home Safari | Your Journey. Our Priority.</title>
+  <style>
+    :root{--navy:#102b46;--blue:#1e5673;--gold:#d8b56d;--cream:#f7f5ef;--ink:#172a3a;--muted:#647383;--white:#fff;--line:#e5e9ed}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #0b213333}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.04em}.brand-mark{width:42px;height:42px;border:1px solid #d8b56d;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}
+    .brand small{display:block;color:#cbd5de;font-size:10px;letter-spacing:.17em;font-weight:600}
+    nav{display:flex;gap:25px;align-items:center;font-size:14px;color:#e6edf3}nav a:hover{color:var(--gold)}
+    .nav-cta,.btn{background:var(--gold);color:#142b40;padding:12px 18px;border-radius:8px;font-weight:800;display:inline-block;border:0;cursor:pointer}
+    .hero{background:linear-gradient(115deg,#102b46 0%,#174b67 58%,#246a79 100%);color:white;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff22;border-radius:50%;right:-120px;top:-180px;box-shadow:0 0 0 45px #ffffff0a,0 0 0 95px #ffffff08}
+    .hero-inner{padding:82px 0 76px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center;position:relative;z-index:1}
+    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-.045em;margin:16px 0}
+    .hero p{max-width:540px;color:#d9e4eb;font-size:18px}
+    .hero-art{min-height:290px;display:grid;place-items:center;position:relative}
+    .sun{position:absolute;width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,#f1d89c,#d9aa55);right:15%;top:10px;opacity:.95}
+    .orbit{position:absolute;width:330px;height:120px;border:2px solid #ffffff65;border-radius:50%;transform:rotate(-18deg)}
+    .plane{font-size:108px;position:relative;z-index:2;transform:rotate(-12deg);filter:drop-shadow(0 15px 12px #071b2a66)}
+    .island{position:absolute;bottom:5px;width:100%;height:95px;background:linear-gradient(160deg,#1b806f,#0e514e);clip-path:polygon(0 62%,14% 38%,28% 54%,42% 20%,59% 47%,74% 31%,100% 58%,100% 100%,0 100%)}
+    .booking{margin-top:-28px;position:relative;z-index:5}.booking-card{background:white;border-radius:16px;padding:25px;box-shadow:0 15px 45px #132f441a;border:1px solid var(--line)}
+    .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;padding:10px 17px;border-radius:8px;cursor:pointer;font-weight:750;color:var(--muted)}.tab.active{background:var(--navy);border-color:var(--navy);color:white}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:800;color:#425466}.field input,.field select{width:100%;padding:13px 12px;border:1px solid #d9e0e6;border-radius:8px;background:white;color:var(--ink);font:inherit;min-width:0}
+    .field input:focus,.field select:focus{outline:2px solid #d8b56d88;border-color:var(--gold)}
+    .form-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px}.hint{font-size:12px;color:var(--muted)}
+    section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}.section-head h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:10px 0}.section-head p{color:var(--muted)}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{border:1px solid var(--line);border-radius:14px;padding:25px;background:#fff}.service .icon{width:48px;height:48px;border-radius:12px;background:#f4eddd;display:grid;place-items:center;font-size:24px}.service h3{margin:18px 0 7px}.service p{color:var(--muted);font-size:14px;margin:0}
+    .band{background:var(--cream)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:22px;background:white;border-radius:12px;border:1px solid var(--line)}.num{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.12em}.step h3{margin:8px 0}.step p{color:var(--muted);font-size:14px}
+    .contact{background:var(--navy);color:white}.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.contact p{color:#d3dee6}.contact .btn{white-space:nowrap}
+    footer{background:#0b2034;color:#c4d0da;padding:28px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
+    .notice{font-size:12px;color:var(--muted);margin-top:15px}
+    @media(max-width:800px){nav{display:none}.hero-inner{grid-template-columns:1fr;padding:65px 0 55px}.hero-art{min-height:210px}.sun{width:140px;height:140px}.plane{font-size:82px}.grid{grid-template-columns:repeat(2,1fr)}.services,.steps{grid-template-columns:1fr}.contact-inner{display:block}.contact .btn{margin-top:12px}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.booking-card{padding:18px}.form-actions{align-items:flex-start;flex-direction:column}.nav-cta{padding:10px 12px;font-size:12px}.hero p{font-size:16px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home"><span class="brand-mark">✈</span><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
+    <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+    <a class="nav-cta" href="#booking">Plan your trip</a>
+  </div>
+</header>
+<main id="home">
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Travel starts here · Zanzibar, Tanzania</div>
+        <h1>Go further.<br><span style="color:var(--gold)">Feel at home.</span></h1>
+        <p>Flight booking assistance and hotel reservations, with friendly support from Zanzibar for journeys near and far.</p>
+        <a class="btn" href="#booking">Request a booking&nbsp; →</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="orbit"></div><div class="plane">✈</div><div class="island"></div></div>
+    </div>
+  </section>
+
+  <div class="wrap booking" id="booking">
+    <div class="booking-card">
+      <div class="tabs" role="tablist" aria-label="Booking type">
+        <button class="tab active" type="button" data-kind="flight">✈ Flights</button>
+        <button class="tab" type="button" data-kind="hotel">▣ Hotels</button>
+      </div>
+      <form id="bookingForm">
+        <div id="flightFields" class="grid">
+          <div class="field"><label for="trip">TRIP TYPE</label><select id="trip"><option>Return</option><option>One way</option></select></div>
+          <div class="field"><label for="from">FROM</label><input id="from" placeholder="e.g. Zanzibar (ZNZ)" required></div>
+          <div class="field"><label for="to">TO</label><input id="to" placeholder="e.g. Dar es Salaam (DAR)" required></div>
+          <div class="field"><label for="depart">DEPARTURE</label><input id="depart" type="date" required></div>
+          <div class="field" id="returnField"><label for="return">RETURN</label><input id="return" type="date"></div>
+          <div class="field"><label for="passengers">TRAVELLERS</label><select id="passengers"><option>1 adult</option><option>2 adults</option><option>3 adults</option><option>4 adults</option><option>5+ travellers</option></select></div>
+          <div class="field"><label for="cabin">CABIN</label><select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First class</option></select></div>
+        </div>
+        <div id="hotelFields" class="grid" style="display:none">
+          <div class="field"><label for="destination">DESTINATION</label><input id="destination" placeholder="e.g. Stone Town, Zanzibar"></div>
+          <div class="field"><label for="checkin">CHECK-IN</label><input id="checkin" type="date"></div>
+          <div class="field"><label for="checkout">CHECK-OUT</label><input id="checkout" type="date"></div>
+          <div class="field"><label for="guests">GUESTS / ROOMS</label><select id="guests"><option>1 guest, 1 room</option><option>2 guests, 1 room</option><option>2 guests, 2 rooms</option><option>3–4 guests</option><option>5+ guests</option></select></div>
+        </div>
+        <div class="form-actions"><button class="btn" type="submit">Send booking request on WhatsApp →</button><span class="hint">This sends your request to our team. It is not a confirmed booking.</span></div>
+        <p class="notice">Flight prices, hotel availability and final booking confirmations are checked with suppliers before payment.</p>
+      </form>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What we do</div><h2>Your travel, made simpler</h2><p>Tell us where you want to go. Our team will help you check options and arrange the next steps.</p></div>
+      <div class="services">
+        <article class="service"><div class="icon">✈️</div><h3>International flights</h3><p>Request flight options for journeys from Tanzania to destinations around the world.</p></article>
+        <article class="service"><div class="icon">🛫</div><h3>Domestic flights</h3><p>Get assistance planning flights within Tanzania, including island and mainland connections.</p></article>
+        <article class="service"><div class="icon">🏨</div><h3>Hotel bookings</h3><p>Share your destination and dates so we can help you find suitable accommodation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Simple steps</div><h2>How booking works</h2><p>A clear, personal process from your first enquiry to confirmation.</p></div>
+      <div class="steps">
+        <article class="step"><div class="num">01 / ENQUIRE</div><h3>Send your travel details</h3><p>Use the form to tell us your route, dates and traveller or hotel requirements.</p></article>
+        <article class="step"><div class="num">02 / CONFIRM OPTIONS</div><h3>We check availability</h3><p>Our team checks current supplier availability, prices, conditions and any service fees.</p></article>
+        <article class="step"><div class="num">03 / BOOK</div><h3>Review and confirm</h3><p>After you approve the quote and payment instructions, we process the booking and share confirmation.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div><div class="eyebrow">We're here to help</div><h2 style="font-size:34px;margin:8px 0">Let's plan your next journey.</h2><p>Contact Fly Home Safari on WhatsApp for booking enquiries and customer support.</p><strong>+255 777 577 312</strong></div>
+      <a class="btn" href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20would%20like%20travel%20assistance." target="_blank" rel="noopener">Chat on WhatsApp →</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.</div><div>Based in Zanzibar, Tanzania · +255 777 577 312</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
+<script>
+  const WA = "255777577312";
+  let kind = "flight";
+  const tabs = document.querySelectorAll(".tab");
+  const flightFields = document.getElementById("flightFields");
+  const hotelFields = document.getElementById("hotelFields");
+  const trip = document.getElementById("trip");
+  const returnField = document.getElementById("returnField");
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    kind = tab.dataset.kind;
+    tabs.forEach(t => t.classList.toggle("active", t === tab));
+    flightFields.style.display = kind === "flight" ? "grid" : "none";
+    hotelFields.style.display = kind === "hotel" ? "grid" : "none";
+    document.querySelectorAll("#flightFields input, #hotelFields input").forEach(el => el.required = false);
+    if (kind === "flight") {
+      document.getElementById("from").required = true;
+      document.getElementById("to").required = true;
+      document.getElementById("depart").required = true;
+    } else {
+      document.getElementById("destination").required = true;
+      document.getElementById("checkin").required = true;
+      document.getElementById("checkout").required = true;
+    }
+  }));
+  trip.addEventListener("change", () => {
+    returnField.style.display = trip.value === "Return" ? "flex" : "none";
+    document.getElementById("return").required = trip.value === "Return";
+  });
+  document.getElementById("return").required = true;
+  document.getElementById("bookingForm").addEventListener("submit", e => {
+    e.preventDefault();
+    let message = "Hello Fly Home Safari, I would like to make a " + (kind === "flight" ? "flight" : "hotel") + " booking enquiry.%0A%0A";
+    if (kind === "flight") {
+      const fields = [
+        ["Trip", "trip"], ["From", "from"], ["To", "to"], ["Departure", "depart"],
+        ["Return", "return"], ["Travellers", "passengers"], ["Cabin", "cabin"]
+      ];
+      fields.forEach(([label,id]) => {
+        const el = document.getElementById(id);
+        if (el && (el.value || (id === "return" && trip.value === "One way"))) {
+          message += encodeURIComponent(label + ": " + (id === "return" && trip.value === "One way" ? "Not applicable" : el.value)) + "%0A";
+        }
+      });
+    } else {
+      [["Destination","destination"],["Check-in","checkin"],["Check-out","checkout"],["Guests / rooms","guests"]].forEach(([label,id]) => {
+        message += encodeURIComponent(label + ": " + document.getElementById(id).value) + "%0A";
+      });
+    }
+    message += "%0A" + encodeURIComponent("Please send me available options and a quotation. I understand this is an enquiry, not a confirmed booking.");
+    window.open("https://wa.me/" + WA + "?text=" + message, "_blank", "noopener");
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const today = new Date().toISOString().split("T")[0];
+  ["depart","return","checkin","checkout"].forEach(id => document.getElementById(id).min = today);
+</script>
+</body>
+</html>
