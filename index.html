@@ -38,6 +38,20 @@
     .contact{background:var(--navy);color:white}.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.contact p{color:#d3dee6}.contact .btn{white-space:nowrap}
     footer{background:#0b2034;color:#c4d0da;padding:28px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
     .notice{font-size:12px;color:var(--muted);margin-top:15px}
+    .destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .destination{min-height:220px;border-radius:15px;padding:20px;color:white;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 10px 25px #102b4620}
+    .destination:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(145deg,#1b7180,#102b46)}
+    .destination:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071b2add,transparent 78%)}
+    .destination:nth-child(2):before{background:linear-gradient(145deg,#d49a52,#754d3b)}
+    .destination:nth-child(3):before{background:linear-gradient(145deg,#398b73,#174b50)}
+    .destination:nth-child(4):before{background:linear-gradient(145deg,#637d9c,#293b62)}
+    .destination .emoji{font-size:48px;position:absolute;right:18px;top:15px;filter:drop-shadow(0 5px 8px #0003)}
+    .destination h3{font-size:21px;margin:0 0 4px}.destination p{font-size:13px;color:#e6edf3;margin:0 0 12px}
+    .destination a{font-size:13px;font-weight:800;color:var(--gold);width:max-content}
+    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .trust article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+    .trust strong{display:block;margin-bottom:5px}.trust span{font-size:13px;color:var(--muted)}
+    @media(max-width:800px){.destinations{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:1fr}}
     @media(max-width:800px){nav{display:none}.hero-inner{grid-template-columns:1fr;padding:65px 0 55px}.hero-art{min-height:210px}.sun{width:140px;height:140px}.plane{font-size:82px}.grid{grid-template-columns:repeat(2,1fr)}.services,.steps{grid-template-columns:1fr}.contact-inner{display:block}.contact .btn{margin-top:12px}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.booking-card{padding:18px}.form-actions{align-items:flex-start;flex-direction:column}.nav-cta{padding:10px 12px;font-size:12px}.hero p{font-size:16px}}
   </style>
@@ -46,7 +60,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#home"><span class="brand-mark">✈</span><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
-    <nav><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
     <a class="nav-cta" href="#booking">Plan your trip</a>
   </div>
 </header>
@@ -102,6 +116,23 @@
     </div>
   </section>
 
+  <section id="destinations">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Get inspired</div><h2>Where will you go next?</h2><p>From island escapes to international adventures, tell us where you would like to travel.</p></div>
+      <div class="destinations">
+        <article class="destination"><span class="emoji">🌴</span><h3>Zanzibar</h3><p>Beaches, culture and island stays.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20am%20interested%20in%20travel%20or%20a%20hotel%20in%20Zanzibar." target="_blank" rel="noopener">Explore Zanzibar →</a></article>
+        <article class="destination"><span class="emoji">🏙️</span><h3>Dubai</h3><p>City breaks, shopping and stopovers.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20please%20help%20me%20plan%20a%20trip%20to%20Dubai." target="_blank" rel="noopener">Plan Dubai →</a></article>
+        <article class="destination"><span class="emoji">🦁</span><h3>East Africa</h3><p>Discover regional cities and safari routes.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20please%20help%20me%20plan%20an%20East%20Africa%20trip." target="_blank" rel="noopener">Discover the region →</a></article>
+        <article class="destination"><span class="emoji">🌍</span><h3>Worldwide</h3><p>Let us help with your next big journey.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20would%20like%20international%20flight%20options." target="_blank" rel="noopener">Find a flight →</a></article>
+      </div>
+      <div class="trust">
+        <article><strong>Personal booking support</strong><span>Friendly assistance from enquiry through confirmation.</span></article>
+        <article><strong>Local and international travel</strong><span>One place to request domestic and overseas flight options.</span></article>
+        <article><strong>Clear next steps</strong><span>Review availability, prices and payment details before confirming.</span></article>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="how">
     <div class="wrap">
       <div class="section-head"><div class="eyebrow">Simple steps</div><h2>How booking works</h2><p>A clear, personal process from your first enquiry to confirmation.</p></div>
@@ -149,7 +180,7 @@
     returnField.style.display = trip.value === "Return" ? "flex" : "none";
     document.getElementById("return").required = trip.value === "Return";
   });
-  document.getElementById("return").required = true;
+  document.getElementById("return").required = trip.value === "Return";
   document.getElementById("bookingForm").addEventListener("submit", e => {
     e.preventDefault();
     let message = "Hello Fly Home Safari, I would like to make a " + (kind === "flight" ? "flight" : "hotel") + " booking enquiry.%0A%0A";
