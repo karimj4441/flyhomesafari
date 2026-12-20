@@ -44,7 +44,7 @@ footer{background:#092d54;color:#c8d8e8;padding:27px 0;font-size:12px}.foot{disp
 <div class="field"><label for="depart">DEPARTURE</label><input id="depart" type="date"></div>
 <div class="field"><label for="return">RETURN</label><input id="return" type="date"></div>
 </div>
-<div class="search-actions"><span class="fineprint">Search worldwide routes. Live flight results are being connected.</span><button class="search-btn" type="button" onclick="showPartnerNotice()">Search flights&nbsp; →</button></div>
+<div class="search-actions"><span class="fineprint">Continue to Aviasales to check available flights and prices.</span><button class="search-btn" type="button" onclick="openFlightPartner()">Search flights&nbsp; →</button></div>
 </div>
 <div id="hotelForm" hidden>
 <div class="fields">
@@ -92,5 +92,6 @@ footer{background:#092d54;color:#c8d8e8;padding:27px 0;font-size:12px}.foot{disp
 document.getElementById("year").textContent=new Date().getFullYear();
 function switchTab(which){var flights=which==="flights";document.getElementById("flightForm").hidden=!flights;document.getElementById("hotelForm").hidden=flights;document.getElementById("flightTab").classList.toggle("active",flights);document.getElementById("hotelTab").classList.toggle("active",!flights);document.getElementById("partnerNotice").classList.remove("show");}
 function showPartnerNotice(){document.getElementById("partnerNotice").classList.add("show");}
+function openFlightPartner(){window.open("https://aviasales.tpm.li/747Cp28D","_blank","noopener,noreferrer");}
 </script>
 </body></html>
