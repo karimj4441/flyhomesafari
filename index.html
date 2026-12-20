@@ -34,6 +34,34 @@ footer{background:#102b46;color:#d3dce5;padding:27px 0;font-size:12px}.foot{disp
 
 .faq-list{max-width:850px;display:grid;gap:10px}.faq-list details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 18px}.faq-list summary{cursor:pointer;list-style:none;font-weight:800;font-size:14px;padding:17px 28px 17px 0;position:relative}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";position:absolute;right:2px;top:12px;color:var(--blue);font-size:22px}.faq-list details[open] summary:after{content:"−"}.faq-list details p{font-size:13px;color:var(--muted);margin:0;padding:0 0 17px;max-width:760px}
 
+/* Mobile booking refinements */
+#booking{scroll-margin-top:82px}
+#tpwl-search,#tpwl-tickets{width:100%;max-width:100%;min-width:0}
+#tpwl-search iframe,#tpwl-tickets iframe{max-width:100%;border:0}
+button,a,input,select{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8bbcf0;outline-offset:2px}
+@media(max-width:520px){
+  .wrap{width:calc(100% - 28px)}
+  .search-wrap{margin-top:-58px}
+  .search-card{border-radius:12px;padding-left:14px;padding-right:14px}
+  .tabs{margin-left:-14px;margin-right:-14px;padding-left:7px;padding-right:7px;justify-content:space-around}
+  .tab{flex:1;min-width:0;padding-left:5px;padding-right:5px;white-space:nowrap}
+  #tpwl-search,#tpwl-tickets{overflow-x:hidden}
+  #tpwl-search input,#tpwl-search select,#tpwl-search button,
+  #tpwl-tickets input,#tpwl-tickets select,#tpwl-tickets button{max-width:100%;font-size:16px}
+  #tpwl-search button,#tpwl-tickets button{min-height:44px}
+  .market-shortcuts{padding-left:4px;padding-right:4px;line-height:1.5}
+  .market-shortcuts span{width:100%;text-align:center}
+  .support{white-space:nowrap}
+}
+@media(max-width:360px){
+  .brand{gap:6px;font-size:11px;letter-spacing:0}
+  .brand small{font-size:8px}
+  .brand-mark{width:33px;height:33px;font-size:18px}
+  .support{font-size:10px;padding:9px}
+  .hero h1{font-size:36px}
+}
+
 </style>
 
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
