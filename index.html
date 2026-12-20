@@ -78,6 +78,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .hero h1{font-size:36px}
 }
 
+
+/* Premium flight search presentation */
+.flight-search-intro{padding:24px 4px 18px;text-align:left}
+.flight-search-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:#52708f;margin-bottom:7px}
+.flight-search-intro h2{font-size:25px;line-height:1.2;letter-spacing:-.035em;color:#152d49;margin:0 0 6px;font-weight:750}
+.flight-search-intro p{font-size:13px;color:#65758a;margin:0;max-width:560px}
+.flight-widget-shell{background:#fff;border:1px solid #dce5ef;border-radius:11px;padding:18px;box-shadow:0 5px 18px rgba(18,45,72,.055);overflow:hidden}
+#tpwl-search,#tpwl-tickets{width:100%;max-width:100%;min-width:0}
+#tpwl-search iframe,#tpwl-tickets iframe{max-width:100%;border:0}
+@media(max-width:520px){.flight-search-intro{padding:19px 2px 14px}.flight-search-intro h2{font-size:22px}.flight-widget-shell{padding:10px;border-radius:9px}}
 </style>
 
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
@@ -102,11 +112,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="search-card">
 <div class="tabs" role="tablist"><button class="tab active" id="flightTab" type="button" onclick="switchTab('flights')">✈ &nbsp;Flights</button><button class="tab" id="hotelTab" type="button" onclick="switchTab('hotels')">▣ &nbsp;Hotels</button><button class="tab" type="button" onclick="showPartnerNotice()">☀ &nbsp;Holiday deals</button></div>
 <div id="flightForm">
-<div style="padding:8px 0 14px">
-<p class="fineprint" style="margin:0 0 12px">Where would you like to go?</p>
-<div id="tpwl-search"></div>
-<div id="tpwl-tickets"></div>
-
+<div class="flight-search-intro">
+  <div class="flight-search-kicker">FLIGHTS · WORLDWIDE</div>
+  <h2>Find your next flight</h2>
+  <p>Choose where you're travelling from and where you'd like to go.</p>
+</div>
+<div class="flight-widget-shell">
+  <div id="tpwl-search"></div>
+  <div id="tpwl-tickets"></div>
 </div>
 </div>
 <div id="hotelForm" hidden>
