@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fly Home Safari — flight booking requests and hotel reservations from Zanzibar to destinations worldwide.">
+  <meta name="description" content="Discover flights, hotels and travel inspiration worldwide with Fly Home Safari. Your journey. Our priority.">
   <meta name="theme-color" content="#102b46">
   <title>Fly Home Safari | Your Journey. Our Priority.</title>
   <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
@@ -16,205 +16,77 @@
   })();
 </script>
   <style>
-    :root{--navy:#102b46;--blue:#1e5673;--gold:#d8b56d;--cream:#f7f5ef;--ink:#172a3a;--muted:#647383;--white:#fff;--line:#e5e9ed}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.55}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #0b213333}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.04em}.brand-mark{width:42px;height:42px;border:1px solid #d8b56d;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}
-    .brand small{display:block;color:#cbd5de;font-size:10px;letter-spacing:.17em;font-weight:600}
-    nav{display:flex;gap:25px;align-items:center;font-size:14px;color:#e6edf3}nav a:hover{color:var(--gold)}
-    .nav-cta,.btn{background:var(--gold);color:#142b40;padding:12px 18px;border-radius:8px;font-weight:800;display:inline-block;border:0;cursor:pointer}
-    .hero{background:linear-gradient(115deg,#102b46 0%,#174b67 58%,#246a79 100%);color:white;position:relative;overflow:hidden}
-    .hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff22;border-radius:50%;right:-120px;top:-180px;box-shadow:0 0 0 45px #ffffff0a,0 0 0 95px #ffffff08}
-    .hero-inner{padding:82px 0 76px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center;position:relative;z-index:1}
-    .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
-    h1{font-size:clamp(42px,6vw,68px);line-height:1.03;letter-spacing:-.045em;margin:16px 0}
-    .hero p{max-width:540px;color:#d9e4eb;font-size:18px}
-    .hero-art{min-height:290px;display:grid;place-items:center;position:relative}
-    .sun{position:absolute;width:190px;height:190px;border-radius:50%;background:linear-gradient(135deg,#f1d89c,#d9aa55);right:15%;top:10px;opacity:.95}
-    .orbit{position:absolute;width:330px;height:120px;border:2px solid #ffffff65;border-radius:50%;transform:rotate(-18deg)}
-    .plane{font-size:108px;position:relative;z-index:2;transform:rotate(-12deg);filter:drop-shadow(0 15px 12px #071b2a66)}
-    .island{position:absolute;bottom:5px;width:100%;height:95px;background:linear-gradient(160deg,#1b806f,#0e514e);clip-path:polygon(0 62%,14% 38%,28% 54%,42% 20%,59% 47%,74% 31%,100% 58%,100% 100%,0 100%)}
-    .booking{margin-top:-28px;position:relative;z-index:5}.booking-card{background:white;border-radius:16px;padding:25px;box-shadow:0 15px 45px #132f441a;border:1px solid var(--line)}
-    .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;padding:10px 17px;border-radius:8px;cursor:pointer;font-weight:750;color:var(--muted)}.tab.active{background:var(--navy);border-color:var(--navy);color:white}
-    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:800;color:#425466}.field input,.field select{width:100%;padding:13px 12px;border:1px solid #d9e0e6;border-radius:8px;background:white;color:var(--ink);font:inherit;min-width:0}
-    .field input:focus,.field select:focus{outline:2px solid #d8b56d88;border-color:var(--gold)}
-    .form-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px}.hint{font-size:12px;color:var(--muted)}
-    section{padding:76px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 35px}.section-head h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:10px 0}.section-head p{color:var(--muted)}
-    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{border:1px solid var(--line);border-radius:14px;padding:25px;background:#fff}.service .icon{width:48px;height:48px;border-radius:12px;background:#f4eddd;display:grid;place-items:center;font-size:24px}.service h3{margin:18px 0 7px}.service p{color:var(--muted);font-size:14px;margin:0}
-    .band{background:var(--cream)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:22px;background:white;border-radius:12px;border:1px solid var(--line)}.num{color:var(--gold);font-size:13px;font-weight:900;letter-spacing:.12em}.step h3{margin:8px 0}.step p{color:var(--muted);font-size:14px}
-    .contact{background:var(--navy);color:white}.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.contact p{color:#d3dee6}.contact .btn{white-space:nowrap}
-    footer{background:#0b2034;color:#c4d0da;padding:28px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
-    .notice{font-size:12px;color:var(--muted);margin-top:15px}
-    .destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-    .destination{min-height:220px;border-radius:15px;padding:20px;color:white;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative;isolation:isolate;box-shadow:0 10px 25px #102b4620}
-    .destination:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(145deg,#1b7180,#102b46)}
-    .destination:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071b2add,transparent 78%)}
-    .destination:nth-child(2):before{background:linear-gradient(145deg,#d49a52,#754d3b)}
-    .destination:nth-child(3):before{background:linear-gradient(145deg,#398b73,#174b50)}
-    .destination:nth-child(4):before{background:linear-gradient(145deg,#637d9c,#293b62)}
-    .destination .emoji{font-size:48px;position:absolute;right:18px;top:15px;filter:drop-shadow(0 5px 8px #0003)}
-    .destination h3{font-size:21px;margin:0 0 4px}.destination p{font-size:13px;color:#e6edf3;margin:0 0 12px}
-    .destination a{font-size:13px;font-weight:800;color:var(--gold);width:max-content}
-    .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-    .trust article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
-    .trust strong{display:block;margin-bottom:5px}.trust span{font-size:13px;color:var(--muted)}
-    @media(max-width:800px){.destinations{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:1fr}}
-    @media(max-width:800px){nav{display:none}.hero-inner{grid-template-columns:1fr;padding:65px 0 55px}.hero-art{min-height:210px}.sun{width:140px;height:140px}.plane{font-size:82px}.grid{grid-template-columns:repeat(2,1fr)}.services,.steps{grid-template-columns:1fr}.contact-inner{display:block}.contact .btn{margin-top:12px}}
-    @media(max-width:480px){.grid{grid-template-columns:1fr}.booking-card{padding:18px}.form-actions{align-items:flex-start;flex-direction:column}.nav-cta{padding:10px 12px;font-size:12px}.hero p{font-size:16px}}
+    :root{--navy:#102b46;--navy2:#183f5b;--gold:#d8b56d;--cream:#f7f5ef;--ink:#172a3a;--muted:#687887;--line:#e6eaee;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:30;background:#102b46f5;color:white;backdrop-filter:blur(12px);box-shadow:0 4px 24px #061a2b22}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.045em}.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}.brand small{display:block;color:#cbd5de;font-size:10px;letter-spacing:.16em;font-weight:600}nav{display:flex;gap:25px;align-items:center;font-size:14px;color:#e6edf3}nav a:hover{color:var(--gold)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#142b40;padding:12px 19px;border-radius:8px;font-weight:800;border:0;cursor:pointer}.nav-cta:hover,.btn:hover{background:#e7c987}
+    .hero{color:white;background:radial-gradient(circle at 78% 30%,#377a83 0,#1a526b 26%,transparent 54%),linear-gradient(115deg,#102b46,#17445f 70%,#173e56);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:580px;height:580px;border:1px solid #ffffff1c;border-radius:50%;right:-170px;top:-230px;box-shadow:0 0 0 48px #ffffff08,0 0 0 100px #ffffff06}.hero-inner{min-height:500px;padding:82px 0 100px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:850;color:var(--gold)}h1{font-size:clamp(44px,6vw,72px);line-height:1.02;letter-spacing:-.05em;margin:17px 0 20px}.hero p{font-size:18px;color:#d8e4eb;max-width:570px;margin:0 0 28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border:1px solid #ffffff80;border-radius:8px;color:white;font-weight:750}.btn-outline:hover{background:#ffffff14}.hero-art{min-height:300px;position:relative;display:grid;place-items:center}.globe{width:265px;height:265px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#d9e8d5 0 4%,#80b4a2 5% 15%,#2d7c83 16% 37%,#174d69 68%,#102b46 100%);box-shadow:inset -22px -15px 35px #061a2b88,0 25px 60px #061a2b66;position:relative}.globe:before,.globe:after{content:"";position:absolute;border:1px solid #ffffff55;border-radius:50%;inset:18px 62px}.globe:after{inset:0 36px}.orbit{position:absolute;width:360px;height:115px;border:1px solid #ffffff88;border-radius:50%;transform:rotate(-22deg)}.globe-plane{position:absolute;font-size:54px;right:7%;top:16%;transform:rotate(-13deg);filter:drop-shadow(0 8px 8px #061a2b66)}.floating-label{position:absolute;left:0;bottom:23px;background:#fff;color:var(--navy);padding:12px 16px;border-radius:10px;box-shadow:0 12px 30px #061a2b33;font-size:12px;font-weight:800}
+    section{padding:76px 0}.section-head{max-width:680px;margin:0 auto 36px;text-align:center}.section-head h2{font-size:clamp(29px,4vw,42px);letter-spacing:-.035em;line-height:1.1;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}.booking{margin-top:-42px;position:relative;z-index:5}.booking-panel{background:white;border:1px solid var(--line);border-radius:16px;padding:27px;box-shadow:0 18px 50px #102b4617;display:grid;grid-template-columns:1fr auto;align-items:center;gap:25px}.booking-copy h2{font-size:22px;margin:0 0 5px}.booking-copy p{margin:0;color:var(--muted);font-size:14px}.status{display:inline-flex;align-items:center;gap:8px;background:#f5f1e7;color:#745b2c;padding:8px 11px;border-radius:30px;font-size:11px;font-weight:850;letter-spacing:.04em}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#c69b4e}.booking-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.booking-links a{border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:13px;font-weight:800;color:var(--navy)}.booking-links a:hover{border-color:var(--gold);background:#fcfaf5}
+    .destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.destination{min-height:250px;border-radius:15px;padding:20px;color:white;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 12px 28px #102b4620}.destination:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(145deg,#3d8790,#102b46)}.destination:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071b2aee,transparent 78%)}.destination:nth-child(2):before{background:linear-gradient(145deg,#e0a75e,#70463b)}.destination:nth-child(3):before{background:linear-gradient(145deg,#65a68c,#174b50)}.destination:nth-child(4):before{background:linear-gradient(145deg,#7e91b1,#293b62)}.destination .emoji{font-size:55px;position:absolute;right:18px;top:16px;filter:drop-shadow(0 5px 8px #0003)}.destination h3{font-size:22px;margin:0 0 4px}.destination p{font-size:13px;color:#e6edf3;margin:0}.destination span:last-child{font-size:11px;color:var(--gold);font-weight:800;margin-top:12px;letter-spacing:.08em;text-transform:uppercase}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border:1px solid var(--line);border-radius:13px;padding:23px;background:white}.feature-icon{width:46px;height:46px;border-radius:12px;background:#f4eddd;display:grid;place-items:center;font-size:22px}.feature h3{margin:15px 0 6px;font-size:17px}.feature p{color:var(--muted);font-size:14px;margin:0}
+    .band{background:var(--cream)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.num{color:#a78343;font-size:12px;font-weight:900;letter-spacing:.13em}.step h3{margin:8px 0}.step p{font-size:14px;color:var(--muted);margin:0}.disclaimer{max-width:760px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:12px}
+    .contact{background:var(--navy);color:white}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.contact h2{font-size:34px;line-height:1.1;margin:8px 0}.contact p{color:#d3dee6;margin:0 0 8px}.contact .btn{white-space:nowrap}
+    footer{background:#0b2034;color:#c4d0da;padding:27px 0;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
+    @media(max-width:850px){nav{display:none}.hero-inner{grid-template-columns:1fr;padding:65px 0 85px}.hero-art{min-height:260px}.destinations{grid-template-columns:repeat(2,1fr)}.booking-panel{grid-template-columns:1fr}.features,.steps{grid-template-columns:1fr}.contact-inner{display:block}.contact .btn{margin-top:18px}}
+    @media(max-width:480px){.nav{height:68px}.brand{font-size:13px}.brand-mark{width:37px;height:37px}.nav-cta{font-size:11px;padding:10px 12px}.hero-inner{padding:54px 0 75px}.hero-art{min-height:220px}.globe{width:205px;height:205px}.orbit{width:280px}.floating-label{font-size:10px}.booking-panel{padding:20px}.destinations{gap:10px}.destination{min-height:205px;padding:15px}.destination h3{font-size:18px}.destination .emoji{font-size:42px}section{padding:60px 0}}
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home"><span class="brand-mark">✈</span><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
-    <nav><a href="#services">Services</a><a href="#destinations">Destinations</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
-    <a class="nav-cta" href="#booking">Plan your trip</a>
-  </div>
-</header>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span class="brand-mark">✈</span><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
+  <nav><a href="#flights">Flights</a><a href="#hotels">Hotels</a><a href="#inspiration">Destinations</a><a href="#about">Why us</a><a href="#contact">Support</a></nav>
+  <a class="nav-cta" href="#search">Explore travel</a>
+</div></header>
 <main id="home">
-  <section class="hero" style="padding:0">
-    <div class="wrap hero-inner">
-      <div>
-        <div class="eyebrow">Travel starts here · Zanzibar, Tanzania</div>
-        <h1>Go further.<br><span style="color:var(--gold)">Feel at home.</span></h1>
-        <p>Flight booking assistance and hotel reservations, with friendly support from Zanzibar for journeys near and far.</p>
-        <a class="btn" href="#booking">Request a booking&nbsp; →</a>
-      </div>
-      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="orbit"></div><div class="plane">✈</div><div class="island"></div></div>
+  <section class="hero" style="padding:0"><div class="wrap hero-inner">
+    <div><div class="eyebrow">A world of possibilities</div><h1>The world is yours<br><span style="color:var(--gold)">to discover.</span></h1>
+      <p>From quick getaways to journeys across the globe, start planning your next adventure with Fly Home Safari.</p>
+      <div class="hero-actions"><a class="btn" href="#search">Explore travel options&nbsp; →</a><a class="btn-outline" href="#inspiration">Find inspiration</a></div>
     </div>
-  </section>
+    <div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="globe"></div><div class="globe-plane">✈</div><div class="floating-label">✦ &nbsp;Your journey. Our priority.</div></div>
+  </div></section>
 
-  <div class="wrap booking" id="booking">
-    <div class="booking-card">
-      <div class="tabs" role="tablist" aria-label="Booking type">
-        <button class="tab active" type="button" data-kind="flight">✈ Flights</button>
-        <button class="tab" type="button" data-kind="hotel">▣ Hotels</button>
-      </div>
-      <form id="bookingForm">
-        <div id="flightFields" class="grid">
-          <div class="field"><label for="trip">TRIP TYPE</label><select id="trip"><option>Return</option><option>One way</option></select></div>
-          <div class="field"><label for="from">FROM</label><input id="from" placeholder="e.g. Zanzibar (ZNZ)" required></div>
-          <div class="field"><label for="to">TO</label><input id="to" placeholder="e.g. Dar es Salaam (DAR)" required></div>
-          <div class="field"><label for="depart">DEPARTURE</label><input id="depart" type="date" required></div>
-          <div class="field" id="returnField"><label for="return">RETURN</label><input id="return" type="date"></div>
-          <div class="field"><label for="passengers">TRAVELLERS</label><select id="passengers"><option>1 adult</option><option>2 adults</option><option>3 adults</option><option>4 adults</option><option>5+ travellers</option></select></div>
-          <div class="field"><label for="cabin">CABIN</label><select id="cabin"><option>Economy</option><option>Premium economy</option><option>Business</option><option>First class</option></select></div>
-        </div>
-        <div id="hotelFields" class="grid" style="display:none">
-          <div class="field"><label for="destination">DESTINATION</label><input id="destination" placeholder="e.g. Stone Town, Zanzibar"></div>
-          <div class="field"><label for="checkin">CHECK-IN</label><input id="checkin" type="date"></div>
-          <div class="field"><label for="checkout">CHECK-OUT</label><input id="checkout" type="date"></div>
-          <div class="field"><label for="guests">GUESTS / ROOMS</label><select id="guests"><option>1 guest, 1 room</option><option>2 guests, 1 room</option><option>2 guests, 2 rooms</option><option>3–4 guests</option><option>5+ guests</option></select></div>
-        </div>
-        <div class="form-actions"><button class="btn" type="submit">Send booking request on WhatsApp →</button><span class="hint">This sends your request to our team. It is not a confirmed booking.</span></div>
-        <p class="notice">Flight prices, hotel availability and final booking confirmations are checked with suppliers before payment.</p>
-      </form>
+  <div class="wrap booking" id="search"><div class="booking-panel">
+    <div class="booking-copy"><div class="eyebrow">Plan with confidence</div><h2>Your next journey starts here.</h2><p>We're preparing flight and hotel search with trusted travel partners, so you can compare options and book securely online.</p>
+      <div class="booking-links"><a id="flights" href="#flight-status">✈ &nbsp;Flights</a><a id="hotels" href="#hotel-status">▣ &nbsp;Hotels</a><a href="#inspiration">◎ &nbsp;Holiday inspiration</a></div>
     </div>
-  </div>
+    <div><span class="status">SEARCH PARTNERS BEING CONNECTED</span></div>
+  </div></div>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">What we do</div><h2>Your travel, made simpler</h2><p>Tell us where you want to go. Our team will help you check options and arrange the next steps.</p></div>
-      <div class="services">
-        <article class="service"><div class="icon">✈️</div><h3>International flights</h3><p>Request flight options for journeys from Tanzania to destinations around the world.</p></article>
-        <article class="service"><div class="icon">🛫</div><h3>Domestic flights</h3><p>Get assistance planning flights within Tanzania, including island and mainland connections.</p></article>
-        <article class="service"><div class="icon">🏨</div><h3>Hotel bookings</h3><p>Share your destination and dates so we can help you find suitable accommodation.</p></article>
-      </div>
+  <section id="inspiration"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Travel inspiration</div><h2>Where would you love to go?</h2><p>Discover a few ideas for your next trip. More destinations and partner offers will be added as our booking connections go live.</p></div>
+    <div class="destinations">
+      <article class="destination"><span class="emoji">🏙️</span><h3>Dubai</h3><p>Iconic skylines, shopping and desert escapes.</p><span>Discover the city</span></article>
+      <article class="destination"><span class="emoji">🗼</span><h3>Paris</h3><p>Art, culture and unforgettable city moments.</p><span>Explore Europe</span></article>
+      <article class="destination"><span class="emoji">🌴</span><h3>Zanzibar</h3><p>Turquoise waters, island life and culture.</p><span>Island escapes</span></article>
+      <article class="destination"><span class="emoji">⛩️</span><h3>Tokyo</h3><p>A vibrant blend of tradition and tomorrow.</p><span>Explore Asia</span></article>
     </div>
-  </section>
+  </div></section>
 
-  <section id="destinations">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Get inspired</div><h2>Where will you go next?</h2><p>From island escapes to international adventures, tell us where you would like to travel.</p></div>
-      <div class="destinations">
-        <article class="destination"><span class="emoji">🌴</span><h3>Zanzibar</h3><p>Beaches, culture and island stays.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20am%20interested%20in%20travel%20or%20a%20hotel%20in%20Zanzibar." target="_blank" rel="noopener">Explore Zanzibar →</a></article>
-        <article class="destination"><span class="emoji">🏙️</span><h3>Dubai</h3><p>City breaks, shopping and stopovers.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20please%20help%20me%20plan%20a%20trip%20to%20Dubai." target="_blank" rel="noopener">Plan Dubai →</a></article>
-        <article class="destination"><span class="emoji">🦁</span><h3>East Africa</h3><p>Discover regional cities and safari routes.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20please%20help%20me%20plan%20an%20East%20Africa%20trip." target="_blank" rel="noopener">Discover the region →</a></article>
-        <article class="destination"><span class="emoji">🌍</span><h3>Worldwide</h3><p>Let us help with your next big journey.</p><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20would%20like%20international%20flight%20options." target="_blank" rel="noopener">Find a flight →</a></article>
-      </div>
-      <div class="trust">
-        <article><strong>Personal booking support</strong><span>Friendly assistance from enquiry through confirmation.</span></article>
-        <article><strong>Local and international travel</strong><span>One place to request domestic and overseas flight options.</span></article>
-        <article><strong>Clear next steps</strong><span>Review availability, prices and payment details before confirming.</span></article>
-      </div>
+  <section id="about" class="band"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">The Fly Home Safari difference</div><h2>Travel planning, with you in mind.</h2><p>We want to make discovering and booking travel straightforward, clear and convenient.</p></div>
+    <div class="features">
+      <article class="feature"><div class="feature-icon">🌍</div><h3>Worldwide possibilities</h3><p>Explore journeys across regions and around the world, all from one travel platform.</p></article>
+      <article class="feature"><div class="feature-icon">🔎</div><h3>Compare before you book</h3><p>Our goal is to help you review available options and prices before choosing what suits you.</p></article>
+      <article class="feature"><div class="feature-icon">🔒</div><h3>Secure partner checkout</h3><p>Bookings and payments will be completed through approved travel partners and their secure checkout.</p></article>
     </div>
-  </section>
+  </div></section>
 
-  <section class="band" id="how">
-    <div class="wrap">
-      <div class="section-head"><div class="eyebrow">Simple steps</div><h2>How booking works</h2><p>A clear, personal process from your first enquiry to confirmation.</p></div>
-      <div class="steps">
-        <article class="step"><div class="num">01 / ENQUIRE</div><h3>Send your travel details</h3><p>Use the form to tell us your route, dates and traveller or hotel requirements.</p></article>
-        <article class="step"><div class="num">02 / CONFIRM OPTIONS</div><h3>We check availability</h3><p>Our team checks current supplier availability, prices, conditions and any service fees.</p></article>
-        <article class="step"><div class="num">03 / BOOK</div><h3>Review and confirm</h3><p>After you approve the quote and payment instructions, we process the booking and share confirmation.</p></article>
-      </div>
+  <section id="how"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">A simpler way to travel</div><h2>How booking will work</h2><p>We're building a clear self-service journey from search to confirmation.</p></div>
+    <div class="steps">
+      <article class="step"><div class="num">01 / SEARCH</div><h3>Find your options</h3><p>Search flights or hotels by destination, dates and traveller details once partner search is connected.</p></article>
+      <article class="step"><div class="num">02 / COMPARE</div><h3>Choose what suits you</h3><p>Compare available options, prices and important booking conditions before deciding.</p></article>
+      <article class="step"><div class="num">03 / BOOK SECURELY</div><h3>Complete your booking</h3><p>Continue to the travel partner's secure website to pay and receive booking confirmation.</p></article>
     </div>
-  </section>
+    <p class="disclaimer" id="flight-status">Flight and hotel search, live prices and partner booking links are not live yet. We're connecting and testing approved providers before enabling customer bookings.</p>
+    <span id="hotel-status"></span>
+  </div></section>
 
-  <section class="contact" id="contact">
-    <div class="wrap contact-inner">
-      <div><div class="eyebrow">We're here to help</div><h2 style="font-size:34px;margin:8px 0">Let's plan your next journey.</h2><p>Contact Fly Home Safari on WhatsApp for booking enquiries and customer support.</p><strong>+255 777 577 312</strong></div>
-      <a class="btn" href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20would%20like%20travel%20assistance." target="_blank" rel="noopener">Chat on WhatsApp →</a>
-    </div>
-  </section>
+  <section class="contact" id="contact"><div class="wrap contact-inner">
+    <div><div class="eyebrow">Here when you need us</div><h2>Questions about your journey?</h2><p>Our support team is available on WhatsApp if you need assistance.</p><strong>+255 777 577 312</strong></div>
+    <a class="btn" href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20need%20travel%20support." target="_blank" rel="noopener">Contact support&nbsp; →</a>
+  </div></section>
 </main>
-<footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.</div><div>Based in Zanzibar, Tanzania · +255 777 577 312</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
-<script>
-  const WA = "255777577312";
-  let kind = "flight";
-  const tabs = document.querySelectorAll(".tab");
-  const flightFields = document.getElementById("flightFields");
-  const hotelFields = document.getElementById("hotelFields");
-  const trip = document.getElementById("trip");
-  const returnField = document.getElementById("returnField");
-  tabs.forEach(tab => tab.addEventListener("click", () => {
-    kind = tab.dataset.kind;
-    tabs.forEach(t => t.classList.toggle("active", t === tab));
-    flightFields.style.display = kind === "flight" ? "grid" : "none";
-    hotelFields.style.display = kind === "hotel" ? "grid" : "none";
-    document.querySelectorAll("#flightFields input, #hotelFields input").forEach(el => el.required = false);
-    if (kind === "flight") {
-      document.getElementById("from").required = true;
-      document.getElementById("to").required = true;
-      document.getElementById("depart").required = true;
-    } else {
-      document.getElementById("destination").required = true;
-      document.getElementById("checkin").required = true;
-      document.getElementById("checkout").required = true;
-    }
-  }));
-  trip.addEventListener("change", () => {
-    returnField.style.display = trip.value === "Return" ? "flex" : "none";
-    document.getElementById("return").required = trip.value === "Return";
-  });
-  document.getElementById("return").required = trip.value === "Return";
-  document.getElementById("bookingForm").addEventListener("submit", e => {
-    e.preventDefault();
-    let message = "Hello Fly Home Safari, I would like to make a " + (kind === "flight" ? "flight" : "hotel") + " booking enquiry.%0A%0A";
-    if (kind === "flight") {
-      const fields = [
-        ["Trip", "trip"], ["From", "from"], ["To", "to"], ["Departure", "depart"],
-        ["Return", "return"], ["Travellers", "passengers"], ["Cabin", "cabin"]
-      ];
-      fields.forEach(([label,id]) => {
-        const el = document.getElementById(id);
-        if (el && (el.value || (id === "return" && trip.value === "One way"))) {
-          message += encodeURIComponent(label + ": " + (id === "return" && trip.value === "One way" ? "Not applicable" : el.value)) + "%0A";
-        }
-      });
-    } else {
-      [["Destination","destination"],["Check-in","checkin"],["Check-out","checkout"],["Guests / rooms","guests"]].forEach(([label,id]) => {
-        message += encodeURIComponent(label + ": " + document.getElementById(id).value) + "%0A";
-      });
-    }
-    message += "%0A" + encodeURIComponent("Please send me available options and a quotation. I understand this is an enquiry, not a confirmed booking.");
-    window.open("https://wa.me/" + WA + "?text=" + message, "_blank", "noopener");
-  });
-  document.getElementById("year").textContent = new Date().getFullYear();
-  const today = new Date().toISOString().split("T")[0];
-  ["depart","return","checkin","checkout"].forEach(id => document.getElementById(id).min = today);
-</script>
-</body>
-</html>
+<footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.</div><div>Based in Zanzibar, Tanzania · Serving travellers worldwide</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body></html>
