@@ -54,6 +54,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .market-shortcuts span{width:100%;text-align:center}
   .support{white-space:nowrap}
 }
+/* Keep the mobile header compact while browsing flight results */
+@media(max-width:520px){
+  header .nav{height:62px;min-height:62px;padding:7px 0;gap:8px}
+  .brand{flex:1;min-width:0;gap:7px}
+  .brand small{white-space:nowrap;font-size:7px;letter-spacing:.07em;line-height:1.2}
+  .brand-mark{flex:0 0 34px;width:34px;height:34px}
+  .support{flex:0 0 auto;padding:9px 10px;font-size:10px}
+}
+
 @media(max-width:360px){
   .brand{gap:6px;font-size:11px;letter-spacing:0}
   .brand small{font-size:8px}
