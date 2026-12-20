@@ -23,6 +23,9 @@ section.content{padding:65px 0}.section-top{display:flex;justify-content:space-b
 footer{background:#092d54;color:#c8d8e8;padding:27px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:white;font-size:14px}
 @media(max-width:850px){.navlinks{display:none}.fields{grid-template-columns:repeat(2,1fr)}.destinations{grid-template-columns:repeat(2,1fr)}.deal-grid{grid-template-columns:1fr 1fr}.deal:first-child{grid-column:span 2}.about-grid{grid-template-columns:1fr}.about-photo{height:260px}}
 @media(max-width:520px){.nav{height:66px}.brand{font-size:13px}.brand-mark{width:37px;height:37px}.support{font-size:11px;padding:10px 12px}.hero{min-height:335px;background-position:58% center}.hero-content{padding:48px 0 95px}.hero p{font-size:15px}.search-card{padding:0 16px 18px}.tabs{margin:0 -16px 17px;padding:0 12px;gap:0}.tab{padding:16px 12px 13px;font-size:12px}.triptypes{gap:13px;font-size:12px}.fields{grid-template-columns:1fr 1fr;gap:10px}.field input,.field select{height:44px;font-size:12px;padding:0 8px}.search-actions{align-items:stretch;flex-direction:column}.search-btn{width:100%}.trust{grid-template-columns:1fr;gap:9px}.section-top{display:block}.section-top h2{font-size:25px}.destinations{gap:10px}.destination{height:205px}.destination h3{font-size:18px}.deal-grid{grid-template-columns:1fr}.deal:first-child{grid-column:auto}.about-points{grid-template-columns:1fr 1fr}.contact-inner{display:block}.contact a{display:inline-block;margin-top:17px}section.content{padding:48px 0}}
+
+.faq-list{max-width:850px;display:grid;gap:10px}.faq-list details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 18px}.faq-list summary{cursor:pointer;list-style:none;font-weight:800;font-size:14px;padding:17px 28px 17px 0;position:relative}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary:after{content:"+";position:absolute;right:2px;top:12px;color:var(--blue);font-size:22px}.faq-list details[open] summary:after{content:"−"}.faq-list details p{font-size:13px;color:var(--muted);margin:0;padding:0 0 17px;max-width:760px}
+
 </style>
 
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
@@ -92,9 +95,21 @@ footer{background:#092d54;color:#c8d8e8;padding:27px 0;font-size:12px}.foot{disp
 <div class="about-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Scenic mountain and lake travel landscape"></div>
 <div class="about-copy"><div class="eyebrow" style="color:#0755a5">Welcome to Fly Home Safari</div><h2>Travel planning made simpler.</h2><p>From our home in Zanzibar, we're building a travel platform for people everywhere. Our goal is to make it easier to discover destinations, compare travel options and continue to trusted partners for secure booking.</p><div class="about-points"><div class="point"><span>✓</span>Worldwide travel focus</div><div class="point"><span>✓</span>Simple search experience</div><div class="point"><span>✓</span>Trusted partner bookings</div><div class="point"><span>✓</span>Human support when needed</div></div></div>
 </div></section>
+
+<section class="content" id="faq" style="background:#fff"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little more information</div><h2>Frequently asked questions</h2></div><p>Helpful answers before you travel.</p></div>
+<div class="faq-list">
+<details><summary>Can I search for flights on Fly Home Safari?</summary><p>Yes. Our flight search is powered by our travel partner. You can compare available flight options and continue to the partner or airline checkout to complete your booking.</p></details>
+<details><summary>Can I book hotels yet?</summary><p>We are preparing our hotel partnership. Hotel search and live room availability will be enabled once the relevant partner connection is approved and tested. We do not display invented prices or availability.</p></details>
+<details><summary>Does Fly Home Safari serve international travellers?</summary><p>Our goal is to help travellers discover journeys around the world, with Fly Home Safari based in Zanzibar, Tanzania.</p></details>
+<details><summary>Who handles payment and ticket confirmation?</summary><p>When you choose a flight offer, the partner or airline handles its checkout and booking confirmation. Please review the provider's fare rules, baggage allowance and change or refund conditions before paying.</p></details>
+<details><summary>How can I contact Fly Home Safari?</summary><p>You can reach our customer support team through the WhatsApp contact link on this website.</p></details>
+</div>
+</div></section>
+
 <section class="contact"><div class="wrap contact-inner"><div><h2>We're here to help with your journey.</h2><p>Contact Fly Home Safari customer support on WhatsApp.</p></div><a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20need%20travel%20support." target="_blank" rel="noopener">Chat with our team&nbsp; →</a></div></section>
 </main>
-<footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.</div><div>Zanzibar, Tanzania · Serving travellers worldwide</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
+<footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.</div><div><a href="#faq" style="color:#c8d8e8">FAQs</a> · Zanzibar, Tanzania · Serving travellers worldwide</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
 function switchTab(which){var flights=which==="flights";document.getElementById("flightForm").hidden=!flights;document.getElementById("hotelForm").hidden=flights;document.getElementById("flightTab").classList.toggle("active",flights);document.getElementById("hotelTab").classList.toggle("active",!flights);document.getElementById("partnerNotice").classList.remove("show");}
