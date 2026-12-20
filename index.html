@@ -97,6 +97,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .destination-page-hero h3{font-family:Georgia,serif;font-size:clamp(34px,5vw,48px);font-weight:500;letter-spacing:-.025em}
 .destination-idea{font-family:Georgia,serif;font-size:15px;line-height:1.5;font-weight:500;color:#2b4058;background:#f7f4ef;border:1px solid #eee6db}
 @media(max-width:520px){.destination-page-hero{min-height:225px}.destination-idea{font-size:14px}}
+
+/* Flight-to-stay cross-sell */
+.journey-next-step{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 2px;padding:17px 18px;border:1px solid #d9e5f0;border-radius:10px;background:linear-gradient(110deg,#f7faff,#fff)}
+.journey-next-step strong{display:block;font-family:Georgia,serif;font-size:17px;color:#203b59}
+.journey-next-step span{display:block;font-size:12px;color:#66798e;margin-top:3px}
+.journey-next-step button{flex:0 0 auto;border:0;border-radius:7px;background:var(--blue);color:#fff;padding:12px 16px;font-size:12px;font-weight:800;cursor:pointer}
+@media(max-width:520px){.journey-next-step{display:block;padding:14px}.journey-next-step button{width:100%;margin-top:12px}}
 </style>
 
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1">
@@ -130,6 +137,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div id="tpwl-search"></div>
   <div id="tpwl-tickets"></div>
 </div>
+<div class="journey-next-step"><div><strong>Found a flight? Make the rest of your trip just as easy.</strong><span>Explore accommodation at your destination after comparing your flight options.</span></div><button type="button" id="flightHotelSuggestion">Explore places to stay</button></div>
 </div>
 <div id="hotelForm" hidden>
 <div class="fields">
@@ -161,7 +169,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <a class="destination" href="#holiday-deals-istanbul" data-destination="Istanbul" aria-label="Open Istanbul holiday guide"><img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=85" alt="Istanbul skyline and mosque"><div class="destination-info"><h3>Istanbul</h3><p>Heritage, markets and cuisine</p></div></a>
 <a class="destination" href="#holiday-deals-bangkok" data-destination="Bangkok" aria-label="Open Bangkok holiday guide"><img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=85" alt="Bangkok city and temple skyline"><div class="destination-info"><h3>Bangkok</h3><p>Temples, street food and energy</p></div></a>
 </div></div>
-<div class="destination-page" id="destinationPage" hidden aria-live="polite"><div class="destination-page-hero" id="destinationPageHero"><h3 id="destinationPageTitle"></h3></div><div class="destination-page-body"><p id="destinationPageIntro"></p><div class="destination-gallery" id="destinationPageGallery" aria-label="Destination photographs"></div><div class="destination-ideas" id="destinationPageIdeas"></div><p class="destination-flight-note">Flight search uses the live partner search. Choose your travel dates to compare available fares and direct-flight options.</p><p class="deal-note">Travel inspiration only. Live holiday prices, discounts and availability are not shown until confirmed through an approved travel partner.</p><div class="destination-page-actions"><a href="#booking" id="destinationFlightLink">Search flights to this destination</a><button type="button" id="destinationBack">Back to destinations</button></div></div></div>
+<div class="destination-page" id="destinationPage" hidden aria-live="polite"><div class="destination-page-hero" id="destinationPageHero"><h3 id="destinationPageTitle"></h3></div><div class="destination-page-body"><p id="destinationPageIntro"></p><div class="destination-gallery" id="destinationPageGallery" aria-label="Destination photographs"></div><div class="destination-ideas" id="destinationPageIdeas"></div><p class="destination-flight-note">Flight search uses the live partner search. Choose your travel dates to compare available fares and direct-flight options.</p><p class="deal-note">Travel inspiration only. Live holiday prices, discounts and availability are not shown until confirmed through an approved travel partner.</p><div class="destination-page-actions"><a href="#booking" id="destinationFlightLink">Search flights to this destination</a><button type="button" id="destinationHotelLink">Explore places to stay</button><button type="button" id="destinationBack">Back to destinations</button></div></div></div>
 </div></section>
 <section class="content deals" id="travel-ideas"><div class="wrap">
 <div class="section-top"><div><div class="eyebrow" style="color:#0755a5">Plan your escape</div><h2>Travel ideas for every kind of trip</h2></div><p>Fresh inspiration for your next break.</p></div>
@@ -209,6 +217,8 @@ function showDestinationGuide(place){var guide=destinationGuides[place];if(!guid
 document.querySelectorAll("[data-destination]").forEach(function(card){card.addEventListener("click",function(event){event.preventDefault();showDestinationGuide(card.getAttribute("data-destination"));});});
 document.getElementById("destinationPrev").addEventListener("click",function(){document.getElementById("destinationCarousel").scrollBy({left:-320,behavior:"smooth"});});
 document.getElementById("destinationNext").addEventListener("click",function(){document.getElementById("destinationCarousel").scrollBy({left:320,behavior:"smooth"});});
+document.getElementById("destinationHotelLink").addEventListener("click",function(){var place=document.getElementById("destinationPageTitle").textContent.replace(/ holiday ideas$/,"");switchTab("hotels");document.getElementById("destination").value=place;document.getElementById("partnerNotice").textContent="Hotel search for "+place+" is not live yet. We are preparing an approved hotel partner connection; no prices or availability are being shown until it is ready.";document.getElementById("partnerNotice").classList.add("show");});
+document.getElementById("flightHotelSuggestion").addEventListener("click",function(){switchTab("hotels");document.getElementById("destination").focus();document.getElementById("suggestionNote").textContent="Enter the destination of your trip in the hotel search to continue planning your stay.";});
 document.getElementById("destinationBack").addEventListener("click",function(){document.getElementById("destinationPage").hidden=true;history.replaceState(null,"","#destinations");document.getElementById("destinations").scrollIntoView({behavior:"smooth",block:"start"});});
 document.querySelectorAll("[data-trip]").forEach(function(card){card.addEventListener("click",function(){var kind=card.getAttribute("data-trip");switchTab(kind);if(kind==="hotels"){var dest=card.getAttribute("data-hotel-destination");if(dest){document.getElementById("destination").value=dest;}showPartnerNotice();document.getElementById("partnerNotice").textContent="Hotel search is not live yet. We are preparing an approved hotel partner connection; no prices or availability are being shown until it is ready.";}else{document.getElementById("suggestionNote").textContent="Start with the worldwide flight search above and choose your departure and destination.";}});});
 function openFlightPartner(){window.open("https://aviasales.tpm.li/747Cp28D","_blank","noopener,noreferrer");}
