@@ -54,6 +54,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .market-shortcuts span{width:100%;text-align:center}
   .support{white-space:nowrap}
 }
+.booking-guidance{display:flex;align-items:flex-start;gap:11px;margin:18px 0 4px;padding:13px 15px;border:1px solid #dce7f1;border-radius:9px;background:#f7faff;color:#52657b}
+.booking-guidance-icon{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e2f2e8;color:#24784a;font-weight:900}
+.booking-guidance p{margin:0;font-size:12px;line-height:1.55}
+.booking-guidance strong{color:#203650;font-size:13px}
+.booking-guidance a{color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:520px){.booking-guidance{padding:11px 12px;margin-top:13px}.booking-guidance p{font-size:12px}}
+
 /* Keep the mobile header compact while browsing flight results */
 @media(max-width:520px){
   header .nav{height:62px;min-height:62px;padding:7px 0;gap:8px}
@@ -99,6 +106,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <p class="fineprint" style="margin:0 0 12px">Where would you like to go?</p>
 <div id="tpwl-search"></div>
 <div id="tpwl-tickets"></div>
+<div class="booking-guidance" aria-label="Flight booking information">
+  <span class="booking-guidance-icon" aria-hidden="true">✓</span>
+  <p><strong>Booking with confidence</strong><br>Compare available flight offers, then select one to review the details with the travel provider and complete your booking and payment. Need a hand? <a href="https://wa.me/255777577312?text=Hello%20Fly%20Home%20Safari%2C%20I%20need%20help%20with%20a%20flight%20booking." target="_blank" rel="noopener">Chat with our team on WhatsApp.</a></p>
+</div>
 </div>
 </div>
 <div id="hotelForm" hidden>
