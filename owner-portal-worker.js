@@ -124,6 +124,32 @@ export default {
       }, 200, origin);
     }
 
+    if (url.pathname === "/api/owner/finance" && request.method === "GET") {
+      try {
+        const [actions, payouts, adjustments] = await Promise.all([
+          env.DB.prepare(
+            "SELECT currency, SUM(CASE WHEN action_state='processing' THEN commission_amount ELSE 0 END) estimated_commission, SUM(CASE WHEN action_state='paid' THEN commission_amount ELSE 0 END) confirmed_commission, SUM(CASE WHEN action_state='cancelled' THEN commission_amount ELSE 0 END) cancelled_commission, COUNT(*) action_count FROM affiliate_actions GROUP BY currency ORDER BY currency"
+          ).all(),
+          env.DB.prepare(
+            "SELECT currency, SUM(amount) payout_received, COUNT(*) payout_count, MAX(paid_at) last_payout_at FROM affiliate_payouts GROUP BY currency ORDER BY currency"
+          ).all(),
+          env.DB.prepare(
+            "SELECT currency, SUM(amount) adjustment_total, COUNT(*) adjustment_count FROM commission_adjustments GROUP BY currency ORDER BY currency"
+          ).all()
+        ]);
+        return response({
+          generated_at: new Date().toISOString(),
+          source: "Cloudflare D1 affiliate ledger",
+          actions: actions.results || [],
+          payouts: payouts.results || [],
+          adjustments: adjustments.results || []
+        }, 200, origin);
+      } catch (error) {
+        console.error("Finance ledger unavailable:", error?.message || "unknown");
+        return response({ error: "Finance ledger tables are not installed yet. Apply the latest owner-portal-schema.sql to Cloudflare D1 first." }, 503, origin);
+      }
+    }
+
     if (url.pathname === "/api/owner/bookings" && request.method === "POST") {
       let booking;
       try { booking = await request.json(); }
