@@ -1,4 +1,156 @@
-const ORIGIN="https://flyhomesafari.com";const okStatus=new Set(["pending","confirmed","cancelled","refunded","completed"]),okService=new Set(["flight","hotel","other"]),okCurrency=new Set(["USD","TZS","EUR","GBP"]);const out=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":ORIGIN,"Vary":"Origin"}});
-export default {async fetch(req,env,ctx){const u=new URL(req.url);if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});if(req.headers.get("Origin")!==ORIGIN)return out({error:"Origin not allowed"},403);if(!ctx.access||!env.DB)return out({error:"Owner authentication or database not configured."},401);const identity=await ctx.access.getIdentity(),email=(identity?.email||"").toLowerCase();if(!email||!env.OWNER_EMAIL||email!==env.OWNER_EMAIL.toLowerCase())return out({error:"Owner access denied."},403);
-if(u.pathname==="/api/owner/report"&&req.method==="GET"){const days=Math.min(365,Math.max(1,Number(u.searchParams.get("days")||30)));const totals=await env.DB.prepare("SELECT currency,COUNT(*) bookings,SUM(CASE WHEN status IN ('confirmed','completed') THEN gross_amount ELSE 0 END) gross_sales,SUM(CASE WHEN status IN ('confirmed','completed') THEN commission_amount ELSE 0 END) commission,SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) pending,SUM(CASE WHEN status IN ('cancelled','refunded') THEN 1 ELSE 0 END) exceptions FROM bookings WHERE created_at >= datetime('now', ?) GROUP BY currency ORDER BY currency").bind("-"+days+" days").all();const recent=await env.DB.prepare("SELECT booking_ref,supplier,service,status,currency,gross_amount,commission_amount,travel_date,created_at FROM bookings ORDER BY created_at DESC LIMIT 30").all();return out({period_days:days,generated_at:new Date().toISOString(),totals:totals.results||[],recent:recent.results||[],source:"Cloudflare D1 booking records"});}
-if(u.pathname==="/api/owner/bookings"&&req.method==="POST"){let b;try{b=await req.json()}catch{return out({error:"Invalid JSON"},400)}const ref=String(b.booking_ref||"").trim().slice(0,80),supplier=String(b.supplier||"").trim().slice(0,100),service=String(b.service||""),status=String(b.status||"pending"),currency=String(b.currency||"USD"),gross=Number(b.gross_amount),commission=Number(b.commission_amount),travel=b.travel_date?String(b.travel_date).slice(0,10):null;if(!ref||!supplier||!okService.has(service)||!okStatus.has(status)||!okCurrency.has(currency)||!Number.isFinite(gross)||!Number.isFinite(commission)||gross<0||commission<0||commission>gross)return out({error:"Check reference, supplier, service, status, currency and amounts. Commission cannot exceed gross."},400);try{await env.DB.prepare("INSERT INTO bookings (booking_ref,supplier,service,status,currency,gross_amount,commission_amount,travel_date) VALUES (?,?,?,?,?,?,?,?)").bind(ref,supplier,service,status,currency,gross,commission,travel).run();return out({saved:true,booking_ref:ref},201)}catch{return out({error:"Could not save. The booking reference may already exist."},409)}}return out({error:"Not found"},404)}};
+const ORIGIN = "https://flyhomesafari.com";
+const OK_STATUS = new Set(["pending", "confirmed", "cancelled", "refunded", "completed"]);
+const OK_SERVICE = new Set(["flight", "hotel", "other"]);
+const OK_CURRENCY = new Set(["USD", "TZS", "EUR", "GBP"]);
+let jwksCache = { expiresAt: 0, keys: [] };
+
+function response(data, status = 200, origin = "") {
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Vary": "Origin"
+  };
+  if (origin === ORIGIN) {
+    headers["Access-Control-Allow-Origin"] = ORIGIN;
+    headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = "Content-Type";
+  }
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
+function decodeBase64Url(value) {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+  return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+}
+
+function decodeJsonPart(value) {
+  return JSON.parse(new TextDecoder().decode(decodeBase64Url(value)));
+}
+
+async function getAccessKeys(teamDomain) {
+  const now = Date.now();
+  if (jwksCache.expiresAt > now && jwksCache.keys.length) return jwksCache.keys;
+  const response = await fetch("https://" + teamDomain + "/cdn-cgi/access/certs", {
+    headers: { "Accept": "application/json" },
+    cf: { cacheTtl: 300, cacheEverything: true }
+  });
+  if (!response.ok) throw new Error("Could not retrieve Access signing keys");
+  const data = await response.json();
+  if (!Array.isArray(data.keys) || !data.keys.length) throw new Error("Access signing keys unavailable");
+  jwksCache = { keys: data.keys, expiresAt: now + 5 * 60 * 1000 };
+  return jwksCache.keys;
+}
+
+async function verifyAccessJwt(token, env) {
+  const teamDomain = String(env.CF_ACCESS_TEAM_DOMAIN || "").trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const audience = String(env.CF_ACCESS_AUD || "").trim();
+  if (!teamDomain || !audience || !env.OWNER_EMAIL) throw new Error("Owner authentication is not configured");
+  const parts = token.split(".");
+  if (parts.length !== 3) throw new Error("Invalid Access token");
+  const header = decodeJsonPart(parts[0]);
+  const claims = decodeJsonPart(parts[1]);
+  if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported Access token");
+  const issuer = "https://" + teamDomain;
+  const now = Math.floor(Date.now() / 1000);
+  if (claims.iss !== issuer || !Array.isArray(claims.aud) || !claims.aud.includes(audience) ||
+      typeof claims.exp !== "number" || claims.exp <= now ||
+      (typeof claims.nbf === "number" && claims.nbf > now + 30)) {
+    throw new Error("Access token claims are invalid");
+  }
+  const keys = await getAccessKeys(teamDomain);
+  const jwk = keys.find(key => key.kid === header.kid && key.kty === "RSA");
+  if (!jwk) {
+    jwksCache.expiresAt = 0;
+    throw new Error("Access signing key not found");
+  }
+  const publicKey = await crypto.subtle.importKey(
+    "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
+  );
+  const valid = await crypto.subtle.verify(
+    "RSASSA-PKCS1-v1_5", publicKey, decodeBase64Url(parts[2]),
+    new TextEncoder().encode(parts[0] + "." + parts[1])
+  );
+  if (!valid) throw new Error("Access token signature is invalid");
+  const email = String(claims.email || "").toLowerCase();
+  if (!email || email !== String(env.OWNER_EMAIL).trim().toLowerCase()) {
+    throw new Error("Owner access denied");
+  }
+  return email;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
+    if (request.method === "OPTIONS") {
+      if (origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Origin": ORIGIN,
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Vary": "Origin"
+        }
+      });
+    }
+    if (origin && origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
+    if (!env.DB) return response({ error: "Owner database is not configured." }, 503, origin);
+
+    const token = request.headers.get("Cf-Access-Jwt-Assertion") || "";
+    if (!token) return response({ error: "Owner sign-in required." }, 401, origin);
+    try {
+      await verifyAccessJwt(token, env);
+    } catch (error) {
+      console.error("Owner Access verification failed:", error?.message || "unknown");
+      return response({ error: "Owner authentication failed. Sign in through the protected owner portal." }, 403, origin);
+    }
+
+    if (url.pathname === "/api/owner/report" && request.method === "GET") {
+      const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days") || 30)));
+      const totals = await env.DB.prepare(
+        "SELECT currency,COUNT(*) bookings,SUM(CASE WHEN status IN ('confirmed','completed') THEN gross_amount ELSE 0 END) gross_sales,SUM(CASE WHEN status IN ('confirmed','completed') THEN commission_amount ELSE 0 END) commission,SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) pending,SUM(CASE WHEN status IN ('cancelled','refunded') THEN 1 ELSE 0 END) exceptions FROM bookings WHERE created_at >= datetime('now', ?) GROUP BY currency ORDER BY currency"
+      ).bind("-" + days + " days").all();
+      const recent = await env.DB.prepare(
+        "SELECT booking_ref,supplier,service,status,currency,gross_amount,commission_amount,travel_date,created_at FROM bookings ORDER BY created_at DESC LIMIT 30"
+      ).all();
+      return response({
+        period_days: days,
+        generated_at: new Date().toISOString(),
+        totals: totals.results || [],
+        recent: recent.results || [],
+        source: "Cloudflare D1 booking records"
+      }, 200, origin);
+    }
+
+    if (url.pathname === "/api/owner/bookings" && request.method === "POST") {
+      let booking;
+      try { booking = await request.json(); }
+      catch { return response({ error: "Invalid JSON." }, 400, origin); }
+      const ref = String(booking.booking_ref || "").trim().slice(0, 80);
+      const supplier = String(booking.supplier || "").trim().slice(0, 100);
+      const service = String(booking.service || "");
+      const status = String(booking.status || "pending");
+      const currency = String(booking.currency || "USD");
+      const gross = Number(booking.gross_amount);
+      const commission = Number(booking.commission_amount);
+      const travel = booking.travel_date ? String(booking.travel_date).slice(0, 10) : null;
+      if (!ref || !supplier || !OK_SERVICE.has(service) || !OK_STATUS.has(status) ||
+          !OK_CURRENCY.has(currency) || !Number.isFinite(gross) ||
+          !Number.isFinite(commission) || gross < 0 || commission < 0 || commission > gross ||
+          (travel && !/^\d{4}-\d{2}-\d{2}$/.test(travel))) {
+        return response({ error: "Check the reference, supplier, service, status, currency, date and amounts. Commission cannot exceed gross." }, 400, origin);
+      }
+      try {
+        await env.DB.prepare(
+          "INSERT INTO bookings (booking_ref,supplier,service,status,currency,gross_amount,commission_amount,travel_date) VALUES (?,?,?,?,?,?,?,?)"
+        ).bind(ref, supplier, service, status, currency, gross, commission, travel).run();
+        return response({ saved: true, booking_ref: ref }, 201, origin);
+      } catch {
+        return response({ error: "Could not save. The booking reference may already exist." }, 409, origin);
+      }
+    }
+    return response({ error: "Not found." }, 404, origin);
+  }
+};
