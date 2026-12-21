@@ -26,12 +26,12 @@ async function loadFinance(){
   const r=await fetch(api+"/finance",{credentials:"same-origin",cache:"no-store"});
   const d=await r.json();
   if(!r.ok)throw Error(d.error||"Finance ledger unavailable.");
-  const currencies=[...new Set([...(d.actions||[]),...(d.payouts||[]),...(d.adjustments||[])].map(x=>x.currency))].sort();
+  const currencies=[...new Set([...(d.actions||[]),...(d.payouts||[]),...(d.adjustments||[]),...(d.balances||[])].map(x=>x.currency))].sort();
   if(!currencies.length){box.textContent="No partner commission or payout records imported yet.";return;}
   const by=(arr,c)=>arr.find(x=>x.currency===c)||{};
-  box.innerHTML='<table><thead><tr><th>Currency</th><th>Estimated</th><th>Confirmed</th><th>Cancelled</th><th>Adjustments</th><th>Payout received</th></tr></thead><tbody>'+currencies.map(c=>{
-   const a=by(d.actions,c),p=by(d.payouts,c),j=by(d.adjustments,c);
-   return '<tr><td>'+esc(c)+'</td><td>'+money(a.estimated_commission,c)+'</td><td>'+money(a.confirmed_commission,c)+'</td><td>'+money(a.cancelled_commission,c)+'</td><td>'+money(j.adjustment_total,c)+'</td><td>'+money(p.payout_received,c)+'</td></tr>';
+  box.innerHTML='<table><thead><tr><th>Currency</th><th>Estimated</th><th>Confirmed</th><th>Cancelled</th><th>Adjustments</th><th>Available balance</th><th>Next expected payout</th><th>Payout received</th></tr></thead><tbody>'+currencies.map(c=>{
+   const a=by(d.actions,c),p=by(d.payouts,c),j=by(d.adjustments,c),b=by(d.balances,c);
+   return '<tr><td>'+esc(c)+'</td><td>'+money(a.estimated_commission,c)+'</td><td>'+money(a.confirmed_commission,c)+'</td><td>'+money(a.cancelled_commission,c)+'</td><td>'+money(j.adjustment_total,c)+'</td><td>'+money(b.available_balance,c)+'</td><td>'+money(b.next_payout_amount,c)+'</td><td>'+money(p.payout_received,c)+'</td></tr>';
   }).join("")+'</tbody></table><p><small>Partner data source: '+esc(d.source)+' · refreshed '+esc(new Date(d.generated_at).toLocaleString())+'</small></p>';
  }catch(e){box.textContent=e.message;}
 }
