@@ -1,0 +1,7 @@
+name = "fly-home-safari-support"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-21"
+
+# After deploying, attach the route api.flyhomesafari.com/* or
+# configure a custom route for flyhomesafari.com/api/* in Cloudflare.
+# Add the secret with: npx wrangler secret put OPENAI_API_KEY
