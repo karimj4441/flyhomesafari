@@ -33,6 +33,7 @@ Travelpayouts documents the finance API's currency options as USD, EUR and RUB. 
 - `affiliate_payouts`: actual partner payment records, unique by source and payment UUID.
 - `affiliate_payout_actions`: action-to-payment allocation records.
 - `commission_adjustments`: signed correction/reversal records with a reason.
+- `affiliate_balance_snapshots`: latest available-balance and next-payout snapshot by source and currency.
 
 Partner-imported records must not be copied into `bookings` as if they were separate customer bookings. This avoids double counting.
 
@@ -44,13 +45,16 @@ Partner-imported records must not be copied into `bookings` as if they were sepa
 4. Preserve cancelled actions and negative adjustments for audit history.
 5. Upsert partner actions by `(source, action_id)` and payments by `(source, payment_uuid)`; imports must be safe to repeat.
 6. Match payout allocations by source, payment UUID and action ID. Do not add allocation amounts on top of payment totals.
-7. Show the source and last successful import time beside imported figures.
+7. Show the source and last successful import time beside imported figures. The current implementation records a snapshot fetch time for balance/next-payout values; a unified last-successful-import indicator is still a useful future improvement.
 8. Keep the Travelpayouts API token in a Cloudflare Worker secret only. Never place it in browser JavaScript, public HTML, GitHub, or chat.
 9. Do not claim the ledger is live until D1 is migrated, the Worker import is implemented and deployed, and records are reconciled against the partner Finance dashboard.
 
 ## Current implementation status
 
-The D1 schema now defines the separate tables above. The existing owner Worker and dashboard still expose only the original manual booking report. The new tables are not yet read or written by the API, and no Travelpayouts token has been configured. Therefore this is a database foundation, not an active commission/payout dashboard. Apply the updated schema to the Cloudflare D1 database before deploying code that uses these tables.
+The repository now contains the finance ledger schema, an authenticated Worker import endpoint, and an owner-dashboard finance panel. The importer upserts Travelpayouts actions, payment records, payout allocations, and current balance/next-payout snapshots. The API token is read only from the Worker secret named `TRAVELPAYOUTS_API_TOKEN`.
+
+This is implemented code, not a live finance service yet. The production D1 database ID remains a placeholder in Wrangler configuration; Cloudflare D1 has not been confirmed migrated; the Worker has not been confirmed deployed; the Travelpayouts secret and account API access have not been configured; and no live import has been reconciled against the Travelpayouts dashboard. Do not represent the dashboard as live until those steps are complete.
+
 
 ## Official references
 
