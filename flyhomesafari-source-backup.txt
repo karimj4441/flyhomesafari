@@ -2,8 +2,44 @@ FLY HOME SAFARI — COMPLETE WEBSITE SOURCE BACKUP
 Repository: https://github.com/karimj4441/flyhomesafari
 Branch: main
 Prepared: 2026-12-21
-Includes all 13 root-level website, policy, search and AI-support configuration files as fetched from main.
+Includes all 14 root-level website, policy, support-backend and configuration files as fetched from main.
 Restore instructions: split this text at each "========== FILE:" marker and save the contents under the exact filename shown. This is a readable text backup, not an executable ZIP.
+
+
+
+========== FILE: AI_SUPPORT_DEPLOYMENT.md ==========
+GIT BLOB SHA: 1980e0b8335f7969792e00fc956aa2252b7ca7cf
+
+# Fly Home Safari — AI support deployment
+
+The website currently uses guided FAQ answers. The genuine AI backend is prepared in `cloudflare-worker.js`, but it is NOT live until the owner completes the secure deployment steps below.
+
+## What the owner needs
+- A Cloudflare account.
+- An OpenAI API Platform account with billing enabled and an API key.
+- Access to the Fly Home Safari GitHub repository.
+
+## Security rules
+- Never paste the OpenAI API key into HTML, JavaScript served to visitors, GitHub source files, email, or chat.
+- Store it only as a Cloudflare Worker secret named `OPENAI_API_KEY`.
+- Set an API usage budget/limit in the OpenAI Platform billing settings.
+- Do not send passwords, payment card data, one-time codes, or passport scans to the support assistant.
+
+## Deploy the Worker
+1. Sign in to Cloudflare and open Workers & Pages.
+2. Create a new Worker named `fly-home-safari-support`.
+3. Replace its starter code with the contents of `cloudflare-worker.js`.
+4. In the Worker settings, add a secret named `OPENAI_API_KEY` and paste the API key there.
+5. Deploy the Worker and keep its `workers.dev` URL.
+6. Test a POST request to `/api/support` with JSON body `{"message":"How do I search for flights?"}` from the Fly Home Safari site origin. The endpoint only allows requests from `https://flyhomesafari.com`.
+
+## Final connection
+The public More Help page still needs its chat interface connected to the deployed Worker URL and tested on desktop and mobile. Do not advertise live AI support until that test succeeds.
+
+## Important
+GitHub Pages does not execute Cloudflare Worker code. The Worker is a separate secure backend. The owner must deploy it and create the API key secret; these steps cannot be completed from the static GitHub repository alone.
+
+========== END FILE: AI_SUPPORT_DEPLOYMENT.md ==========
 
 
 ========== FILE: CNAME ==========
@@ -12,6 +48,7 @@ GIT BLOB SHA: a7fc162ec82b256ba6a1924eabb6b24e94ae2ac9
 flyhomesafari.com
 ========== END FILE: CNAME ==========
 
+
 ========== FILE: README.md ==========
 GIT BLOB SHA: d8884916e8fde9973f026113ef01b9f96112f0d3
 
@@ -19,6 +56,7 @@ GIT BLOB SHA: d8884916e8fde9973f026113ef01b9f96112f0d3
 Official website for Fly Home Safari travel and flight booking services
 
 ========== END FILE: README.md ==========
+
 
 ========== FILE: cloudflare-worker.js ==========
 GIT BLOB SHA: 772d0707625484ddb1192dccd7206c9cb994cd5c
@@ -71,6 +109,7 @@ export default {
 };
 ========== END FILE: cloudflare-worker.js ==========
 
+
 ========== FILE: flights-from-united-kingdom.html ==========
 GIT BLOB SHA: 393fe25f08e1eab2752f143bb37104a37cf867cd
 
@@ -114,6 +153,7 @@ GIT BLOB SHA: 393fe25f08e1eab2752f143bb37104a37cf867cd
 </body></html>
 ========== END FILE: flights-from-united-kingdom.html ==========
 
+
 ========== FILE: flights-from-united-states.html ==========
 GIT BLOB SHA: bac6e8eea16be6dbde7cb4f0b74c6c276f604a23
 
@@ -156,6 +196,7 @@ GIT BLOB SHA: bac6e8eea16be6dbde7cb4f0b74c6c276f604a23
 <footer><div class="wrap foot"><span>© 2026 Fly Home Safari</span><span><a href="/">Home</a> · <a href="/#booking">Flights</a> · <a href="mailto:support@flyhomesafari.com">Customer support</a> · <a href="/more-help.html">More help</a></span></div> · <a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
 </body></html>
 ========== END FILE: flights-from-united-states.html ==========
+
 
 ========== FILE: index.html ==========
 GIT BLOB SHA: 1a4dd760b6ac0d0c3a3be72a2737a0df6a626d15
@@ -462,6 +503,7 @@ function openFlightPartner(){window.open("https://aviasales.tpm.li/747Cp28D","_b
 </body></html>
 ========== END FILE: index.html ==========
 
+
 ========== FILE: management.html ==========
 GIT BLOB SHA: c5fd68adbe32ef148073c8cfe3abdb77289095eb
 
@@ -479,6 +521,7 @@ GIT BLOB SHA: c5fd68adbe32ef148073c8cfe3abdb77289095eb
 <section class="panel"><h2>Owner links</h2><div class="links"><a href="index.html">Open customer website</a><a href="https://www.pesapal.com/tz/business">Pesapal business account</a><a href="https://www.pesapal.com/tz/business/online/payments-page">Pesapal payment page</a></div></section>
 </main></body></html>
 ========== END FILE: management.html ==========
+
 
 ========== FILE: more-help.html ==========
 GIT BLOB SHA: 9e77cbf6fe56ccc77edd87db9db1fadc836649e9
@@ -551,6 +594,7 @@ document.getElementById("reveal").addEventListener("click",function(){var box=do
 </body></html>
 ========== END FILE: more-help.html ==========
 
+
 ========== FILE: privacy-policy.html ==========
 GIT BLOB SHA: b781137ecc478d7d0b9d9cdd802f94c8a7964756
 
@@ -582,6 +626,7 @@ a{color:#155a78}footer{border-top:1px solid #e1e5e9;padding:22px;text-align:cent
 </main><footer>© 2026 Fly Home Safari · <a href="/">Home</a> · <a href="/terms.html">Terms of Use</a> · <a href="/more-help.html">More Help</a></footer></body></html>
 ========== END FILE: privacy-policy.html ==========
 
+
 ========== FILE: robots.txt ==========
 GIT BLOB SHA: f9ea76656d8448dadc5ec12e19e503c8ba485d57
 
@@ -591,6 +636,7 @@ Allow: /
 Sitemap: https://flyhomesafari.com/sitemap.xml
 
 ========== END FILE: robots.txt ==========
+
 
 ========== FILE: sitemap.xml ==========
 GIT BLOB SHA: 5e1fb30ceebee72c1d3df0bd348a7e380d3124ae
@@ -627,6 +673,7 @@ GIT BLOB SHA: 5e1fb30ceebee72c1d3df0bd348a7e380d3124ae
 
 ========== END FILE: sitemap.xml ==========
 
+
 ========== FILE: terms.html ==========
 GIT BLOB SHA: da89bd2ae9a8530514028730f2488d15dd9e180d
 
@@ -657,6 +704,7 @@ a{color:#155a78}footer{border-top:1px solid #e1e5e9;padding:22px;text-align:cent
 <p class="notice">These terms are a working draft for the current referral/search model. They should receive local legal review before being treated as final contractual terms, especially for consumer rights, liability, governing law and any direct agency services.</p>
 </main><footer>© 2026 Fly Home Safari · <a href="/">Home</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/more-help.html">More Help</a></footer></body></html>
 ========== END FILE: terms.html ==========
+
 
 ========== FILE: wrangler.toml ==========
 GIT BLOB SHA: 9a9d1d59525796ba1a29a12ce88d1a96637950e3
