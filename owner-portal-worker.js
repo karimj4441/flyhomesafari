@@ -66,6 +66,18 @@ async function importTravelpayouts(env) {
     }
     if (pages >= 100 && offset < total) throw new Error("Payout allocation import reached the safety pagination limit.");
   }
+  const [balanceData, nextPayoutData] = await Promise.all([
+    tpGet("/get_user_balance", token),
+    tpGet("/get_user_next_payout", token)
+  ]);
+  for (const currency of summary.currencies) {
+    const available = Number(balanceData?.balance?.[currency] || 0);
+    const nextAmount = Number(nextPayoutData?.next_payout?.[currency] || 0);
+    await db.prepare(
+      "INSERT INTO affiliate_balance_snapshots (source,currency,available_balance,next_payout_amount,fetched_at) VALUES (?,?,?,?,datetime('now')) ON CONFLICT(source,currency) DO UPDATE SET available_balance=excluded.available_balance,next_payout_amount=excluded.next_payout_amount,fetched_at=datetime('now')"
+    ).bind("travelpayouts", currency.toUpperCase(), available, nextAmount).run();
+  }
+  summary.balance_snapshots = summary.currencies.length;
   return summary;
 }
 
@@ -202,7 +214,7 @@ export default {
 
     if (url.pathname === "/api/owner/finance" && request.method === "GET") {
       try {
-        const [actions, payouts, adjustments] = await Promise.all([
+        const [actions, payouts, adjustments, balances] = await Promise.all([
           env.DB.prepare(
             "SELECT currency, SUM(CASE WHEN action_state='processing' THEN commission_amount ELSE 0 END) estimated_commission, SUM(CASE WHEN action_state='paid' THEN commission_amount ELSE 0 END) confirmed_commission, SUM(CASE WHEN action_state='cancelled' THEN commission_amount ELSE 0 END) cancelled_commission, COUNT(*) action_count FROM affiliate_actions GROUP BY currency ORDER BY currency"
           ).all(),
@@ -211,6 +223,9 @@ export default {
           ).all(),
           env.DB.prepare(
             "SELECT currency, SUM(amount) adjustment_total, COUNT(*) adjustment_count FROM commission_adjustments GROUP BY currency ORDER BY currency"
+          ).all(),
+          env.DB.prepare(
+            "SELECT currency,available_balance,next_payout_amount,fetched_at FROM affiliate_balance_snapshots WHERE source='travelpayouts' ORDER BY currency"
           ).all()
         ]);
         return response({
@@ -218,7 +233,8 @@ export default {
           source: "Cloudflare D1 affiliate ledger",
           actions: actions.results || [],
           payouts: payouts.results || [],
-          adjustments: adjustments.results || []
+          adjustments: adjustments.results || [],
+          balances: balances.results || []
         }, 200, origin);
       } catch (error) {
         console.error("Finance ledger unavailable:", error?.message || "unknown");
