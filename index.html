@@ -254,6 +254,18 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
   }
   .destination:hover img,.trust-item:hover,.deal:hover{transform:none!important}
 }
+
+/* Clear, mobile-friendly hotel provider results */
+#hotelAlternatives{padding:18px;margin-top:16px;border-radius:12px;background:#22262d;border:1px solid #4a515b;color:#f1f2f3}
+.hotel-results-title{font-size:19px;line-height:1.3;margin:0 0 5px;color:#f1f2f3}
+.hotel-results-summary{font-size:12px;color:#c1c7d0;margin:0 0 14px}
+.hotel-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 13px}
+.hotel-provider{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #555d68;border-radius:9px;background:#292e36;color:#f1f2f3;text-decoration:none}
+.hotel-provider strong{font-size:14px;color:#e1c58f}
+.hotel-provider span{font-size:11px;color:#c1c7d0}
+.hotel-provider .hotel-provider-action{margin-top:5px;font-size:12px;font-weight:800;color:#e1c58f}
+.hotel-results-disclosure{display:block;font-size:11px;line-height:1.5;color:#b4bbc5}
+@media(max-width:520px){#hotelAlternatives{padding:14px}.hotel-provider-grid{grid-template-columns:1fr}.hotel-provider{padding:13px}}
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
@@ -417,8 +429,40 @@ var booking=new URL("https://www.booking.com/searchresults.html");
 booking.searchParams.set("ss",destination);booking.searchParams.set("checkin",checkin);booking.searchParams.set("checkout",checkout);booking.searchParams.set("group_adults",String(guests));booking.searchParams.set("no_rooms",String(rooms));booking.searchParams.set("lang","en-us");
 var expedia=new URL("https://www.expedia.com/Hotels-Search");
 expedia.searchParams.set("destination",destination);expedia.searchParams.set("startDate",checkin);expedia.searchParams.set("endDate",checkout);expedia.searchParams.set("adults",String(guests));expedia.searchParams.set("rooms",String(rooms));
-var safeDestination=destination.replace(/[&<>"]/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch];});
-panel.innerHTML='<strong>Choose a booking provider for '+safeDestination+'</strong><p>'+guests+' guest'+(guests===1?'':'s')+' · '+rooms+' room'+(rooms===1?'':'s')+' · '+checkin+' to '+checkout+'</p><p><a href="'+booking.href+'" target="_blank" rel="noopener noreferrer">Search on Booking.com ↗</a> &nbsp; <a href="'+expedia.href+'" target="_blank" rel="noopener noreferrer">Search on Expedia ↗</a></p><small>Prices, availability and booking conditions are confirmed by the provider. These direct links are not yet affiliate-tracked.</small>';
+var startDate=checkin.split("-").map(Number);
+var endDate=checkout.split("-").map(Number);
+var nights=Math.round((Date.UTC(endDate[0],endDate[1]-1,endDate[2])-Date.UTC(startDate[0],startDate[1]-1,startDate[2]))/86400000);
+panel.textContent="";
+var heading=document.createElement("h3");
+heading.className="hotel-results-title";
+heading.textContent="Stay options for "+destination;
+var summary=document.createElement("p");
+summary.className="hotel-results-summary";
+summary.textContent=checkin+" to "+checkout+" · "+nights+" night"+(nights===1?"":"s")+" · "+guests+" guest"+(guests===1?"":"s")+" · "+rooms+" room"+(rooms===1?"":"s");
+var providers=document.createElement("div");
+providers.className="hotel-provider-grid";
+function addProvider(name,description,url){
+  var link=document.createElement("a");
+  link.className="hotel-provider";
+  link.href=url;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  var label=document.createElement("strong");
+  label.textContent=name;
+  var detail=document.createElement("span");
+  detail.textContent=description;
+  var action=document.createElement("span");
+  action.className="hotel-provider-action";
+  action.textContent="Open search ↗";
+  link.appendChild(label);link.appendChild(detail);link.appendChild(action);
+  providers.appendChild(link);
+}
+addProvider("Booking.com","Browse accommodation options",booking.href);
+addProvider("Expedia","Compare hotels and stays",expedia.href);
+var disclosure=document.createElement("small");
+disclosure.className="hotel-results-disclosure";
+disclosure.textContent="These are direct links, not affiliate-tracked at present. Prices, availability, taxes and booking conditions are confirmed by each provider.";
+panel.appendChild(heading);panel.appendChild(summary);panel.appendChild(providers);panel.appendChild(disclosure);
 panel.hidden=false;notice.classList.remove("show");
 }
 function setFlightDestination(place){document.getElementById("flightHotelSuggestion").setAttribute("data-destination",place);var banner=document.getElementById("selectedFlightDestination");banner.hidden=false;banner.textContent="DESTINATION SELECTED: "+place;document.getElementById("flightSearchHeading").textContent="Find flights to "+place;var intro=document.querySelector(".flight-search-intro p");if(intro)intro.textContent="Your destination is "+place+". Confirm it in the flight search, then enter your departure city and travel dates.";var root=document.getElementById("tpwl-search");function applyDestination(){var fields=root?root.querySelectorAll("input,select"):[];var candidates=Array.from(fields).filter(function(field){var hint=((field.getAttribute("placeholder")||"")+" "+(field.getAttribute("aria-label")||"")+" "+(field.name||"")+" "+(field.id||"")).toLowerCase();return /destination|arrival|\bto\b/.test(hint)&&!/from|departure|origin/.test(hint);});if(!candidates.length)return false;var field=candidates[0];field.value=place;field.dispatchEvent(new Event("input",{bubbles:true}));field.dispatchEvent(new Event("change",{bubbles:true}));return true;}if(!applyDestination()&&root&&window.MutationObserver){var observer=new MutationObserver(function(){if(applyDestination())observer.disconnect();});observer.observe(root,{childList:true,subtree:true});window.setTimeout(function(){observer.disconnect();},12000);}document.getElementById("suggestionNote").textContent="Destination selected: "+place+". Please confirm the destination in the flight search and complete your departure city and dates.";}
