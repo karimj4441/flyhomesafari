@@ -2,6 +2,11 @@ name = "fly-home-safari-support"
 main = "cloudflare-worker.js"
 compatibility_date = "2026-12-21"
 
-# After deploying, attach the route api.flyhomesafari.com/* or
-# configure a custom route for flyhomesafari.com/api/* in Cloudflare.
-# Add the secret with: npx wrangler secret put OPENAI_API_KEY
+# Use api.flyhomesafari.com as the Worker origin.
+# Wrangler creates/manages the custom-domain DNS record and certificate.
+routes = [
+  { pattern = "api.flyhomesafari.com", custom_domain = true }
+]
+
+# Add the secret in Cloudflare as OPENAI_API_KEY.
+# Never commit the key to this repository.
