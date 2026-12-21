@@ -235,7 +235,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
 <script>
-(function(){var script=document.createElement("script");script.async=1;script.type="module";script.src="https://tpwgt.com/wl_web/main.js?wl_id=26125";document.head.appendChild(script);})();
+(function(){var script=document.createElement("script");script.async=1;script.type="module";script.src="https://tpwgt.com/wl_web/main.js?wl_id=26125";script.onerror=function(){var fallback=document.getElementById("flightWidgetFallback");if(fallback)fallback.hidden=false;};document.head.appendChild(script);})();
 </script>
 <script type="application/ld+json">
 {
@@ -291,6 +291,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
   <div id="tpwl-search"></div>
   <div id="tpwl-tickets"></div>
 </div>
+<div id="flightWidgetFallback" class="search-note" role="status" aria-live="polite" hidden>The flight search could not load just now. You can still open our flight partner in a new tab to continue searching. <a href="https://aviasales.tpm.li/747Cp28D" target="_blank" rel="noopener noreferrer">Open flight search ↗</a></div>
 <p class="search-assurance" style="margin:10px 0 0">Some flight searches may use partner or affiliate links. If you complete an eligible booking, Fly Home Safari may earn a commission at no extra cost to you. The airline or travel partner handles booking, payment and ticket confirmation.</p>
 <div class="journey-next-step"><div><strong>Found a flight? Make the rest of your trip just as easy.</strong><span>Explore accommodation at your destination after comparing your flight options.</span></div><button type="button" id="flightHotelSuggestion">Explore places to stay</button></div>
 </div>
