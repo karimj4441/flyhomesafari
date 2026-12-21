@@ -475,7 +475,7 @@ var disclosure=document.createElement("small");
 disclosure.className="hotel-results-disclosure";
 disclosure.textContent="These are direct links, not affiliate-tracked at present. Prices, availability, taxes and booking conditions are confirmed by each provider.";
 panel.appendChild(heading);panel.appendChild(summary);panel.appendChild(providers);panel.appendChild(disclosure);
-panel.hidden=false;notice.classList.remove("show");
+panel.hidden=false;panel.classList.add("show");notice.classList.remove("show");
 }
 
 /* Bind hotel search directly and provide visible feedback if it fails. */
