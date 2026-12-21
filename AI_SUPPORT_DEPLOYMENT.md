@@ -14,7 +14,7 @@
 4. Deploy owner-portal-worker.js as fly-home-safari-owner with D1 binding DB.
 5. Set OWNER_EMAIL to your exact private sign-in email (not a shared inbox).
 6. Route flyhomesafari.com/api/owner/* to this Worker. The hostname must be proxied through Cloudflare.
-7. In Cloudflare Zero Trust → Access → Applications, protect BOTH https://flyhomesafari.com/management.html and https://flyhomesafari.com/api/owner/* with allow policies for your exact owner email only. Never allow Everyone or an entire public email domain.
+7. In Cloudflare Zero Trust → Access → Applications, protect ALL THREE https://flyhomesafari.com/management.html, https://flyhomesafari.com/owner-portal.html and https://flyhomesafari.com/api/owner/* with allow policies for your exact owner email only. Never allow Everyone or an entire public email domain.
 8. Open https://flyhomesafari.com/management.html, sign in, and test that an unapproved email is denied.
 
 ## Reporting limits
