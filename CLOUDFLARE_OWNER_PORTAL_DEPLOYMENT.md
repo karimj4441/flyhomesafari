@@ -69,6 +69,7 @@ Expected tables:
 - `affiliate_payouts`
 - `affiliate_payout_actions`
 - `commission_adjustments`
+- `affiliate_balance_snapshots`
 
 Do not run destructive `DROP TABLE` commands. Keep a backup before any future schema migration.
 
@@ -116,13 +117,13 @@ Ensure the route does not conflict with another Worker route. Keep the public we
 
 Do not paste the token into chat, GitHub, HTML, JavaScript, or this configuration file.
 
-When the Travelpayouts import implementation is ready, store the token as a Worker secret. From a trusted computer authenticated to the correct Cloudflare account:
+The Travelpayouts import implementation is now present in `owner-portal-worker.js`. Store the token as a Worker secret before attempting an import. From a trusted computer authenticated to the correct Cloudflare account:
 
 ```bash
 npx wrangler secret put TRAVELPAYOUTS_API_TOKEN --config=./wrangler-owner.toml
 ```
 
-Enter the token only into the hidden terminal prompt. This secret is not used by the current Worker code until the import feature is implemented and deployed. Adding a secret alone does not enable imports.
+Enter the token only into the hidden terminal prompt. The import endpoint is `POST /api/owner/sync-travelpayouts`. It imports action records, payments, payout allocations, current balance, and next-payout snapshots for USD, EUR, and RUB. Adding a secret alone does not enable imports: the Worker must be deployed, the D1 schema applied, and the endpoint protected by Access.
 
 ## 8. Security and functional tests
 
@@ -135,14 +136,18 @@ Before using real customer or commission records:
 6. Request `/api/owner/finance` without Access authentication; confirm it returns 401/403 and no financial data.
 7. Confirm the Worker logs contain no secrets or JWT values.
 8. Confirm the finance page displays no imported totals until real partner data has been imported.
-9. Confirm the public homepage and normal flight search still work.
+9. Run `POST /api/owner/sync-travelpayouts` from the authenticated owner portal and verify imported counts.
+10. Compare action totals, payment records, balances, and next-payout snapshots with Travelpayouts.
+11. Run the import a second time and confirm upserts prevent duplicates.
+12. Confirm the public homepage and normal flight search still work.
 
 ## Important current limitations
 
 - This repository does not contain the real D1 database ID.
 - Cloudflare account, D1, Worker, DNS route, and Access settings have not been configured or verified from this repository connection.
-- The finance endpoint reads the ledger tables but does not yet import Travelpayouts records.
-- The current finance summary is not a full reconciliation statement; payout allocations are stored separately and are not yet shown in the dashboard.
+- The importer and finance endpoint are implemented in the repository, but have not been tested against a live Travelpayouts token or deployed Cloudflare D1 database.
+- Payout allocations are stored for reconciliation but are not currently presented as a detailed allocation report in the dashboard.
+- The balance and next-payout values are partner snapshots, not confirmed cash receipts.
 - Do not treat the owner portal as production-ready until all access and unauthenticated-denial tests pass.
 
 ## Official Cloudflare documentation
