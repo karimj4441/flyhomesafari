@@ -1,8 +1,17 @@
 name = "fly-home-safari-owner"
 main = "owner-portal-worker.js"
 compatibility_date = "2026-12-21"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-home-safari-owner"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"
-# Set OWNER_EMAIL to the single owner identity allowed by Cloudflare Access.
+
+# Configure these as Worker environment variables in Cloudflare:
+# OWNER_EMAIL = the exact email allowed to use the private portal
+# CF_ACCESS_TEAM_DOMAIN = your-team.cloudflareaccess.com (no https://)
+# CF_ACCESS_AUD = the Application Audience (AUD) tag from Cloudflare Access
+# Do not commit secrets or Access service tokens to this repository.
+
+# Add a Worker route in Cloudflare after the Pages hostname is proxied:
+# flyhomesafari.com/api/owner/*
