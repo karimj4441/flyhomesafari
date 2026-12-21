@@ -74,3 +74,14 @@ CREATE TABLE IF NOT EXISTS commission_adjustments (
  UNIQUE(source, adjustment_ref)
 );
 CREATE INDEX IF NOT EXISTS idx_commission_adjustments_date ON commission_adjustments(adjusted_at);
+
+-- Latest partner balance snapshots. These are account snapshots, not payout receipts.
+CREATE TABLE IF NOT EXISTS affiliate_balance_snapshots (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ source TEXT NOT NULL,
+ currency TEXT NOT NULL CHECK(currency IN ('USD','EUR','RUB')),
+ available_balance REAL NOT NULL,
+ next_payout_amount REAL NOT NULL,
+ fetched_at TEXT NOT NULL DEFAULT (datetime('now')),
+ UNIQUE(source, currency)
+);
