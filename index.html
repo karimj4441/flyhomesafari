@@ -204,6 +204,28 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .booking-guidance a{color:#245b49}
 @media(max-width:850px){.navlinks{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.nav{height:auto;min-height:76px;padding:10px 0;flex-wrap:wrap}.support{white-space:nowrap}}
 @media(max-width:520px){.navlinks{display:flex;order:3;width:100%;justify-content:space-between;gap:7px;font-size:11px}.nav{height:auto;min-height:66px}.support{font-size:11px;padding:9px 11px}}
+
+/* Mobile booking form: comfortable tap targets and readable iPhone inputs */
+@media(max-width:520px){
+  #hotelForm .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #hotelForm .field:first-child{grid-column:1/-1}
+  #hotelForm .field input,#hotelForm .field select{
+    min-width:0;width:100%;height:50px;padding:0 11px;font-size:16px;border-radius:9px;
+  }
+  #hotelForm .field label{font-size:10px;letter-spacing:.045em;margin-bottom:7px}
+  #hotelForm .search-actions{gap:12px;margin-top:16px}
+  #hotelForm .fineprint{font-size:12px;line-height:1.55}
+  #hotelForm .search-btn{min-height:50px;font-size:15px;border-radius:9px}
+  #hotelForm .stay22-panel{padding:16px!important;margin-top:17px!important}
+  #hotelForm .stay22-panel h3{font-size:19px!important;line-height:1.3}
+  #hotelForm .stay22-panel p{font-size:13px;line-height:1.55}
+  #hotelAlternatives{overflow-wrap:anywhere;line-height:1.55}
+  #hotelAlternatives a{display:inline-block;padding:8px 0;font-weight:700}
+}
+@media(max-width:360px){
+  #hotelForm .fields{gap:9px}
+  #hotelForm .field input,#hotelForm .field select{padding:0 8px}
+}
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
