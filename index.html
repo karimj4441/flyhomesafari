@@ -237,6 +237,17 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .skip-link{position:absolute;top:8px;left:8px;z-index:1000;padding:11px 15px;border-radius:6px;background:#fff;color:#17324d;font-weight:800;transform:translateY(-160%);box-shadow:0 3px 14px #0003}
 .skip-link:focus{transform:translateY(0);outline:3px solid #c9a96e;outline-offset:2px}
 #home:focus{outline:none}
+/* Respect visitors who request reduced motion in their device settings. */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+  .destination:hover img,.trust-item:hover,.deal:hover{transform:none!important}
+}
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
