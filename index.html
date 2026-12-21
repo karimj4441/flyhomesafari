@@ -294,7 +294,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 <a class="support" href="#contact">Help &amp; support</a>
 </div></header>
 <main id="home" tabindex="-1">
-<section class="hero"><div class="wrap hero-content"><div class="eyebrow">A world of journeys awaits</div><h1>Where will your<br>next journey take you?</h1><p>From a quick getaway to a big adventure, let’s find a way to get you there.</p></div></section>
+<section class="hero" aria-labelledby="heroHeading"><div class="wrap hero-content"><div class="eyebrow">A world of journeys awaits</div><h1 id="heroHeading">Where will your<br>next journey take you?</h1><p>From a quick getaway to a big adventure, let’s find a way to get you there.</p></div></section>
 <div class="wrap search-wrap" id="booking">
 <div class="search-card">
 <div class="tabs" role="tablist" aria-label="Choose a travel search"><button class="tab active" id="flightTab" type="button" role="tab" aria-selected="true" aria-controls="flightForm" onclick="switchTab('flights')">✈ &nbsp;Flights</button><button class="tab" id="hotelTab" type="button" role="tab" aria-selected="false" aria-controls="hotelForm" onclick="switchTab('hotels')">▣ &nbsp;Hotels</button></div>
@@ -338,8 +338,8 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 <a class="trust-item" href="#travel-ideas"><div class="trust-icon">☀</div><div><strong>Travel your way</strong><span>Trips for work, study or a break</span></div></a>
 <a class="trust-item" href="#faq"><div class="trust-icon">♡</div><div><strong>Here to help</strong><span>Friendly support when you need it</span></div></a>
 </div>
-<section class="content" id="destinations"><div class="wrap">
-<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little wonder is waiting</div><h2>Find a place to fall in love with</h2><p>Beautiful places, unforgettable moments and journeys that stay with you.</p></div><div class="destination-controls" aria-label="Destination carousel controls"><button type="button" id="destinationPrev" aria-label="Previous destinations">‹</button><button type="button" id="destinationNext" aria-label="Next destinations">›</button></div></div>
+<section class="content" id="destinations" aria-labelledby="destinationsHeading"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little wonder is waiting</div><h2 id="destinationsHeading">Find a place to fall in love with</h2><p>Beautiful places, unforgettable moments and journeys that stay with you.</p></div><div class="destination-controls" aria-label="Destination carousel controls"><button type="button" id="destinationPrev" aria-label="Previous destinations">‹</button><button type="button" id="destinationNext" aria-label="Next destinations">›</button></div></div>
 <div class="destination-showcase"><div class="destinations" id="destinationCarousel" role="region" aria-label="Featured travel destinations" tabindex="0">
 <a class="destination" href="/destinations/dubai.html" data-destination="Dubai" aria-label="Open Dubai holiday guide"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85" alt="Dubai skyline at dusk" loading="lazy" decoding="async"><div class="destination-info"><h3>Dubai</h3><p>City breaks and desert experiences</p></div></a>
 <a class="destination" href="/destinations/paris.html" data-destination="Paris" aria-label="Open Paris holiday guide"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=85" alt="Paris rooftops and Eiffel Tower" loading="lazy" decoding="async"><div class="destination-info"><h3>Paris</h3><p>Art, culture and iconic streets</p></div></a>
@@ -356,8 +356,8 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 </div></div>
 <div class="destination-page" id="destinationPage" hidden aria-live="polite"><div class="destination-page-hero" id="destinationPageHero"><h3 id="destinationPageTitle"></h3></div><div class="destination-page-body"><div class="destination-mood-label">A CITY TO FALL IN LOVE WITH</div><p id="destinationPageIntro"></p><div class="destination-gallery" id="destinationPageGallery" aria-label="Destination photographs"></div><div class="destination-moments" id="destinationPageMoments"></div><div class="destination-ideas" id="destinationPageIdeas"></div><p class="destination-flight-note">Flight search uses the live partner search. Choose your travel dates to compare available fares and direct-flight options.</p><p class="deal-note">Travel inspiration only. Live holiday prices, discounts and availability are not shown until confirmed through an approved travel partner.</p><div class="destination-page-actions"><a href="#booking" id="destinationFlightLink">Search flights to this destination</a><button type="button" id="destinationHotelLink">Explore places to stay</button><button type="button" id="destinationBack">Back to destinations</button></div></div></div>
 </div></section>
-<section class="content deals" id="travel-ideas"><div class="wrap">
-<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">Plan your escape</div><h2>Travel ideas for every kind of trip</h2></div><p>Fresh inspiration for your next break.</p></div>
+<section class="content deals" id="travel-ideas" aria-labelledby="travelIdeasHeading"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">Plan your escape</div><h2 id="travelIdeasHeading">Travel ideas for every kind of trip</h2></div><p>Fresh inspiration for your next break.</p></div>
 <div class="deal-grid">
 <a class="deal" href="#booking" data-trip="hotels" data-hotel-destination="Mediterranean"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=85" alt="Mediterranean coastal holiday" loading="lazy" decoding="async"><div class="deal-body"><small>Beach holidays</small><h3>Find your sunshine</h3><p>Discover beautiful coastlines, island stays and relaxing escapes.</p></div></a>
 <a class="deal" href="#booking" data-trip="flights"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=85" alt="Travel suitcase ready for a trip" loading="lazy" decoding="async"><div class="deal-body"><small>Worldwide journeys</small><h3>Go somewhere new</h3><p>Start planning a city break or a long-awaited adventure.</p></div></a>
@@ -365,13 +365,13 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 </div>
 <p class="deal-note">These are travel inspiration features, not live offers. Prices, discounts and availability will only be displayed when confirmed by our travel partners.</p>
 </div></section>
-<section class="content" id="why"><div class="wrap about-grid">
+<section class="content" id="why" aria-labelledby="aboutHeading"><div class="wrap about-grid">
 <div class="about-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85" alt="Scenic mountain and lake travel landscape" loading="lazy" decoding="async"></div>
-<div class="about-copy"><div class="eyebrow" style="color:#0755a5">Welcome to Fly Home Safari</div><h2>Good journeys begin with a simple plan.</h2><p>Whether you’re travelling for work, study or a well-earned break, Fly Home Safari makes it easier to start exploring. Find a destination, compare the options and take the next step with confidence.</p><div class="about-points"><div class="point"><span>✓</span>Worldwide travel focus</div><div class="point"><span>✓</span>Simple search experience</div><div class="point"><span>✓</span>Trusted partner bookings</div><div class="point"><span>✓</span>Human support when needed</div></div></div>
+<div class="about-copy"><div class="eyebrow" style="color:#0755a5">Welcome to Fly Home Safari</div><h2 id="aboutHeading">Good journeys begin with a simple plan.</h2><p>Whether you’re travelling for work, study or a well-earned break, Fly Home Safari makes it easier to start exploring. Find a destination, compare the options and take the next step with confidence.</p><div class="about-points"><div class="point"><span>✓</span>Worldwide travel focus</div><div class="point"><span>✓</span>Simple search experience</div><div class="point"><span>✓</span>Trusted partner bookings</div><div class="point"><span>✓</span>Human support when needed</div></div></div>
 </div></section>
 
-<section class="content" id="faq" style="background:#fff"><div class="wrap">
-<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little more information</div><h2>Frequently asked questions</h2></div><p>Helpful answers before you travel.</p></div>
+<section class="content" id="faq" aria-labelledby="faqHeading" style="background:#fff"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little more information</div><h2 id="faqHeading">Frequently asked questions</h2></div><p>Helpful answers before you travel.</p></div>
 <div class="faq-list">
 <details><summary>Can I search for flights on Fly Home Safari?</summary><p>Yes. Our flight search is powered by our travel partner. You can compare available flight options and continue to the partner or airline checkout to complete your booking.</p></details>
 <details><summary>Can I book hotels yet?</summary><p>You can use our hotel search to prepare destination and date details, then open Booking.com or Expedia to check current rooms, prices and complete a booking on that provider’s website. These are direct, non-affiliate links for now: Fly Home Safari does not yet have an integrated hotel inventory or tracked hotel-booking connection.</p></details>
@@ -381,7 +381,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap contact-inner"><div><h2>Need a little help?</h2><p>Customer support contact details will be published here once our official mailbox is active.</p></div><a class="contact-note" href="/more-help.html">More help options</a></div></section>
+<section class="contact" id="contact" aria-labelledby="contactHeading"><div class="wrap contact-inner"><div><h2 id="contactHeading">Need a little help?</h2><p>Customer support contact details will be published here once our official mailbox is active.</p></div><a class="contact-note" href="/more-help.html">More help options</a></div></section>
 </main>
 <footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.<br><span class="ownership-line">Owned by Miimi Agent and Management</span></div><div><a href="#faq" style="color:#c8d8e8">FAQs</a> · <a href="/more-help.html" style="color:#c8d8e8">Help</a> · <a href="/privacy-policy.html" style="color:#c8d8e8">Privacy</a> · <a href="/terms.html" style="color:#c8d8e8">Terms</a> · Serving travellers worldwide</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
 <script>
