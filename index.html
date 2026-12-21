@@ -351,7 +351,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 <div class="field"><label for="guests">GUESTS</label><select id="guests"><option value="2">2 guests</option><option value="1">1 guest</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option></select></div>
 <div class="field"><label for="rooms">ROOMS</label><select id="rooms"><option value="1">1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option></select></div>
 </div>
-<div class="search-actions"><span class="fineprint">Compare accommodation on established booking websites. Prices and availability are confirmed by the booking provider.</span><button class="search-btn" type="button" onclick="searchHotels()">Search hotels&nbsp; →</button></div>
+<div class="search-actions"><span class="fineprint">Compare accommodation on established booking websites. Prices and availability are confirmed by the booking provider.</span><button class="search-btn" id="hotelSearchButton" type="button">Search hotels&nbsp; →</button></div>
 <div id="hotelAlternatives" class="search-note" role="status" aria-live="polite" hidden></div>
 <div class="stay22-panel" style="margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink)">
   <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue)">ACCOMMODATION DISCOVERY</div>
@@ -477,6 +477,26 @@ disclosure.textContent="These are direct links, not affiliate-tracked at present
 panel.appendChild(heading);panel.appendChild(summary);panel.appendChild(providers);panel.appendChild(disclosure);
 panel.hidden=false;notice.classList.remove("show");
 }
+
+/* Bind hotel search explicitly and surface any runtime issue to the visitor. */
+(function(){
+  var button=document.getElementById("hotelSearchButton");
+  if(!button)return;
+  button.addEventListener("click",function(event){
+    event.preventDefault();
+    try{
+      searchHotels();
+    }catch(error){
+      var notice=document.getElementById("partnerNotice");
+      if(notice){
+        notice.textContent="Hotel search could not be prepared. Please refresh the page and try again.";
+        notice.classList.add("show");
+      }
+      console.error("Fly Home Safari hotel search error:",error);
+    }
+  });
+})();
+
 function setFlightDestination(place){document.getElementById("flightHotelSuggestion").setAttribute("data-destination",place);var banner=document.getElementById("selectedFlightDestination");banner.hidden=false;banner.textContent="DESTINATION SELECTED: "+place;document.getElementById("flightSearchHeading").textContent="Find flights to "+place;var intro=document.querySelector(".flight-search-intro p");if(intro)intro.textContent="Your destination is "+place+". Confirm it in the flight search, then enter your departure city and travel dates.";var root=document.getElementById("tpwl-search");function applyDestination(){var fields=root?root.querySelectorAll("input,select"):[];var candidates=Array.from(fields).filter(function(field){var hint=((field.getAttribute("placeholder")||"")+" "+(field.getAttribute("aria-label")||"")+" "+(field.name||"")+" "+(field.id||"")).toLowerCase();return /destination|arrival|\bto\b/.test(hint)&&!/from|departure|origin/.test(hint);});if(!candidates.length)return false;var field=candidates[0];field.value=place;field.dispatchEvent(new Event("input",{bubbles:true}));field.dispatchEvent(new Event("change",{bubbles:true}));return true;}if(!applyDestination()&&root&&window.MutationObserver){var observer=new MutationObserver(function(){if(applyDestination())observer.disconnect();});observer.observe(root,{childList:true,subtree:true});window.setTimeout(function(){observer.disconnect();},12000);}document.getElementById("suggestionNote").textContent="Destination selected: "+place+". Please confirm the destination in the flight search and complete your departure city and dates.";}
 var destinationGuides={
   "Dubai":{gallery:["https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1715109862442-0048f453915e?auto=format&fit=crop&w=1000&q=85","https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1000&q=85"],image:"https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=90",intro:"Dubai has a way of making an ordinary day feel extraordinary. Watch the skyline glow at sunset, wander through beautiful spaces, taste something unforgettable and let the desert sky take your breath away.",ideas:["Watch the skyline turn gold at sunset","A night under the desert stars","Slow mornings by the sea"]},
