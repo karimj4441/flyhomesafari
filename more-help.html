@@ -62,4 +62,5 @@ contact:["Customer support","For general questions, email support@flyhomesafari.
 document.querySelectorAll("[data-q]").forEach(function(button){button.addEventListener("click",function(){var item=answers[button.dataset.q];var box=document.getElementById("answer");box.innerHTML="<strong>"+item[0]+"</strong><p>"+item[1]+"</p>";box.classList.add("show");});});
 document.getElementById("reveal").addEventListener("click",function(){var box=document.getElementById("options");var open=box.classList.toggle("show");this.setAttribute("aria-expanded",String(open));this.textContent=open?"Hide more help options":"Show more help options";});
 </script>
+<footer style="text-align:center;padding:22px;font:12px system-ui;color:#aeb6bf;border-top:1px solid #414852">© 2026 Fly Home Safari · <a href="/">Home</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></footer>
 </body></html>
