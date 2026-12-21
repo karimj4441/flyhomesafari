@@ -4,7 +4,7 @@
 
 The Hotels tab now accepts a destination, check-in date, check-out date and guest count. It validates the dates and builds destination/date-specific searches for Booking.com and Expedia. The traveller completes the booking and payment on the selected provider's website.
 
-Important: these direct search links are a functional booking handoff, not an affiliate integration. They do not currently attribute commissions to Fly Home Safari, and Fly Home Safari does not display or guarantee provider prices or availability.
+Important: the site now loads the Fly Home Safari Stay22 Allez script globally, which may optimize eligible Booking.com and Expedia links and apply referral tracking where supported. The hotel search still hands travellers off to the providers, and the live attribution path has not yet been verified in Stay22 reporting. Do not claim that every click or booking is tracked or commissionable. Fly Home Safari does not display or guarantee provider prices or availability.
 
 ## Recommended commission integration: Stay22
 
