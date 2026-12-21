@@ -1,66 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Get help with flights, bookings and your Fly Home Safari journey.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://flyhomesafari.com/more-help.html">
-<meta name="theme-color" content="#171a1f">
-<title>More Help | Fly Home Safari</title>
-<style>
-:root{color-scheme:dark;--bg:#171a1f;--panel:#22262d;--line:#3a4048;--gold:#d3b77f;--text:#f1f2f3;--muted:#b4bbc5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(900px,calc(100% - 32px));margin:auto}
-header{border-bottom:1px solid var(--line);background:#1d2127}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--gold)}.back{font-size:13px;color:var(--gold);font-weight:700}
-main{padding:48px 0 70px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:800}.hero h1{font:500 clamp(34px,6vw,48px)/1.12 Georgia,serif;margin:10px 0}.hero p{color:var(--muted);max-width:650px;margin:0 0 28px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;margin:18px 0;box-shadow:0 12px 30px #0002}.panel h2{font:500 25px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:14px;margin:0 0 18px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice{border:1px solid #505761;background:#292e36;color:var(--text);border-radius:9px;padding:14px;text-align:left;font-weight:700;cursor:pointer}.choice:hover,.choice:focus-visible{border-color:var(--gold);outline:none}.answer{display:none;margin-top:16px;padding:16px;border-radius:9px;background:#191e25;border:1px solid #414852;color:#dce2e9}.answer.show{display:block}.answer strong{color:var(--gold)}.answer p{margin:6px 0 0}
-.support-email{display:inline-block;color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.escalate{display:flex;align-items:center;justify-content:space-between;gap:18px}.primary{border:0;border-radius:8px;background:var(--gold);color:#171a1f;font-weight:900;padding:13px 17px;cursor:pointer}.secondary-options{display:none;gap:12px;margin-top:18px}.secondary-options.show{display:grid;grid-template-columns:1fr 1fr}.email-option{padding:16px;border:1px solid var(--line);border-radius:10px;background:#191e25}.email-option strong{display:block;margin-bottom:5px}.email-option a{color:var(--gold);font-size:14px;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
-@media(max-width:560px){main{padding-top:34px}.panel{padding:18px}.choices,.secondary-options.show{grid-template-columns:1fr}.escalate{display:block}.escalate .primary{width:100%;margin-top:14px}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="/">FLY HOME <span>SAFARI</span></a><a class="back" href="/">← Back to website</a></div></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">WE’RE HERE TO HELP</div><h1>What can we help you with?</h1><p>Start with the support assistant below for quick guidance about flights, bookings and using Fly Home Safari. If you still need personal assistance, you can request another contact option.</p></section>
-<section class="panel" aria-labelledby="assistant-title">
-<h2 id="assistant-title">Support assistant</h2><p class="muted">Guided answers are available now. Live AI chat is being prepared and will appear here once its secure service is connected.</p>
-<p class="muted">Choose the question closest to what you need help with.</p>
-<div class="choices">
-<button class="choice" data-q="flight">Searching for flights</button>
-<button class="choice" data-q="booking">Completing a booking</button>
-<button class="choice" data-q="payment">Payments and ticket confirmation</button>
-<button class="choice" data-q="hotel">Hotel search and stays</button>
-<button class="choice" data-q="changes">Changes, cancellations or refunds</button>
-<button class="choice" data-q="contact">Speaking to customer support</button>
-</div>
-<div class="answer" id="answer" aria-live="polite"></div>
-</section>
-<section class="panel">
-<div class="escalate"><div><h2>Still need more help?</h2><p class="muted" style="margin:6px 0 0">If the support assistant did not resolve your question, you can request our specialist contact options.</p></div><button class="primary" id="reveal" aria-expanded="false">Show more help options</button></div>
-<div class="secondary-options" id="options">
-<div class="email-option"><strong>Booking enquiries</strong><a href="mailto:bookings@flyhomesafari.com">bookings@flyhomesafari.com</a></div>
-<div class="email-option"><strong>Management enquiries</strong><a href="mailto:management@flyhomesafari.com">management@flyhomesafari.com</a></div>
-</div>
-</section>
-<p class="muted">For general customer support, email <a class="support-email" href="mailto:support@flyhomesafari.com">support@flyhomesafari.com</a>.</p>
-</main>
-<footer><div class="wrap">© <span id="year"></span> Fly Home Safari · Your Journey. Our Priority.</div></footer>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Get help with flights, bookings and your Fly Home Safari journey."><meta name="robots" content="index,follow"><link rel="canonical" href="https://flyhomesafari.com/more-help.html"><title>More Help | Fly Home Safari</title><style>
+:root{color-scheme:dark;--bg:#171a1f;--panel:#22262d;--line:#3a4048;--gold:#d3b77f;--text:#f1f2f3;--muted:#b4bbc5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Arial}.wrap{width:min(900px,calc(100% - 32px));margin:auto}a{color:inherit;text-decoration:none}header{border-bottom:1px solid var(--line);background:#1d2127}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900}.brand span{color:var(--gold)}main{padding:42px 0 65px}.hero h1{font:500 clamp(34px,6vw,48px)/1.12 Georgia;margin:8px 0}.hero p,.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0}.panel h2{font:500 25px Georgia;margin:0 0 8px}.log{min-height:100px;max-height:350px;overflow:auto;padding:12px;background:#191e25;border-radius:9px;margin:14px 0}.msg{padding:10px 12px;border-radius:9px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#2a3039}.user{background:#3b3529;margin-left:12%}form{display:flex;gap:9px}input{flex:1;min-width:0;background:#191e25;color:white;border:1px solid #505761;border-radius:9px;padding:13px;font:inherit}.btn{background:var(--gold);color:#171a1f;border:0;border-radius:8px;padding:13px 17px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{padding:13px;background:#292e36;color:white;border:1px solid #505761;border-radius:9px;text-align:left}.answer{display:none;padding:14px;background:#191e25;margin-top:14px;border-radius:9px}.answer.show{display:block}.options{display:none;gap:12px;margin-top:15px}.options.show{display:grid;grid-template-columns:1fr 1fr}.options a{color:var(--gold)}footer{border-top:1px solid var(--line);padding:22px;color:var(--muted);font-size:12px}@media(max-width:560px){form{flex-direction:column}.choices,.options.show{grid-template-columns:1fr}.btn{width:100%}}
+</style></head><body><header><div class="wrap nav"><a class="brand" href="/">FLY HOME <span>SAFARI</span></a><a href="/">← Back to website</a></div></header><main class="wrap"><section class="hero"><p>WE’RE HERE TO HELP</p><h1>What can we help you with?</h1><p>Ask our AI assistant for general guidance. Your airline or travel provider remains the source of truth for booking-specific matters.</p></section>
+<section class="panel"><h2>AI customer support</h2><p class="muted">Do not enter passwords, payment card details, one-time codes or passport information.</p><div id="log" class="log" role="log" aria-live="polite"><div class="msg bot">Hello! I’m the Fly Home Safari support assistant. How can I help?</div></div><form id="chat"><input id="question" maxlength="2000" placeholder="Type your question…" required aria-label="Your question"><button class="btn" id="send">Send message</button></form><p id="state" class="muted" role="status">If the assistant is unavailable, email support@flyhomesafari.com.</p></section>
+<section class="panel"><h2>Quick answers</h2><div class="choices"><button class="choice" data-q="flight">Searching for flights</button><button class="choice" data-q="booking">Completing a booking</button><button class="choice" data-q="payment">Payments and ticket confirmation</button><button class="choice" data-q="hotel">Hotel search and stays</button><button class="choice" data-q="changes">Changes, cancellations or refunds</button><button class="choice" data-q="contact">Speaking to customer support</button></div><div id="answer" class="answer" aria-live="polite"></div></section>
+<section class="panel"><h2>Still need more help?</h2><button class="btn" id="reveal" aria-expanded="false">Show more help options</button><div id="options" class="options"><div>Booking enquiries<br><a href="mailto:bookings@flyhomesafari.com">bookings@flyhomesafari.com</a></div><div>Management enquiries<br><a href="mailto:management@flyhomesafari.com">management@flyhomesafari.com</a></div></div></section><p class="muted">General support: <a href="mailto:support@flyhomesafari.com">support@flyhomesafari.com</a></p></main><footer><div class="wrap">© 2026 Fly Home Safari · <a href="/">Home</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></div></footer>
 <script>
-document.getElementById("year").textContent=new Date().getFullYear();
-var answers={
-flight:["Searching for flights","Enter your departure city, destination and travel dates in the flight search. Compare the available options and choose the one that suits you."],
-booking:["Completing a booking","When you select a flight offer, you will continue to the travel partner or airline to complete the booking. Follow their checkout instructions and check the passenger details carefully."],
-payment:["Payments and ticket confirmation","Payment and ticket confirmation are handled by the airline or booking partner at checkout. Check the provider’s payment instructions and look for its confirmation email after purchase."],
-hotel:["Hotel search and stays","Our hotel connection is still being prepared. Live hotel prices and room availability are not available on Fly Home Safari yet."],
-changes:["Changes, cancellations or refunds","If you booked through an airline or travel partner, contact the provider shown on your booking confirmation. Its fare rules determine whether changes or refunds are available."],
-contact:["Customer support","For general questions, email support@flyhomesafari.com. If you still need specialist booking or management assistance, use the More Help options below."]
-};
-document.querySelectorAll("[data-q]").forEach(function(button){button.addEventListener("click",function(){var item=answers[button.dataset.q];var box=document.getElementById("answer");box.innerHTML="<strong>"+item[0]+"</strong><p>"+item[1]+"</p>";box.classList.add("show");});});
-document.getElementById("reveal").addEventListener("click",function(){var box=document.getElementById("options");var open=box.classList.toggle("show");this.setAttribute("aria-expanded",String(open));this.textContent=open?"Hide more help options":"Show more help options";});
-</script>
-<footer style="text-align:center;padding:22px;font:12px system-ui;color:#aeb6bf;border-top:1px solid #414852">© 2026 Fly Home Safari · <a href="/">Home</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></footer>
-</body></html>
+const log=document.getElementById("log"),form=document.getElementById("chat"),q=document.getElementById("question"),send=document.getElementById("send"),state=document.getElementById("state");function add(t,k){let e=document.createElement("div");e.className="msg "+k;e.textContent=t;log.appendChild(e);log.scrollTop=log.scrollHeight}form.onsubmit=async e=>{e.preventDefault();let message=q.value.trim();if(!message)return;add(message,"user");q.value="";send.disabled=true;send.textContent="Sending…";state.textContent="Preparing a response…";try{let r=await fetch("https://api.flyhomesafari.com/api/support",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})}),d=await r.json();if(!r.ok)throw Error(d.error||"Unavailable");add(d.answer,"bot");state.textContent="AI support is available. For booking confirmation, contact your travel provider."}catch{add("I cannot connect right now. Please email support@flyhomesafari.com.","bot");state.textContent="Connection unavailable. Please use the support email."}finally{send.disabled=false;send.textContent="Send message";q.focus()}};
+const a={flight:"Enter your departure city, destination and travel dates in the flight search. Compare options and choose one.",booking:"After selecting a flight, you continue to the airline or travel partner to complete checkout. Check passenger details carefully.",payment:"Payment and ticket confirmation are handled by the airline or booking partner. Check its instructions and confirmation email.",hotel:"Live hotel prices and room availability are not currently enabled on Fly Home Safari.",changes:"Contact the airline or travel partner shown on your booking confirmation. Its fare rules determine changes and refunds.",contact:"Email support@flyhomesafari.com for general questions. Specialist contacts are available below."};document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{let x=document.getElementById("answer");x.textContent=a[b.dataset.q];x.classList.add("show")});document.getElementById("reveal").onclick=function(){let x=document.getElementById("options"),v=x.classList.toggle("show");this.setAttribute("aria-expanded",String(v));this.textContent=v?"Hide more help options":"Show more help options"};
+</script></body></html>
