@@ -231,6 +231,11 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .tabs .tab:focus-visible{outline:3px solid #c49a61;outline-offset:-3px;border-radius:6px}
 .tabs .tab[aria-selected="true"]{font-weight:900}
 #flightForm[hidden],#hotelForm[hidden]{display:none!important}
+
+/* Keyboard skip link */
+.skip-link{position:absolute;top:8px;left:8px;z-index:1000;padding:11px 15px;border-radius:6px;background:#fff;color:#17324d;font-weight:800;transform:translateY(-160%);box-shadow:0 3px 14px #0003}
+.skip-link:focus{transform:translateY(0);outline:3px solid #c9a96e;outline-offset:2px}
+#home:focus{outline:none}
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
@@ -270,12 +275,13 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 </script>
 </head>
 <body>
+<a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">✈</span><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
 <nav class="navlinks"><a href="#booking">Flights</a><a href="#booking" onclick="switchTab('hotels')">Hotels</a><a href="#destinations">Destinations</a><a href="#why">About us</a></nav>
 <a class="support" href="#contact">Help &amp; support</a>
 </div></header>
-<main id="home">
+<main id="home" tabindex="-1">
 <section class="hero"><div class="wrap hero-content"><div class="eyebrow">A world of journeys awaits</div><h1>Where will your<br>next journey take you?</h1><p>From a quick getaway to a big adventure, let’s find a way to get you there.</p></div></section>
 <div class="wrap search-wrap" id="booking">
 <div class="search-card">
