@@ -34,7 +34,7 @@ Only after confirming the correct Cloudflare account and active zone:
 2. Confirm its real database ID.
 3. Update `wrangler-owner.toml` with that ID. Never leave the placeholder.
 4. Apply `owner-portal-schema.sql` to the remote D1 database.
-5. Verify the five expected tables exist.
+5. Verify all six expected tables exist: `bookings`, `affiliate_actions`, `affiliate_payouts`, `affiliate_payout_actions`, `commission_adjustments`, and `affiliate_balance_snapshots`.
 6. Configure Worker variables `OWNER_EMAIL`, `CF_ACCESS_TEAM_DOMAIN`, and `CF_ACCESS_AUD`.
 7. Add `TRAVELPAYOUTS_API_TOKEN` as a Worker secret only after API access is confirmed.
 8. Deploy the Worker.
@@ -56,14 +56,15 @@ Before any financial data is entered:
 
 ## Stage E — Finance import checks
 
-The Worker importer currently requests Travelpayouts finance action data in USD, EUR and RUB, then imports payout history and payout allocations. The official API documentation specifies those three currencies and a maximum page size of 300 for action endpoints.
+The Worker importer is implemented in the repository. It requests Travelpayouts finance action data in USD, EUR and RUB, then imports payout history, payout allocations, current balance, and next-payout snapshots. The official API documentation specifies those three currencies and a maximum page size of 300 for action endpoints. This code has not yet been tested against a live token or production D1 database.
 
 After deploying:
 1. Test the import with the actual Travelpayouts API token stored as a Worker secret.
 2. Compare action counts and commission values with the Travelpayouts dashboard for the same currency and date range.
 3. Compare payout UUIDs, currencies, amounts, and paid dates with the payment history.
 4. Confirm a second import does not create duplicates.
-5. Do not interpret a paid action as proof of a cash transfer; payout records remain separate.
+5. Compare current balance and next-payout snapshots with the Travelpayouts dashboard; do not interpret the expected next payout as a cash transfer.
+6. Run the import a second time and confirm upserts prevent duplicate actions and payments.
 
 ## Current blockers
 
