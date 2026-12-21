@@ -296,4 +296,5 @@ document.getElementById("destinationBack").addEventListener("click",function(){d
 document.querySelectorAll("[data-trip]").forEach(function(card){card.addEventListener("click",function(){var kind=card.getAttribute("data-trip");switchTab(kind);if(kind==="hotels"){var dest=card.getAttribute("data-hotel-destination");if(dest){document.getElementById("destination").value=dest;}showPartnerNotice();document.getElementById("partnerNotice").textContent="Hotel search is not live yet. We are preparing an approved hotel partner connection; no prices or availability are being shown until it is ready.";}else{document.getElementById("suggestionNote").textContent="Start with the worldwide flight search above and choose your departure and destination.";}});});
 function openFlightPartner(){window.open("https://aviasales.tpm.li/747Cp28D","_blank","noopener,noreferrer");}
 </script>
+<div style="text-align:center;padding:16px 20px;font:12px system-ui;color:#7b8792"><a href="/privacy-policy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Use</a></div>
 </body></html>
