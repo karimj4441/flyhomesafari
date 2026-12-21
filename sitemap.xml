@@ -25,5 +25,16 @@
     <priority>0.6</priority>
   </url>
   <url><loc>https://flyhomesafari.com/privacy-policy.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://flyhomesafari.com/terms.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://flyhomesafari.com/terms.html</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>  <url><loc>https://flyhomesafari.com/destinations/dubai.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/paris.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/zanzibar.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/tokyo.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/london.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/cape-town.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/istanbul.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/rome.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/new-york.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/nairobi.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/maldives.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://flyhomesafari.com/destinations/bangkok.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
