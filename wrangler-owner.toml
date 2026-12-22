@@ -5,7 +5,7 @@ compatibility_date = "2026-12-21"
 [[d1_databases]]
 binding = "DB"
 database_name = "fly-home-safari-owner"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "343c7c7e-c087-49a1-a4f4-5427802bd056"
 
 # Configure these as Worker environment variables in Cloudflare:
 # OWNER_EMAIL = the exact email allowed to use the private portal
