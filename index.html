@@ -266,6 +266,28 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .hotel-provider .hotel-provider-action{margin-top:5px;font-size:12px;font-weight:800;color:#e1c58f}
 .hotel-results-disclosure{display:block;font-size:11px;line-height:1.5;color:#b4bbc5}
 @media(max-width:520px){#hotelAlternatives{padding:14px}.hotel-provider-grid{grid-template-columns:1fr}.hotel-provider{padding:13px}}
+
+/* Hotel search: first-party page layout around Stay22's live property inventory */
+#hotelAlternatives{background:#20252c;border:1px solid #424a55;color:#f1f2f3;padding:22px}
+.hotel-results-title{font-size:clamp(21px,2.5vw,28px);color:#f4f5f6;margin:0 0 6px}
+.hotel-results-summary{font-size:13px;color:#bac2cc;margin:0 0 18px}
+.hotel-live-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:18px;align-items:start}
+.hotel-live-list,.hotel-live-map-wrap{min-width:0;border:1px solid #454d58;border-radius:12px;background:#272d35;padding:13px}
+.hotel-live-list h4,.hotel-live-map-wrap h4{font-size:15px;color:#e3c58d;margin:0 0 10px}
+.hotel-live-list iframe{display:block;width:100%;height:650px;border:0;border-radius:9px;background:#fff}
+.hotel-live-map-wrap iframe{display:block;width:100%;height:650px;border:0;border-radius:9px;background:#fff}
+.hotel-results-disclosure{display:block;font-size:11px;line-height:1.55;color:#b4bbc5;margin:12px 2px 0}
+.hotel-fallback{margin-top:24px;padding-top:20px;border-top:1px solid #454d58}
+.hotel-fallback h4{font-size:16px;color:#f1f2f3;margin:0 0 5px}
+.hotel-fallback>p{font-size:12px;color:#b4bbc5;margin:0 0 12px}
+.hotel-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hotel-provider{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #555d68;border-radius:9px;background:#292e36;color:#f1f2f3;text-decoration:none}
+.hotel-provider strong{font-size:14px;color:#e1c58f}
+.hotel-provider span{font-size:11px;color:#c1c7d0}
+.hotel-provider .hotel-provider-action{margin-top:5px;font-size:12px;font-weight:800;color:#e1c58f}
+@media(max-width:800px){.hotel-live-layout{grid-template-columns:1fr}.hotel-live-list iframe{height:620px}.hotel-live-map-wrap iframe{height:440px}}
+@media(max-width:520px){#hotelAlternatives{padding:13px}.hotel-live-list,.hotel-live-map-wrap{padding:9px}.hotel-live-list iframe{height:600px}.hotel-live-map-wrap iframe{height:380px}.hotel-provider-grid{grid-template-columns:1fr}}
+
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
@@ -511,6 +533,59 @@ heading.textContent="Stay options for "+destination;
 var summary=document.createElement("p");
 summary.className="hotel-results-summary";
 summary.textContent=checkin+" to "+checkout+" · "+nights+" night"+(nights===1?"":"s")+" · "+guests+" guest"+(guests===1?"":"s")+" · "+rooms+" room"+(rooms===1?"":"s");
+var layout=document.createElement("div");
+layout.className="hotel-live-layout";
+var listWrap=document.createElement("section");
+listWrap.className="hotel-live-list";
+var listHeading=document.createElement("h4");
+listHeading.textContent="Available places to stay";
+var listFrame=document.createElement("iframe");
+listFrame.title="Hotel and accommodation results for "+destination;
+listFrame.loading="lazy";
+listFrame.referrerPolicy="strict-origin-when-cross-origin";
+var listUrl=new URL("https://www.stay22.com/embed/gm");
+listUrl.searchParams.set("aid","flyhomesafari");
+listUrl.searchParams.set("address",destination);
+listUrl.searchParams.set("checkin",checkin);
+listUrl.searchParams.set("checkout",checkout);
+listUrl.searchParams.set("adults",String(guests));
+listUrl.searchParams.set("rooms",String(rooms));
+listUrl.searchParams.set("viewmode","listview");
+listUrl.searchParams.set("campaign","flyhomesafari_hotel_list");
+listFrame.src=listUrl.toString();
+listWrap.appendChild(listHeading);
+listWrap.appendChild(listFrame);
+var mapWrap=document.createElement("section");
+mapWrap.className="hotel-live-map-wrap";
+var mapHeading=document.createElement("h4");
+mapHeading.textContent="Explore the area";
+var mapFrame=document.createElement("iframe");
+mapFrame.title="Interactive accommodation map for "+destination;
+mapFrame.loading="lazy";
+mapFrame.referrerPolicy="strict-origin-when-cross-origin";
+var mapUrl=new URL("https://www.stay22.com/embed/gm");
+mapUrl.searchParams.set("aid","flyhomesafari");
+mapUrl.searchParams.set("address",destination);
+mapUrl.searchParams.set("checkin",checkin);
+mapUrl.searchParams.set("checkout",checkout);
+mapUrl.searchParams.set("adults",String(guests));
+mapUrl.searchParams.set("rooms",String(rooms));
+mapUrl.searchParams.set("viewmode","map");
+mapUrl.searchParams.set("campaign","flyhomesafari_hotel_map");
+mapFrame.src=mapUrl.toString();
+mapWrap.appendChild(mapHeading);
+mapWrap.appendChild(mapFrame);
+layout.appendChild(listWrap);
+layout.appendChild(mapWrap);
+var disclosure=document.createElement("small");
+disclosure.className="hotel-results-disclosure";
+disclosure.textContent="Live accommodation listings, prices and availability are supplied by Stay22 and its booking partners. Select a property to continue to its booking provider. Prices, taxes and booking conditions are confirmed by the provider. Fly Home Safari may earn a commission on eligible tracked bookings.";
+var fallback=document.createElement("section");
+fallback.className="hotel-fallback";
+var fallbackHeading=document.createElement("h4");
+fallbackHeading.textContent="Still looking? Explore more booking options";
+var fallbackIntro=document.createElement("p");
+fallbackIntro.textContent="If you have not found the right stay above, you can also search these external booking websites.";
 var providers=document.createElement("div");
 providers.className="hotel-provider-grid";
 function addProvider(name,description,url){
@@ -529,39 +604,16 @@ function addProvider(name,description,url){
   link.appendChild(label);link.appendChild(detail);link.appendChild(action);
   providers.appendChild(link);
 }
-addProvider("Booking.com","Browse accommodation options",booking.href);
-addProvider("Expedia","Compare hotels and stays",expedia.href);
-var disclosure=document.createElement("small");
-disclosure.className="hotel-results-disclosure";
-disclosure.textContent="Some eligible booking links may be optimized by Stay22 and include affiliate tracking. Fly Home Safari may earn a commission if you book through an eligible tracked link, at no extra cost to you. Prices, availability, taxes and booking conditions are confirmed by each provider.";
-var mapHeading=document.createElement("h4");
-mapHeading.className="hotel-map-heading";
-mapHeading.textContent="Live stays and prices on the map";
-var mapFrame=document.createElement("iframe");
-mapFrame.className="stay22-live-map";
-mapFrame.title="Live accommodation map for "+destination;
-mapFrame.loading="lazy";
-mapFrame.referrerPolicy="strict-origin-when-cross-origin";
-mapFrame.style.width="100%";
-mapFrame.style.height="620px";
-mapFrame.style.border="0";
-mapFrame.style.borderRadius="12px";
-var mapUrl=new URL("https://www.stay22.com/embed/gm");
-mapUrl.searchParams.set("aid","flyhomesafari");
-mapUrl.searchParams.set("address",destination);
-mapUrl.searchParams.set("checkin",checkin);
-mapUrl.searchParams.set("checkout",checkout);
-mapUrl.searchParams.set("adults",String(guests));
-mapUrl.searchParams.set("rooms",String(rooms));
-mapUrl.searchParams.set("viewmode","all");
-mapUrl.searchParams.set("listviewexpand","true");
-mapUrl.searchParams.set("limit","30");
-mapUrl.searchParams.set("campaign","flyhomesafari_hotel_search");
-mapFrame.src=mapUrl.toString();
-var mapNote=document.createElement("p");
-mapNote.className="hotel-results-disclosure";
-mapNote.textContent="Live accommodation listings, prices and availability are supplied by Stay22 and its booking partners. Prices and final booking conditions are confirmed by the provider. Fly Home Safari may earn a commission on eligible bookings.";
-panel.appendChild(heading);panel.appendChild(summary);panel.appendChild(mapHeading);panel.appendChild(mapFrame);panel.appendChild(mapNote);panel.appendChild(providers);panel.appendChild(disclosure);
+addProvider("Booking.com","Search more accommodation options",booking.href);
+addProvider("Expedia","Explore additional hotels and stays",expedia.href);
+fallback.appendChild(fallbackHeading);
+fallback.appendChild(fallbackIntro);
+fallback.appendChild(providers);
+panel.appendChild(heading);
+panel.appendChild(summary);
+panel.appendChild(layout);
+panel.appendChild(disclosure);
+panel.appendChild(fallback);
 panel.hidden=false;panel.classList.add("show");notice.classList.remove("show");
 }
 
