@@ -13,7 +13,7 @@ This runbook is for the private Fly Home Safari owner portal and finance ledger.
 - API path: `/api/owner/*`
 - Owner portal page: `/owner-portal.html`
 
-The D1 ID in `wrangler-owner.toml` is still a placeholder. Replace it only with the real ID returned by Cloudflare after creating the database. Never invent an ID.
+The production D1 database has been created in Cloudflare as `fly-home-safari-owner` with ID `343c7c7e-c087-49a1-a4f4-5427802bd056`. The repository Wrangler configuration now contains this verified ID. The six required tables have been created and the D1 console count query returned `6`.
 
 ## 1. Create the production D1 database
 
@@ -143,8 +143,7 @@ Before using real customer or commission records:
 
 ## Important current limitations
 
-- This repository does not contain the real D1 database ID.
-- Cloudflare account, D1, Worker, DNS route, and Access settings have not been configured or verified from this repository connection.
+- The D1 database and six required tables have now been created and verified. The Worker, DNS route, and Access settings still need configuration and live verification.
 - The importer and finance endpoint are implemented in the repository, but have not been tested against a live Travelpayouts token or deployed Cloudflare D1 database.
 - Payout allocations are stored for reconciliation but are not currently presented as a detailed allocation report in the dashboard.
 - The balance and next-payout values are partner snapshots, not confirmed cash receipts.
