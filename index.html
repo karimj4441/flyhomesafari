@@ -408,7 +408,7 @@ footer a{color:#fff!important}
 <div class="stay22-panel" style="margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink)">
   <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue)">ACCOMMODATION DISCOVERY</div>
   <h3 style="margin:8px 0;font-size:22px">Explore places to stay around the world</h3>
-  <p style="margin:0 0 14px;color:var(--muted)">An interactive accommodation map with tracked booking links will be added after the Fly Home Safari Stay22 account is connected. Until then, use the hotel search above to open Booking.com or Expedia directly. These links are not yet affiliate-tracked; prices and availability are confirmed by the booking provider.</p>
+  <p style="margin:0 0 14px;color:var(--muted)">Search a destination, dates and guests above to see Stay22 live accommodation listings, prices and availability in an interactive map-and-list view. Select a property to continue to its booking provider. Eligible bookings are tracked through Fly Home Safari.</p>
 </div>
 </div>
 <div class="search-note" id="partnerNotice" role="status">Choose Flights or Hotels above to continue planning your journey.</div>
@@ -526,7 +526,34 @@ addProvider("Expedia","Compare hotels and stays",expedia.href);
 var disclosure=document.createElement("small");
 disclosure.className="hotel-results-disclosure";
 disclosure.textContent="Some eligible booking links may be optimized by Stay22 and include affiliate tracking. Fly Home Safari may earn a commission if you book through an eligible tracked link, at no extra cost to you. Prices, availability, taxes and booking conditions are confirmed by each provider.";
-panel.appendChild(heading);panel.appendChild(summary);panel.appendChild(providers);panel.appendChild(disclosure);
+var mapHeading=document.createElement("h4");
+mapHeading.className="hotel-map-heading";
+mapHeading.textContent="Live stays and prices on the map";
+var mapFrame=document.createElement("iframe");
+mapFrame.className="stay22-live-map";
+mapFrame.title="Live accommodation map for "+destination;
+mapFrame.loading="lazy";
+mapFrame.referrerPolicy="strict-origin-when-cross-origin";
+mapFrame.style.width="100%";
+mapFrame.style.height="620px";
+mapFrame.style.border="0";
+mapFrame.style.borderRadius="12px";
+var mapUrl=new URL("https://www.stay22.com/embed/gm");
+mapUrl.searchParams.set("aid","6b29aa85ad340f03bb4efd5a");
+mapUrl.searchParams.set("address",destination);
+mapUrl.searchParams.set("checkin",checkin);
+mapUrl.searchParams.set("checkout",checkout);
+mapUrl.searchParams.set("adults",String(guests));
+mapUrl.searchParams.set("rooms",String(rooms));
+mapUrl.searchParams.set("viewmode","all");
+mapUrl.searchParams.set("listviewexpand","true");
+mapUrl.searchParams.set("limit","30");
+mapUrl.searchParams.set("campaign","flyhomesafari_hotel_search");
+mapFrame.src=mapUrl.toString();
+var mapNote=document.createElement("p");
+mapNote.className="hotel-results-disclosure";
+mapNote.textContent="Live accommodation listings, prices and availability are supplied by Stay22 and its booking partners. Prices and final booking conditions are confirmed by the provider. Fly Home Safari may earn a commission on eligible bookings.";
+panel.appendChild(heading);panel.appendChild(summary);panel.appendChild(mapHeading);panel.appendChild(mapFrame);panel.appendChild(mapNote);panel.appendChild(providers);panel.appendChild(disclosure);
 panel.hidden=false;panel.classList.add("show");notice.classList.remove("show");
 }
 
