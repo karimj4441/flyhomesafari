@@ -1,83 +1,79 @@
 # Cloudflare Activation Preflight — Fly Home Safari
 
-## Do not change DNS until this checklist is complete
+## Purpose and safety
 
-The public website is hosted through GitHub Pages and the domain was registered with Namecheap. The private owner API is intended to run on a Cloudflare Worker. A Worker route on the apex domain requires an active Cloudflare zone and a proxied DNS record. Changing nameservers or proxy settings without checking the existing GitHub Pages records can interrupt the public website.
+The public website is hosted through GitHub Pages and the domain was registered with Namecheap. The private owner API is intended to run on a Cloudflare Worker. Do not change DNS, nameservers, proxy settings, or mail records until the existing configuration has been inspected and a safe route plan is confirmed.
 
-## Stage A — Read-only account and DNS checks
+## Current repository state
 
-In Cloudflare:
-1. Sign in to the Cloudflare dashboard.
-2. Check whether `flyhomesafari.com` appears under **Websites / Domains**.
-3. If it appears, open its Overview page and note whether its status is **Active**.
-4. Open **DNS → Records** and inspect the existing apex (`@`) and `www` records. Do not edit or delete them.
-5. Confirm whether the relevant DNS records are proxied (orange cloud) or DNS-only (grey cloud).
-6. Open **Workers & Pages** and check whether a Worker named `fly-home-safari-owner` already exists. Do not create a duplicate if it exists.
-7. Check whether an Access application already protects `owner-portal.html` or `/api/owner/*`.
+- Worker name: `fly-home-safari-owner`
+- Worker entrypoint: `owner-portal-worker.js`
+- D1 binding: `DB`
+- D1 database name: `fly-home-safari-owner`
+- The repository's `wrangler-owner.toml` now contains a non-placeholder D1 database ID.
+- `CLOUDFLARE_OWNER_PORTAL_DEPLOYMENT.md` records that the database was created and that six required tables were seen in a D1 count query. These are repository deployment notes; they are not a live Cloudflare account check performed during this review.
+- The owner portal page, Worker API, schema, and deployment instructions are present in the repository.
+- No Cloudflare account connector is available in the current working environment, so the zone, Access policy, Worker deployment, route, runtime variables, and secrets cannot be independently inspected here.
 
-If the domain is not an active Cloudflare zone, stop here. Do not change Namecheap nameservers as part of this runbook until the existing DNS records and a safe migration plan are documented.
+## Stage A — Read-only Cloudflare account and DNS checks
 
-## Stage B — Verify the existing public website DNS before any change
+In the Cloudflare dashboard:
+1. Sign in to the account that manages `flyhomesafari.com`.
+2. Check whether `flyhomesafari.com` appears under **Websites / Domains** and whether its status is **Active**.
+3. Open **DNS → Records** and inspect the existing apex (`@`) and `www` records. Do not edit or delete them.
+4. Confirm whether the relevant DNS records are proxied (orange cloud) or DNS-only (grey cloud).
+5. Open **Workers & Pages** and check whether a Worker named `fly-home-safari-owner` exists. Do not create a duplicate if it exists.
+6. Check whether a Cloudflare Access application already protects `owner-portal.html` and `/api/owner/*`.
 
-Record the current Namecheap DNS values for:
-- Apex domain `@`
-- `www`
-- Any mail records (MX, SPF, DKIM, DMARC)
-- Any other active subdomains
+If the domain is not an active Cloudflare zone, stop. Do not change Namecheap nameservers until all existing DNS and email records have been documented and a safe migration plan is ready.
 
-Do not change email-related records. Preserve all records exactly if the domain is later onboarded to Cloudflare. Confirm the GitHub Pages custom-domain configuration remains valid.
+## Stage B — Confirm D1
 
-## Stage C — D1 and Worker configuration
+1. Locate the D1 database named `fly-home-safari-owner`.
+2. Compare its real ID with the ID in `wrangler-owner.toml`; do not create a duplicate.
+3. Verify the six tables: `bookings`, `affiliate_actions`, `affiliate_payouts`, `affiliate_payout_actions`, `commission_adjustments`, and `affiliate_balance_snapshots`.
+4. If the database ID or tables differ, stop and reconcile the configuration before deploying.
 
-Only after confirming the correct Cloudflare account and active zone:
-1. Create or locate the D1 database `fly-home-safari-owner`.
-2. Confirm its real database ID.
-3. Update `wrangler-owner.toml` with that ID. Never leave the placeholder.
-4. Apply `owner-portal-schema.sql` to the remote D1 database.
-5. Verify all six expected tables exist: `bookings`, `affiliate_actions`, `affiliate_payouts`, `affiliate_payout_actions`, `commission_adjustments`, and `affiliate_balance_snapshots`.
-6. Configure Worker variables `OWNER_EMAIL`, `CF_ACCESS_TEAM_DOMAIN`, and `CF_ACCESS_AUD`.
-7. Add `TRAVELPAYOUTS_API_TOKEN` as a Worker secret only after API access is confirmed.
-8. Deploy the Worker.
-9. Configure only the API route `flyhomesafari.com/api/owner/*` to the owner Worker, leaving all other paths served by GitHub Pages.
+## Stage C — Access, Worker, and route
 
-Cloudflare's route documentation says the hostname must be proxied and the zone active. If a Worker is the origin for a dedicated API hostname, a Custom Domain may be a better fit than a route. Do not switch architecture without updating the portal API base URL and CORS allowlist together.
+1. Configure Worker variables `OWNER_EMAIL`, `CF_ACCESS_TEAM_DOMAIN`, and `CF_ACCESS_AUD` from the actual Cloudflare Access application. Do not guess values.
+2. Protect `flyhomesafari.com/owner-portal.html` and `flyhomesafari.com/api/owner/*` with Cloudflare Access.
+3. Allow only the exact owner email.
+4. Deploy `owner-portal-worker.js` using `wrangler-owner.toml` only after confirming the D1 binding and Access settings.
+5. Attach only the route `flyhomesafari.com/api/owner/*` to the owner Worker. Keep the public homepage and all other paths on GitHub Pages.
+6. Do not change the existing customer-support Worker or its routes.
 
-## Stage D — Access security checks
+## Stage D — Secrets and finance import
 
-Before any financial data is entered:
-- Protect `/owner-portal.html` with a Cloudflare Access application.
-- Protect `/api/owner/*` with an Access application/policy that sends a valid Access JWT to the Worker.
-- Allow only the exact owner email.
-- Set `OWNER_EMAIL` to the same email.
-- Copy the actual team domain and AUD tag from the Access application.
-- Test an authorized owner session and a separate unauthorized session.
-- Verify unauthenticated API requests receive 401/403 and return no financial data.
-- Confirm no token, password, or JWT is written to GitHub or browser JavaScript.
+- Add `TRAVELPAYOUTS_API_TOKEN` only as a Cloudflare Worker secret, never in chat, GitHub, HTML, JavaScript, or the TOML file.
+- Run the first import only after Access, Worker, D1, and token configuration are confirmed.
+- Compare imported action and payout totals with the Travelpayouts dashboard by currency.
+- Repeat the import and confirm unique keys prevent duplicate records.
+- Treat next-payout values as partner estimates, not proof of a cash transfer.
 
-## Stage E — Finance import checks
+## Stage E — Required security and functional tests
 
-The Worker importer is implemented in the repository. It requests Travelpayouts finance action data in USD, EUR and RUB, then imports payout history, payout allocations, current balance, and next-payout snapshots. The official API documentation specifies those three currencies and a maximum page size of 300 for action endpoints. This code has not yet been tested against a live token or production D1 database.
+- Authorized owner email can sign in and view the portal.
+- A different email is denied.
+- Unauthenticated API requests return 401/403 and no financial data.
+- Report and finance endpoints return expected JSON when authenticated.
+- The Travelpayouts import succeeds and reconciles with the partner dashboard.
+- A repeated import does not duplicate actions or payouts.
+- The public homepage, flight search, and existing email records remain unaffected.
 
-After deploying:
-1. Test the import with the actual Travelpayouts API token stored as a Worker secret.
-2. Compare action counts and commission values with the Travelpayouts dashboard for the same currency and date range.
-3. Compare payout UUIDs, currencies, amounts, and paid dates with the payment history.
-4. Confirm a second import does not create duplicates.
-5. Compare current balance and next-payout snapshots with the Travelpayouts dashboard; do not interpret the expected next payout as a cash transfer.
-6. Run the import a second time and confirm upserts prevent duplicate actions and payments.
+## Remaining live checks
 
-## Current blockers
+- Cloudflare zone status, DNS records, and proxy state.
+- Cloudflare Access application and exact owner-only policy.
+- Worker variables and secret configuration.
+- Worker deployment and `flyhomesafari.com/api/owner/*` route.
+- Live API authentication, database, and finance-import tests.
 
-- No Cloudflare account/DNS/Worker/D1 configuration has been inspected or verified through the connected GitHub access.
-- The repository still has a placeholder D1 database ID.
-- The live DNS provider/zone status and proxy state have not been verified.
-- The Worker route and Access application have not been deployed/tested.
-- The Travelpayouts token and API permissions have not been configured/verified.
+Do not describe the owner portal as production-ready until every required security and functional test above passes.
 
 ## Official documentation
 
 - [Cloudflare Worker routes](https://developers.cloudflare.com/workers/configuration/routing/routes/)
-- [Cloudflare routes and domains](https://developers.cloudflare.com/workers/configuration/routing/)
 - [Cloudflare D1 getting started](https://developers.cloudflare.com/d1/get-started/)
 - [Cloudflare Access for Workers](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
 - [Travelpayouts finance API](https://support.travelpayouts.com/hc/en-us/articles/5169505760402-API-of-affiliates-balance-and-payment)
