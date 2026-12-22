@@ -659,8 +659,24 @@ function addProvider(name,description,url){
   link.appendChild(label);link.appendChild(detail);link.appendChild(action);
   providers.appendChild(link);
 }
-addProvider("Booking.com","Search more accommodation options",booking.href);
-addProvider("Expedia","Explore additional hotels and stays",expedia.href);
+var bookingAffiliate=new URL("https://www.stay22.com/allez/booking");
+bookingAffiliate.searchParams.set("aid","flyhomesafari");
+bookingAffiliate.searchParams.set("address",destination);
+bookingAffiliate.searchParams.set("checkin",checkin);
+bookingAffiliate.searchParams.set("checkout",checkout);
+bookingAffiliate.searchParams.set("adults",String(guests));
+bookingAffiliate.searchParams.set("campaign","flyhomesafari_hotel_fallback_booking");
+bookingAffiliate.searchParams.set("lang","en");
+var expediaAffiliate=new URL("https://www.stay22.com/allez/expedia");
+expediaAffiliate.searchParams.set("aid","flyhomesafari");
+expediaAffiliate.searchParams.set("address",destination);
+expediaAffiliate.searchParams.set("checkin",checkin);
+expediaAffiliate.searchParams.set("checkout",checkout);
+expediaAffiliate.searchParams.set("adults",String(guests));
+expediaAffiliate.searchParams.set("campaign","flyhomesafari_hotel_fallback_expedia");
+expediaAffiliate.searchParams.set("lang","en");
+addProvider("Booking.com","Search more accommodation options",bookingAffiliate.href);
+addProvider("Expedia","Explore additional hotels and stays",expediaAffiliate.href);
 fallback.appendChild(fallbackHeading);
 fallback.appendChild(fallbackIntro);
 fallback.appendChild(providers);
