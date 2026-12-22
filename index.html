@@ -296,7 +296,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 
 /* Full-screen hotel search results: Fly Home Safari remains the destination */
 #hotelAlternatives[hidden]{display:none!important}
-#hotelAlternatives:not([hidden]){display:block!important;position:fixed!important;inset:0!important;z-index:180!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;margin:0!important;padding:18px clamp(14px,4vw,54px) 44px!important;border:0!important;border-radius:0!important;background:#f7f8fa!important;color:#203247!important;box-shadow:none!important}
+#hotelAlternatives:not([hidden]){display:block!important;position:relative!important;inset:auto!important;z-index:1!important;width:100%!important;height:auto!important;min-height:70vh!important;max-height:none!important;overflow:visible!important;margin:22px 0 0!important;padding:18px clamp(14px,4vw,54px) 44px!important;border:1px solid #e1e7ed!important;border-radius:14px!important;background:#f7f8fa!important;color:#203247!important;box-shadow:0 8px 28px #102d4a12!important}
 #hotelAlternatives .hotel-results-title{color:#203247!important;font-size:clamp(25px,3vw,34px)!important}
 #hotelAlternatives .hotel-results-summary,#hotelAlternatives .hotel-results-disclosure{color:#68798a!important}
 #hotelAlternatives .hotel-live-list{background:transparent!important;border:0!important;padding:0!important}
@@ -313,7 +313,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 #hotelAlternatives .hotel-provider{background:#fff!important;border-color:#e1e7ed!important;color:#203247!important}
 #hotelAlternatives .hotel-provider strong,#hotelAlternatives .hotel-provider .hotel-provider-action{color:#174b72!important}
 #hotelAlternatives .hotel-provider span{color:#68798a!important}
-.hotel-results-topbar{position:sticky;top:-18px;z-index:185;display:flex;justify-content:flex-end;padding:4px 0 10px;background:#f7f8fa}
+.hotel-results-topbar{position:sticky;top:76px;z-index:10;display:flex;justify-content:flex-end;padding:10px 0;background:#f7f8fa}
 .hotel-results-back{border:1px solid #d8e0e8;border-radius:8px;background:#fff;color:#203247;padding:9px 14px;font-weight:700;cursor:pointer}
 @media(max-width:700px){#hotelAlternatives:not([hidden]){padding:12px 12px 34px!important}#hotelAlternatives .hotel-live-list iframe{height:72vh!important;min-height:500px!important}}
 
