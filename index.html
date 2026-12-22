@@ -293,6 +293,30 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .hotel-provider .hotel-provider-action{margin-top:5px;font-size:12px;font-weight:800;color:#e1c58f}
 @media(max-width:520px){#hotelAlternatives{padding:12px}.hotel-live-list{padding:8px}.hotel-live-list iframe{height:76vh;min-height:560px}.hotel-live-map-wrap{right:10px;bottom:10px}.hotel-map-panel{height:290px;bottom:46px}.hotel-map-panel iframe{height:235px}.hotel-provider-grid{grid-template-columns:1fr}}
 
+
+/* Full-screen hotel search results: Fly Home Safari remains the destination */
+#hotelAlternatives[hidden]{display:none!important}
+#hotelAlternatives:not([hidden]){display:block!important;position:fixed!important;inset:0!important;z-index:180!important;width:100vw!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;margin:0!important;padding:18px clamp(14px,4vw,54px) 44px!important;border:0!important;border-radius:0!important;background:#f7f8fa!important;color:#203247!important;box-shadow:none!important}
+#hotelAlternatives .hotel-results-title{color:#203247!important;font-size:clamp(25px,3vw,34px)!important}
+#hotelAlternatives .hotel-results-summary,#hotelAlternatives .hotel-results-disclosure{color:#68798a!important}
+#hotelAlternatives .hotel-live-list{background:transparent!important;border:0!important;padding:0!important}
+#hotelAlternatives .hotel-live-list h4{color:#203247!important;font-size:18px!important}
+#hotelAlternatives .hotel-live-list iframe{height:min(76vh,900px)!important;min-height:560px!important;border:1px solid #e1e7ed!important;background:#fff!important}
+#hotelAlternatives .hotel-live-map-wrap{z-index:190!important}
+#hotelAlternatives .hotel-map-toggle{background:#174b72!important;color:#fff!important;border-color:#174b72!important}
+#hotelAlternatives .hotel-map-panel{background:#fff!important;border-color:#dce4eb!important}
+#hotelAlternatives .hotel-map-panel h4{color:#203247!important}
+#hotelAlternatives .hotel-map-close{background:#edf2f6!important;color:#203247!important}
+#hotelAlternatives .hotel-fallback{margin-top:34px;padding-bottom:32px}
+#hotelAlternatives .hotel-fallback h4{color:#203247!important}
+#hotelAlternatives .hotel-fallback>p{color:#68798a!important}
+#hotelAlternatives .hotel-provider{background:#fff!important;border-color:#e1e7ed!important;color:#203247!important}
+#hotelAlternatives .hotel-provider strong,#hotelAlternatives .hotel-provider .hotel-provider-action{color:#174b72!important}
+#hotelAlternatives .hotel-provider span{color:#68798a!important}
+.hotel-results-topbar{position:sticky;top:-18px;z-index:185;display:flex;justify-content:flex-end;padding:4px 0 10px;background:#f7f8fa}
+.hotel-results-back{border:1px solid #d8e0e8;border-radius:8px;background:#fff;color:#203247;padding:9px 14px;font-weight:700;cursor:pointer}
+@media(max-width:700px){#hotelAlternatives:not([hidden]){padding:12px 12px 34px!important}#hotelAlternatives .hotel-live-list iframe{height:72vh!important;min-height:500px!important}}
+
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
@@ -640,6 +664,8 @@ addProvider("Expedia","Explore additional hotels and stays",expedia.href);
 fallback.appendChild(fallbackHeading);
 fallback.appendChild(fallbackIntro);
 fallback.appendChild(providers);
+var topbar=document.createElement("div");topbar.className="hotel-results-topbar";var backButton=document.createElement("button");backButton.type="button";backButton.className="hotel-results-back";backButton.textContent="← Back to search";backButton.addEventListener("click",function(){panel.hidden=true;mapPanel.hidden=true;mapToggle.setAttribute("aria-expanded","false");mapToggle.textContent="⌖ Explore map";document.getElementById("booking").scrollIntoView({behavior:"smooth",block:"start"});});topbar.appendChild(backButton);
+panel.appendChild(topbar);
 panel.appendChild(heading);
 panel.appendChild(summary);
 panel.appendChild(layout);
