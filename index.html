@@ -267,26 +267,31 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .hotel-results-disclosure{display:block;font-size:11px;line-height:1.5;color:#b4bbc5}
 @media(max-width:520px){#hotelAlternatives{padding:14px}.hotel-provider-grid{grid-template-columns:1fr}.hotel-provider{padding:13px}}
 
-/* Hotel search: first-party page layout around Stay22's live property inventory */
-#hotelAlternatives{background:#20252c;border:1px solid #424a55;color:#f1f2f3;padding:22px}
-.hotel-results-title{font-size:clamp(21px,2.5vw,28px);color:#f4f5f6;margin:0 0 6px}
+/* Hotel search: full-width first-party results with a tiny, tap-to-open map control */
+#hotelAlternatives{background:#20252c;border:1px solid #424a55;color:#f1f2f3;padding:clamp(14px,2.4vw,26px);width:100%;min-height:70vh}
+.hotel-results-title{font-size:clamp(22px,2.7vw,30px);color:#f4f5f6;margin:0 0 6px}
 .hotel-results-summary{font-size:13px;color:#bac2cc;margin:0 0 18px}
-.hotel-live-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(300px,.88fr);gap:18px;align-items:start}
-.hotel-live-list,.hotel-live-map-wrap{min-width:0;border:1px solid #454d58;border-radius:12px;background:#272d35;padding:13px}
-.hotel-live-list h4,.hotel-live-map-wrap h4{font-size:15px;color:#e3c58d;margin:0 0 10px}
-.hotel-live-list iframe{display:block;width:100%;height:650px;border:0;border-radius:9px;background:#fff}
-.hotel-live-map-wrap iframe{display:block;width:100%;height:650px;border:0;border-radius:9px;background:#fff}
+.hotel-live-layout{display:block;width:100%}
+.hotel-live-list{width:100%;min-width:0;border:1px solid #454d58;border-radius:12px;background:#272d35;padding:clamp(10px,1.6vw,17px)}
+.hotel-live-list h4{font-size:16px;color:#e3c58d;margin:0 0 12px}
+.hotel-live-list iframe{display:block;width:100%;height:min(78vh,900px);min-height:650px;border:0;border-radius:9px;background:#fff}
+.hotel-live-map-wrap{position:fixed;right:18px;bottom:18px;z-index:90;padding:0;border:0;background:transparent}
+.hotel-map-toggle{border:1px solid #d7b879;border-radius:999px;background:#c9a96e;color:#171a1f;box-shadow:0 5px 22px #0007;padding:10px 14px;font-size:12px;font-weight:900;cursor:pointer}
+.hotel-map-panel{position:absolute;right:0;bottom:48px;width:min(370px,calc(100vw - 28px));height:310px;padding:11px;border:1px solid #59616c;border-radius:12px;background:#20252c;box-shadow:0 12px 40px #0009}
+.hotel-map-panel[hidden]{display:none}
+.hotel-map-panel h4{display:inline-block;max-width:70%;font-size:13px;color:#e3c58d;margin:2px 0 8px}
+.hotel-map-close{float:right;border:0;border-radius:6px;background:#343b45;color:#f1f2f3;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer}
+.hotel-map-panel iframe{display:block;width:100%;height:255px;border:0;border-radius:8px;background:#fff}
 .hotel-results-disclosure{display:block;font-size:11px;line-height:1.55;color:#b4bbc5;margin:12px 2px 0}
-.hotel-fallback{margin-top:24px;padding-top:20px;border-top:1px solid #454d58}
-.hotel-fallback h4{font-size:16px;color:#f1f2f3;margin:0 0 5px}
+.hotel-fallback{margin-top:34px;padding-top:24px;border-top:1px solid #454d58}
+.hotel-fallback h4{font-size:17px;color:#f1f2f3;margin:0 0 5px}
 .hotel-fallback>p{font-size:12px;color:#b4bbc5;margin:0 0 12px}
 .hotel-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hotel-provider{display:flex;flex-direction:column;gap:5px;min-width:0;padding:14px;border:1px solid #555d68;border-radius:9px;background:#292e36;color:#f1f2f3;text-decoration:none}
 .hotel-provider strong{font-size:14px;color:#e1c58f}
 .hotel-provider span{font-size:11px;color:#c1c7d0}
 .hotel-provider .hotel-provider-action{margin-top:5px;font-size:12px;font-weight:800;color:#e1c58f}
-@media(max-width:800px){.hotel-live-layout{grid-template-columns:1fr}.hotel-live-list iframe{height:620px}.hotel-live-map-wrap iframe{height:440px}}
-@media(max-width:520px){#hotelAlternatives{padding:13px}.hotel-live-list,.hotel-live-map-wrap{padding:9px}.hotel-live-list iframe{height:600px}.hotel-live-map-wrap iframe{height:380px}.hotel-provider-grid{grid-template-columns:1fr}}
+@media(max-width:520px){#hotelAlternatives{padding:12px}.hotel-live-list{padding:8px}.hotel-live-list iframe{height:76vh;min-height:560px}.hotel-live-map-wrap{right:10px;bottom:10px}.hotel-map-panel{height:290px;bottom:46px}.hotel-map-panel iframe{height:235px}.hotel-provider-grid{grid-template-columns:1fr}}
 
 </style>
 
@@ -557,8 +562,20 @@ listWrap.appendChild(listHeading);
 listWrap.appendChild(listFrame);
 var mapWrap=document.createElement("section");
 mapWrap.className="hotel-live-map-wrap";
+var mapToggle=document.createElement("button");
+mapToggle.type="button";
+mapToggle.className="hotel-map-toggle";
+mapToggle.setAttribute("aria-expanded","false");
+mapToggle.textContent="⌖ Explore map";
+var mapPanel=document.createElement("div");
+mapPanel.className="hotel-map-panel";
+mapPanel.hidden=true;
 var mapHeading=document.createElement("h4");
-mapHeading.textContent="Explore the area";
+mapHeading.textContent="Explore "+destination;
+var mapClose=document.createElement("button");
+mapClose.type="button";
+mapClose.className="hotel-map-close";
+mapClose.textContent="Close map";
 var mapFrame=document.createElement("iframe");
 mapFrame.title="Interactive accommodation map for "+destination;
 mapFrame.loading="lazy";
@@ -572,9 +589,23 @@ mapUrl.searchParams.set("adults",String(guests));
 mapUrl.searchParams.set("rooms",String(rooms));
 mapUrl.searchParams.set("viewmode","map");
 mapUrl.searchParams.set("campaign","flyhomesafari_hotel_map");
-mapFrame.src=mapUrl.toString();
-mapWrap.appendChild(mapHeading);
-mapWrap.appendChild(mapFrame);
+mapToggle.addEventListener("click",function(){
+  var opening=mapPanel.hidden;
+  mapPanel.hidden=!opening;
+  mapToggle.setAttribute("aria-expanded",String(opening));
+  mapToggle.textContent=opening?"⌖ Hide map":"⌖ Explore map";
+  if(opening&&!mapFrame.src)mapFrame.src=mapUrl.toString();
+});
+mapClose.addEventListener("click",function(){
+  mapPanel.hidden=true;
+  mapToggle.setAttribute("aria-expanded","false");
+  mapToggle.textContent="⌖ Explore map";
+});
+mapPanel.appendChild(mapHeading);
+mapPanel.appendChild(mapClose);
+mapPanel.appendChild(mapFrame);
+mapWrap.appendChild(mapToggle);
+mapWrap.appendChild(mapPanel);
 layout.appendChild(listWrap);
 layout.appendChild(mapWrap);
 var disclosure=document.createElement("small");
