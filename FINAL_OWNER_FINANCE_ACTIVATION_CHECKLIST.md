@@ -12,7 +12,7 @@ This checklist is for the private Fly Home Safari owner finance portal. It is a 
 - Worker name: `fly-home-safari-owner`
 - API route intended: `flyhomesafari.com/api/owner/*`
 
-The D1 ID in the Wrangler file is still a placeholder. Cloudflare account access, DNS, D1, Access, and live Worker deployment have not been verified through the GitHub connection.
+The Wrangler file now contains D1 database ID `343c7c7e-c087-49a1-a4f4-5427802bd056`. The deployment runbook records that the database was created and that six application tables were confirmed in the D1 console. These are repository/runbook records; the current live Cloudflare account, Access application, Worker deployment, route, and secrets still need live verification.
 
 ## Gate 1 — Confirm the Cloudflare zone and existing DNS
 
@@ -25,14 +25,9 @@ The D1 ID in the Wrangler file is still a placeholder. Cloudflare account access
 
 Stop if the zone is not active or the current DNS records are unclear.
 
-## Gate 2 — Create or identify the production D1 database
+## Gate 2 — Confirm the production D1 database
 
-1. In Cloudflare, open **Storage & Databases → D1** (menu wording may vary).
-2. Check whether `fly-home-safari-owner` already exists. Do not create a duplicate.
-3. If it does not exist, create a D1 database named exactly `fly-home-safari-owner`.
-4. Copy its real database ID from Cloudflare.
-5. Replace only the placeholder `database_id` in `wrangler-owner.toml` with that real ID.
-6. Keep the binding name as `DB`.
+The deployment runbook records the database `fly-home-safari-owner` with ID `343c7c7e-c087-49a1-a4f4-5427802bd056`, and the Wrangler configuration contains that same ID. Before deploying, sign in to the intended Cloudflare account and confirm the database name and ID match. Do not create a duplicate. Keep the binding name as `DB`.
 
 Never invent or guess the database ID.
 
@@ -130,7 +125,7 @@ If any totals differ, stop and investigate before relying on the dashboard.
 
 ## Current status and stop conditions
 
-As of this checklist's creation, the repository contains the Worker, finance UI, schema, and setup instructions. The actual Cloudflare zone, DNS records, D1 database, Access application, Worker deployment, secret, and first API import remain unverified. The owner portal is not production-ready until all gates and security tests pass.
+The repository contains the Worker, finance UI, schema, and setup instructions. The runbook records the D1 database and six tables as created/verified, but the live Cloudflare zone and DNS, Access application, Worker deployment and route, Worker variables/secrets, and first API import remain unverified here. The owner portal is not production-ready until all remaining gates and security tests pass.
 
 If Cloudflare asks for account credentials, use its own secure sign-in page. Never send passwords or API tokens in this chat.
 
