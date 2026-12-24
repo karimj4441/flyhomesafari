@@ -96,65 +96,58 @@ function response(data, status = 200, origin = "") {
   return new Response(JSON.stringify(data), { status, headers });
 }
 
-function decodeBase64Url(value) {
-  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
-  return Uint8Array.from(atob(padded), c => c.charCodeAt(0));
+function b64url(bytes) { let s=""; for (const b of bytes) s+=String.fromCharCode(b); return btoa(s).replace(/=/g,"").replace(/\\+/g,"-").replace(/\\//g,"_"); }
+function unb64url(s) { s=s.replace(/-/g,"+").replace(/_/g,"/"); s+="=".repeat((4-s.length%4)%4); return Uint8Array.from(atob(s),c=>c.charCodeAt(0)); }
+async function hmac(keyText, data) {
+  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(keyText),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(data)));
 }
-
-function decodeJsonPart(value) {
-  return JSON.parse(new TextDecoder().decode(decodeBase64Url(value)));
+function constantEqual(a,b) { if(a.length!==b.length)return false; let x=0; for(let i=0;i<a.length;i++)x|=a.charCodeAt(i)^b.charCodeAt(i); return x===0; }
+function base32Bytes(value) {
+  const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits=0,buffer=0,out=[];
+  for(const ch of String(value).toUpperCase().replace(/=+$/,"").replace(/\\s/g,"")) { const v=alphabet.indexOf(ch); if(v<0)throw new Error("Invalid authenticator secret"); buffer=(buffer<<5)|v;bits+=5;if(bits>=8){bits-=8;out.push((buffer>>bits)&255);} }
+  return new Uint8Array(out);
 }
-
-async function getAccessKeys(teamDomain) {
-  const now = Date.now();
-  if (jwksCache.expiresAt > now && jwksCache.keys.length) return jwksCache.keys;
-  const response = await fetch("https://" + teamDomain + "/cdn-cgi/access/certs", {
-    headers: { "Accept": "application/json" },
-    cf: { cacheTtl: 300, cacheEverything: true }
-  });
-  if (!response.ok) throw new Error("Could not retrieve Access signing keys");
-  const data = await response.json();
-  if (!Array.isArray(data.keys) || !data.keys.length) throw new Error("Access signing keys unavailable");
-  jwksCache = { keys: data.keys, expiresAt: now + 5 * 60 * 1000 };
-  return jwksCache.keys;
+async function verifyTotp(secret, supplied) {
+  if(!/^\\d{6}$/.test(String(supplied||"")))return false;
+  const key=await crypto.subtle.importKey("raw",base32Bytes(secret),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+  const counter=Math.floor(Date.now()/30000);
+  for(let drift=-1;drift<=1;drift++){
+    const n=counter+drift, msg=new Uint8Array(8); let x=n;
+    for(let i=7;i>=0;i--){msg[i]=x&255;x=Math.floor(x/256);}
+    const mac=new Uint8Array(await crypto.subtle.sign("HMAC",key,msg)),o=mac[mac.length-1]&15;
+    const v=((mac[o]&127)<<24)|(mac[o+1]<<16)|(mac[o+2]<<8)|mac[o+3];
+    if(constantEqual(String(v%1000000).padStart(6,"0"),String(supplied)))return true;
+  }
+  return false;
 }
-
-async function verifyAccessJwt(token, env) {
-  const teamDomain = String(env.CF_ACCESS_TEAM_DOMAIN || "").trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const audience = String(env.CF_ACCESS_AUD || "").trim();
-  if (!teamDomain || !audience || !env.OWNER_EMAIL) throw new Error("Owner authentication is not configured");
-  const parts = token.split(".");
-  if (parts.length !== 3) throw new Error("Invalid Access token");
-  const header = decodeJsonPart(parts[0]);
-  const claims = decodeJsonPart(parts[1]);
-  if (header.alg !== "RS256" || !header.kid) throw new Error("Unsupported Access token");
-  const issuer = "https://" + teamDomain;
-  const now = Math.floor(Date.now() / 1000);
-  if (claims.iss !== issuer || !Array.isArray(claims.aud) || !claims.aud.includes(audience) ||
-      typeof claims.exp !== "number" || claims.exp <= now ||
-      (typeof claims.nbf === "number" && claims.nbf > now + 30)) {
-    throw new Error("Access token claims are invalid");
-  }
-  const keys = await getAccessKeys(teamDomain);
-  const jwk = keys.find(key => key.kid === header.kid && key.kty === "RSA");
-  if (!jwk) {
-    jwksCache.expiresAt = 0;
-    throw new Error("Access signing key not found");
-  }
-  const publicKey = await crypto.subtle.importKey(
-    "jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
-  );
-  const valid = await crypto.subtle.verify(
-    "RSASSA-PKCS1-v1_5", publicKey, decodeBase64Url(parts[2]),
-    new TextEncoder().encode(parts[0] + "." + parts[1])
-  );
-  if (!valid) throw new Error("Access token signature is invalid");
-  const email = String(claims.email || "").toLowerCase();
-  if (!email || email !== String(env.OWNER_EMAIL).trim().toLowerCase()) {
-    throw new Error("Owner access denied");
-  }
-  return email;
+async function createSession(env) {
+  const payload=b64url(new TextEncoder().encode(JSON.stringify({email:String(env.OWNER_EMAIL).toLowerCase(),exp:Math.floor(Date.now()/1000)+28800})));
+  return payload+"."+b64url(await hmac(env.SESSION_SECRET,payload));
+}
+async function verifySession(request,env) {
+  const raw=(request.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("fhs_owner_session="))?.slice(18)||"";
+  const parts=raw.split(".");
+  if(parts.length!==2||!env.SESSION_SECRET||!env.OWNER_EMAIL)return false;
+  const expected=b64url(await hmac(env.SESSION_SECRET,parts[0]));
+  if(!constantEqual(expected,parts[1]))return false;
+  try { const p=JSON.parse(new TextDecoder().decode(unb64url(parts[0]))); return p.email===String(env.OWNER_EMAIL).toLowerCase()&&p.exp>Math.floor(Date.now()/1000); } catch { return false; }
+}
+const loginAttempts=new Map();
+async function login(request,env) {
+  if(!env.OWNER_EMAIL||!env.OWNER_PASSWORD||!env.OWNER_TOTP_SECRET||!env.SESSION_SECRET)
+    return response({error:"Owner login is not configured yet."},503);
+  const ip=request.headers.get("CF-Connecting-IP")||"unknown", now=Date.now();
+  const recent=(loginAttempts.get(ip)||[]).filter(t=>now-t<10*60*1000);
+  if(recent.length>=8)return response({error:"Too many attempts. Wait ten minutes and try again."},429);
+  let body;try{body=await request.json();}catch{return response({error:"Invalid login request."},400);}
+  const password=String(body.password||"");
+  const validPassword=constantEqual(password,String(env.OWNER_PASSWORD));
+  let validCode=false;try{validCode=await verifyTotp(env.OWNER_TOTP_SECRET,body.code);}catch{}
+  if(!validPassword||!validCode){recent.push(now);loginAttempts.set(ip,recent);return response({error:"Email/password or authenticator code is incorrect."},401);}
+  loginAttempts.delete(ip);
+  const session=await createSession(env);
+  return new Response(JSON.stringify({authenticated:true}),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":"fhs_owner_session="+session+"; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=28800"}});
 }
 
 export default {
@@ -174,16 +167,11 @@ export default {
       });
     }
     if (origin && origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
+    if (url.pathname === "/api/owner/login" && request.method === "POST") return login(request,env);
+    if (url.pathname === "/api/owner/logout" && request.method === "POST") return new Response(JSON.stringify({logged_out:true}),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":"fhs_owner_session=; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=0"}});
+    if (url.pathname === "/api/owner/session" && request.method === "GET") return response({authenticated:await verifySession(request,env)},200,origin);
     if (!env.DB) return response({ error: "Owner database is not configured." }, 503, origin);
-
-    const token = request.headers.get("Cf-Access-Jwt-Assertion") || "";
-    if (!token) return response({ error: "Owner sign-in required." }, 401, origin);
-    try {
-      await verifyAccessJwt(token, env);
-    } catch (error) {
-      console.error("Owner Access verification failed:", error?.message || "unknown");
-      return response({ error: "Owner authentication failed. Sign in through the protected owner portal." }, 403, origin);
-    }
+    if (!(await verifySession(request,env))) return response({ error: "Owner sign-in required." }, 401, origin);
 
     if (url.pathname === "/api/owner/report" && request.method === "GET") {
       const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days") || 30)));
