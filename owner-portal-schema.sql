@@ -85,3 +85,11 @@ CREATE TABLE IF NOT EXISTS affiliate_balance_snapshots (
  fetched_at TEXT NOT NULL DEFAULT (datetime('now')),
  UNIQUE(source, currency)
 );
+
+-- Persistent owner-login throttling; the network address is stored only as a keyed digest.
+CREATE TABLE IF NOT EXISTS owner_login_attempts (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ rate_key TEXT NOT NULL,
+ attempted_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_owner_login_attempts_rate_time ON owner_login_attempts(rate_key, attempted_at);
