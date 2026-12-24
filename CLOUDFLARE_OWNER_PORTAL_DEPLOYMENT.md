@@ -86,9 +86,13 @@ Configure `OWNER_EMAIL` as the exact owner email. Keep `TRAVELPAYOUTS_API_TOKEN`
 
 Do not deploy until the owner has securely generated and entered these secrets in Cloudflare. The login endpoint is `POST /api/owner/login`; the API requires the signed session cookie. The portal page itself is still hosted by GitHub Pages, so the Worker API must be deployed and routed correctly before the login can work.
 
-**Security limitation before production:** the current development login throttles repeated attempts in Worker instance memory. That is not a durable, globally shared rate limiter. Add a persistent rate-limit mechanism and run independent security review/tests before treating this as production-ready.
+Login throttling is backed by the D1 table `owner_login_attempts`; the connecting IP is stored as a keyed digest rather than plain text. Apply `migrations/0002_owner_login_attempts.sql` to the existing D1 database before deployment. Run independent security review and end-to-end tests before treating this as production-ready.
 
-## 6. Deploy the Worker
+## 6. Apply the owner-login migration
+
+After confirming the existing D1 database and taking a backup, apply `migrations/0002_owner_login_attempts.sql` to add persistent login throttling. Do not recreate the database or drop existing tables.
+
+## 7. Deploy the Worker
 
 Only after the D1 ID, schema, environment variables, Access application, and allow policy are in place:
 
@@ -103,7 +107,7 @@ flyhomesafari.com/api/owner/*
 
 Ensure the route does not conflict with another Worker route. Keep the public website on GitHub Pages; only the owner API path should be routed to this Worker.
 
-## 7. Store the Travelpayouts token securely
+## 8. Store the Travelpayouts token securely
 
 Do not paste the token into chat, GitHub, HTML, JavaScript, or this configuration file.
 
@@ -115,7 +119,7 @@ npx wrangler secret put TRAVELPAYOUTS_API_TOKEN --config=./wrangler-owner.toml
 
 Enter the token only into the hidden terminal prompt. The import endpoint is `POST /api/owner/sync-travelpayouts`. It imports action records, payments, payout allocations, current balance, and next-payout snapshots for USD, EUR, and RUB. Adding a secret alone does not enable imports: the Worker must be deployed, the D1 schema applied, and the endpoint protected by Access.
 
-## 8. Security and functional tests
+## 9. Security and functional tests
 
 Before using real customer or commission records:
 1. Open `https://flyhomesafari.com/owner-portal.html` in a private browser session.
