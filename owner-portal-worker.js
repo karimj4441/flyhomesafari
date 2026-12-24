@@ -109,7 +109,7 @@ function base32Bytes(value) {
   return new Uint8Array(out);
 }
 async function verifyTotp(secret, supplied) {
-  if(!/^\d{6}$/.test(String(supplied||"")))return false;
+  if(!/^\d{6}$/.test(String(supplied||"")))return null;
   const key=await crypto.subtle.importKey("raw",base32Bytes(secret),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
   const counter=Math.floor(Date.now()/30000);
   for(let drift=-1;drift<=1;drift++){
