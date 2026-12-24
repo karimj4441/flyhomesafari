@@ -82,6 +82,34 @@ async function importTravelpayouts(env) {
 }
 
 
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+function safeEqual(a, b) {
+  a = String(a || ""); b = String(b || "");
+  let diff = a.length ^ b.length;
+  const n = Math.max(a.length, b.length);
+  for (let i = 0; i < n; i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return diff === 0;
+}
+function cookieValue(request, name) {
+  const header = request.headers.get("Cookie") || "";
+  const part = header.split(";").map(v => v.trim()).find(v => v.startsWith(name + "="));
+  return part ? decodeURIComponent(part.slice(name.length + 1)) : "";
+}
+async function ownerSession(request, env) {
+  const token = cookieValue(request, "fhs_owner_session");
+  if (!token || !env.DB) return false;
+  const hash = await sha256Hex(token);
+  const row = await env.DB.prepare("SELECT email FROM owner_sessions WHERE token_hash=? AND expires_at > datetime('now')").bind(hash).first();
+  return row && String(row.email).toLowerCase() === String(env.OWNER_LOGIN_EMAIL || "").toLowerCase();
+}
+function sessionCookie(value, maxAge) {
+  return "fhs_owner_session=" + encodeURIComponent(value) + "; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=" + maxAge;
+}
+
 function response(data, status = 200, origin = "") {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
@@ -176,14 +204,39 @@ export default {
     if (origin && origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
     if (!env.DB) return response({ error: "Owner database is not configured." }, 503, origin);
 
-    const token = request.headers.get("Cf-Access-Jwt-Assertion") || "";
-    if (!token) return response({ error: "Owner sign-in required." }, 401, origin);
-    try {
-      await verifyAccessJwt(token, env);
-    } catch (error) {
-      console.error("Owner Access verification failed:", error?.message || "unknown");
-      return response({ error: "Owner authentication failed. Sign in through the protected owner portal." }, 403, origin);
+    if (url.pathname === "/api/owner/login" && request.method === "POST") {
+      if (!env.OWNER_LOGIN_EMAIL || !env.OWNER_LOGIN_PASSWORD) return response({ error: "Owner login is not configured." }, 503, origin);
+      let body;
+      try { body = await request.json(); } catch { return response({ error: "Invalid login request." }, 400, origin); }
+      const email = String(body.email || "").trim().toLowerCase();
+      const password = String(body.password || "");
+      const expectedEmail = String(env.OWNER_LOGIN_EMAIL).trim().toLowerCase();
+      if (!safeEqual(email, expectedEmail) || !safeEqual(password, env.OWNER_LOGIN_PASSWORD)) {
+        return response({ error: "Email or password is incorrect." }, 401, origin);
+      }
+      const raw = crypto.getRandomValues(new Uint8Array(32));
+      const session = Array.from(raw, b => b.toString(16).padStart(2, "0")).join("");
+      const tokenHash = await sha256Hex(session);
+      await env.DB.prepare("DELETE FROM owner_sessions WHERE expires_at <= datetime('now')").run();
+      await env.DB.prepare("INSERT INTO owner_sessions (token_hash,email,expires_at) VALUES (?,?,datetime('now','+8 hours'))").bind(tokenHash, expectedEmail).run();
+      const out = response({ authenticated: true, expires_in: 28800 }, 200, origin);
+      out.headers.set("Set-Cookie", sessionCookie(session, 28800));
+      return out;
     }
+    if (url.pathname === "/api/owner/logout" && request.method === "POST") {
+      const existing = cookieValue(request, "fhs_owner_session");
+      if (existing) await env.DB.prepare("DELETE FROM owner_sessions WHERE token_hash=?").bind(await sha256Hex(existing)).run();
+      const out = response({ logged_out: true }, 200, origin);
+      out.headers.set("Set-Cookie", sessionCookie("", 0));
+      return out;
+    }
+    const loggedIn = await ownerSession(request, env);
+    const accessToken = request.headers.get("Cf-Access-Jwt-Assertion") || "";
+    if (!loggedIn && accessToken) {
+      try { await verifyAccessJwt(accessToken, env); }
+      catch (error) { console.error("Owner Access verification failed:", error?.message || "unknown"); }
+    }
+    if (!loggedIn && !accessToken) return response({ error: "Owner sign-in required." }, 401, origin);
 
     if (url.pathname === "/api/owner/report" && request.method === "GET") {
       const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days") || 30)));
