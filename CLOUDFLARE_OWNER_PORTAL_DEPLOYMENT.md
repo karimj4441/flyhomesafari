@@ -11,6 +11,7 @@ This runbook covers the private Fly Home Safari owner portal and finance ledger.
 - Wrangler config: `wrangler-owner.toml`
 - SQL schema: `owner-portal-schema.sql`
 - Login-throttle migration: `migrations/0002_owner_login_attempts.sql`
+- Authenticator replay-protection migration: `migrations/0003_owner_totp_replay_protection.sql`
 - API path: `/api/owner/*`
 - Owner portal page: `/owner-portal.html`
 
@@ -48,6 +49,14 @@ WHERE type = 'table' AND name = 'owner_login_attempts';
 ```
 
 The migration is safe to run more than once because it uses `CREATE TABLE IF NOT EXISTS`, but still verify the correct database and account first.
+
+Apply the replay-protection migration as well:
+
+```bash
+npx wrangler d1 execute fly-home-safari-owner --remote --file=./migrations/0003_owner_totp_replay_protection.sql --config=./wrangler-owner.toml
+```
+
+Verify `owner_totp_used_steps` exists. This table prevents an accepted authenticator time-step from being reused across Worker instances.
 
 ## 4. Configure private owner login
 
@@ -113,7 +122,7 @@ Before entering real customer or commission records:
 
 ## Important current limitations
 
-- The D1 database and original six business tables were previously created and verified. The new login-throttle migration still needs to be applied and verified.
+- The D1 database and original six business tables were previously created and verified. The two new authentication migrations still need to be applied and verified.
 - The Worker, route, and new login secrets have not been deployed or verified in production.
 - The importer has not been tested against a live Travelpayouts token and production D1 database.
 - Payout allocations are stored for reconciliation but are not currently presented as a detailed allocation report in the dashboard.
