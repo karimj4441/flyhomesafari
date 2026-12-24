@@ -117,9 +117,9 @@ async function verifyTotp(secret, supplied) {
     for(let i=7;i>=0;i--){msg[i]=x&255;x=Math.floor(x/256);}
     const mac=new Uint8Array(await crypto.subtle.sign("HMAC",key,msg)),o=mac[mac.length-1]&15;
     const v=((mac[o]&127)<<24)|(mac[o+1]<<16)|(mac[o+2]<<8)|mac[o+3];
-    if(constantEqual(String(v%1000000).padStart(6,"0"),String(supplied)))return true;
+    if(constantEqual(String(v%1000000).padStart(6,"0"),String(supplied)))return n;
   }
-  return false;
+  return null;
 }
 async function createSession(env) {
   const payload=b64url(new TextEncoder().encode(JSON.stringify({email:String(env.OWNER_EMAIL).toLowerCase(),exp:Math.floor(Date.now()/1000)+28800})));
@@ -144,11 +144,18 @@ async function login(request,env) {
   let body;try{body=await request.json();}catch{return response({error:"Invalid login request."},400);}
   const password=String(body.password||"");
   const validPassword=constantEqual(password,String(env.OWNER_PASSWORD));
-  let validCode=false;try{validCode=await verifyTotp(env.OWNER_TOTP_SECRET,body.code);}catch{}
-  if(!validPassword||!validCode){
+  let acceptedStep=null;try{acceptedStep=await verifyTotp(env.OWNER_TOTP_SECRET,body.code);}catch{}
+  if(!validPassword||acceptedStep===null){
     await env.DB.prepare("INSERT INTO owner_login_attempts (rate_key) VALUES (?)").bind(rateKey).run();
     return response({error:"Email/password or authenticator code is incorrect."},401);
   }
+  try {
+    await env.DB.prepare("INSERT INTO owner_totp_used_steps (step) VALUES (?)").bind(acceptedStep).run();
+  } catch {
+    await env.DB.prepare("INSERT INTO owner_login_attempts (rate_key) VALUES (?)").bind(rateKey).run();
+    return response({error:"That authenticator code has already been used. Wait for a new code."},401);
+  }
+  await env.DB.prepare("DELETE FROM owner_totp_used_steps WHERE used_at < datetime('now','-1 day')").run();
   await env.DB.prepare("DELETE FROM owner_login_attempts WHERE attempted_at < datetime('now','-1 day')").run();
   const session=await createSession(env);
   return new Response(JSON.stringify({authenticated:true}),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":"fhs_owner_session="+session+"; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=28800"}});
@@ -171,7 +178,10 @@ export default {
       });
     }
     if (origin && origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
-    if (url.pathname === "/api/owner/login" && request.method === "POST") return login(request,env);
+    if (url.pathname === "/api/owner/login" && request.method === "POST") {
+      if (origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
+      return login(request,env);
+    }
     if (url.pathname === "/api/owner/logout" && request.method === "POST") return new Response(JSON.stringify({logged_out:true}),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":"fhs_owner_session=; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=0"}});
     if (url.pathname === "/api/owner/session" && request.method === "GET") return response({authenticated:await verifySession(request,env)},200,origin);
     if (!env.DB) return response({ error: "Owner database is not configured." }, 503, origin);
