@@ -4,10 +4,10 @@ This branch adds a password-based owner login as an alternative to Cloudflare Ac
 
 ## Required Worker secrets / variables
 
-Configure these on the `fly-home-safari-owner` Worker before deploying:
+The Worker uses the existing settings on the `fly-home-safari-owner` Worker; no new login variable names are required:
 
-- `OWNER_LOGIN_EMAIL` — the owner's exact email address (Worker variable).
-- `OWNER_LOGIN_PASSWORD` — a unique, strong password (Worker secret; never put it in GitHub).
+- `OWNER_EMAIL` — the owner's exact email address (existing Worker variable).
+- `OWNER_PASSWORD` — the owner's existing password (existing Worker secret; never put it in GitHub).
 - Existing D1 binding `DB` must remain attached.
 
 The password is never stored in D1 or sent to GitHub. The Worker issues a cryptographically random session token, stores only its SHA-256 hash in D1, and sends the token in a Secure, HttpOnly, SameSite=Strict cookie with an eight-hour lifetime. Failed attempts are limited to eight per account key in fifteen minutes.
@@ -18,7 +18,7 @@ Apply `owner-login-schema.sql` to the existing `fly-home-safari-owner` database 
 
 ## Routing and Access
 
-The Worker still needs its existing route `flyhomesafari.com/api/owner/*`. The owner portal page must be reachable so the login form can load. If Cloudflare Access currently intercepts the page or API, its policy must be adjusted by the account owner to allow the new Worker login flow; do not disable protection for unrelated site paths.
+The Worker still needs its existing route `flyhomesafari.com/api/owner/*`. The owner portal page must be reachable so the login form can load. The owner portal uses its own email-and-password session login. No Zero Trust setup is required for this login flow.
 
 ## Verification after deployment
 
