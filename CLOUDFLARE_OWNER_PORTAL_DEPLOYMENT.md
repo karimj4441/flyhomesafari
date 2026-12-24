@@ -1,6 +1,6 @@
 # Cloudflare Owner Portal Deployment Runbook
 
-This runbook is for the private Fly Home Safari owner portal and finance ledger. Do not expose the owner portal or deploy the API publicly without Cloudflare Access protection.
+This runbook is for the private Fly Home Safari owner portal and finance ledger. Do not expose the owner API publicly without the private owner-session authentication configured on the development branch.
 
 ## Current configuration
 
@@ -73,30 +73,20 @@ Expected tables:
 
 Do not run destructive `DROP TABLE` commands. Keep a backup before any future schema migration.
 
-## 4. Configure Worker environment variables
+## 4. Configure private owner login secrets
 
-In Cloudflare Dashboard:
-1. Open **Workers & Pages**.
-2. Select Worker `fly-home-safari-owner`.
-3. Open **Settings → Variables and Secrets**.
-4. Add these non-secret environment variables:
-   - `OWNER_EMAIL`: the exact owner email allowed to access the portal.
-   - `CF_ACCESS_TEAM_DOMAIN`: the team's Access domain, without `https://` or trailing slash.
-   - `CF_ACCESS_AUD`: the Application Audience (AUD) tag for the Access application protecting the owner portal/API.
+The development branch now uses an owner password plus a six-digit authenticator-app code. It no longer expects Cloudflare Access JWTs.
 
-Do not guess the Access domain or AUD value. Copy them from the actual Zero Trust/Access application.
+In the Cloudflare Worker settings, configure these values as **secrets**, not plain variables:
+- `OWNER_PASSWORD`: a unique, long password used only for this owner portal.
+- `OWNER_TOTP_SECRET`: a Base32 secret generated for an authenticator app. Enrol the app using a trusted authenticator setup process; never paste the secret into chat or GitHub.
+- `SESSION_SECRET`: a randomly generated secret of at least 32 bytes, used to sign eight-hour HttpOnly sessions.
 
-## 5. Protect the owner portal and API with Cloudflare Access
+Configure `OWNER_EMAIL` as the exact owner email. Keep `TRAVELPAYOUTS_API_TOKEN` as a separate secret if partner imports are required.
 
-Create an Access self-hosted application for the production hostname and the owner portal/API paths. Protect at least:
-- `flyhomesafari.com/owner-portal.html`
-- `flyhomesafari.com/api/owner/*`
+Do not deploy until the owner has securely generated and entered these secrets in Cloudflare. The login endpoint is `POST /api/owner/login`; the API requires the signed session cookie. The portal page itself is still hosted by GitHub Pages, so the Worker API must be deployed and routed correctly before the login can work.
 
-If the existing `/management.html` page is still used for owner operations, protect that page too. Do not rely on `noindex` as access control.
-
-Create an allow policy for the exact owner email only. Avoid broad rules such as allowing everyone, all authenticated users, or an entire email domain unless intentionally required. Verify the Access application issues a JWT whose issuer, audience, expiry, and email match the Worker checks.
-
-Cloudflare Access for Workers can protect a specific hostname or path. Confirm the selected application type and policy match the route actually used by this Worker.
+**Security limitation before production:** the current development login throttles repeated attempts in Worker instance memory. That is not a durable, globally shared rate limiter. Add a persistent rate-limit mechanism and run independent security review/tests before treating this as production-ready.
 
 ## 6. Deploy the Worker
 
