@@ -104,7 +104,7 @@ async function ownerSession(request, env) {
   if (!token || !env.DB) return false;
   const hash = await sha256Hex(token);
   const row = await env.DB.prepare("SELECT email FROM owner_sessions WHERE token_hash=? AND expires_at > datetime('now')").bind(hash).first();
-  return row && String(row.email).toLowerCase() === String(env.OWNER_LOGIN_EMAIL || "").toLowerCase();
+  return row && String(row.email).toLowerCase() === String(env.OWNER_EMAIL || "").toLowerCase();
 }
 function sessionCookie(value, maxAge) {
   return "fhs_owner_session=" + encodeURIComponent(value) + "; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=" + maxAge;
@@ -205,16 +205,16 @@ export default {
     if (!env.DB) return response({ error: "Owner database is not configured." }, 503, origin);
 
     if (url.pathname === "/api/owner/login" && request.method === "POST") {
-      if (!env.OWNER_LOGIN_EMAIL || !env.OWNER_LOGIN_PASSWORD) return response({ error: "Owner login is not configured." }, 503, origin);
+      if (!env.OWNER_EMAIL || !env.OWNER_PASSWORD) return response({ error: "Owner login is not configured." }, 503, origin);
       let body;
       try { body = await request.json(); } catch { return response({ error: "Invalid login request." }, 400, origin); }
       const email = String(body.email || "").trim().toLowerCase();
       const password = String(body.password || "");
-      const expectedEmail = String(env.OWNER_LOGIN_EMAIL).trim().toLowerCase();
+      const expectedEmail = String(env.OWNER_EMAIL).trim().toLowerCase();
       const accountKey = await sha256Hex(email);
       const attempts = await env.DB.prepare("SELECT COUNT(*) AS n FROM owner_login_attempts_v2 WHERE account_key=? AND attempted_at > datetime('now','-15 minutes')").bind(accountKey).first();
       if (Number(attempts?.n || 0) >= 8) return response({ error: "Too many sign-in attempts. Try again in 15 minutes." }, 429, origin);
-      if (!safeEqual(email, expectedEmail) || !safeEqual(password, env.OWNER_LOGIN_PASSWORD)) {
+      if (!safeEqual(email, expectedEmail) || !safeEqual(password, env.OWNER_PASSWORD)) {
         await env.DB.prepare("INSERT INTO owner_login_attempts_v2 (account_key) VALUES (?)").bind(accountKey).run();
         return response({ error: "Email or password is incorrect." }, 401, origin);
       }
