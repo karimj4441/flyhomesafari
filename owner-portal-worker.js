@@ -105,11 +105,11 @@ async function hmac(keyText, data) {
 function constantEqual(a,b) { if(a.length!==b.length)return false; let x=0; for(let i=0;i<a.length;i++)x|=a.charCodeAt(i)^b.charCodeAt(i); return x===0; }
 function base32Bytes(value) {
   const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits=0,buffer=0,out=[];
-  for(const ch of String(value).toUpperCase().replace(/=+$/,"").replace(/\\s/g,"")) { const v=alphabet.indexOf(ch); if(v<0)throw new Error("Invalid authenticator secret"); buffer=(buffer<<5)|v;bits+=5;if(bits>=8){bits-=8;out.push((buffer>>bits)&255);} }
+  for(const ch of String(value).toUpperCase().replace(/=+$/,"").replace(/\s/g,"")) { const v=alphabet.indexOf(ch); if(v<0)throw new Error("Invalid authenticator secret"); buffer=(buffer<<5)|v;bits+=5;if(bits>=8){bits-=8;out.push((buffer>>bits)&255);} }
   return new Uint8Array(out);
 }
 async function verifyTotp(secret, supplied) {
-  if(!/^\\d{6}$/.test(String(supplied||"")))return false;
+  if(!/^\d{6}$/.test(String(supplied||"")))return false;
   const key=await crypto.subtle.importKey("raw",base32Bytes(secret),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
   const counter=Math.floor(Date.now()/30000);
   for(let drift=-1;drift<=1;drift++){
