@@ -236,6 +236,9 @@ export default {
       return out;
     }
     let authenticated = await ownerSession(request, env);
+    if (url.pathname === "/api/owner/session" && request.method === "GET") {
+      return response({ authenticated }, authenticated ? 200 : 401, origin);
+    }
     const accessToken = request.headers.get("Cf-Access-Jwt-Assertion") || "";
     if (!authenticated && accessToken) {
       try { await verifyAccessJwt(accessToken, env); authenticated = true; }
