@@ -135,17 +135,21 @@ async function verifySession(request,env) {
 }
 const loginAttempts=new Map();
 async function login(request,env) {
-  if(!env.OWNER_EMAIL||!env.OWNER_PASSWORD||!env.OWNER_TOTP_SECRET||!env.SESSION_SECRET)
+  if(!env.DB||!env.OWNER_EMAIL||!env.OWNER_PASSWORD||!env.OWNER_TOTP_SECRET||!env.SESSION_SECRET)
     return response({error:"Owner login is not configured yet."},503);
-  const ip=request.headers.get("CF-Connecting-IP")||"unknown", now=Date.now();
-  const recent=(loginAttempts.get(ip)||[]).filter(t=>now-t<10*60*1000);
-  if(recent.length>=8)return response({error:"Too many attempts. Wait ten minutes and try again."},429);
+  const ip=request.headers.get("CF-Connecting-IP")||"unknown";
+  const rateKey=Array.from(await hmac(env.SESSION_SECRET,"login:"+ip)).map(x=>x.toString(16).padStart(2,"0")).join("");
+  const recent=await env.DB.prepare("SELECT COUNT(*) AS attempts FROM owner_login_attempts WHERE rate_key=? AND attempted_at >= datetime('now','-10 minutes')").bind(rateKey).first();
+  if(Number(recent?.attempts||0)>=8)return response({error:"Too many attempts. Wait ten minutes and try again."},429);
   let body;try{body=await request.json();}catch{return response({error:"Invalid login request."},400);}
   const password=String(body.password||"");
   const validPassword=constantEqual(password,String(env.OWNER_PASSWORD));
   let validCode=false;try{validCode=await verifyTotp(env.OWNER_TOTP_SECRET,body.code);}catch{}
-  if(!validPassword||!validCode){recent.push(now);loginAttempts.set(ip,recent);return response({error:"Email/password or authenticator code is incorrect."},401);}
-  loginAttempts.delete(ip);
+  if(!validPassword||!validCode){
+    await env.DB.prepare("INSERT INTO owner_login_attempts (rate_key) VALUES (?)").bind(rateKey).run();
+    return response({error:"Email/password or authenticator code is incorrect."},401);
+  }
+  await env.DB.prepare("DELETE FROM owner_login_attempts WHERE attempted_at < datetime('now','-1 day')").run();
   const session=await createSession(env);
   return new Response(JSON.stringify({authenticated:true}),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":"fhs_owner_session="+session+"; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=28800"}});
 }
