@@ -211,9 +211,14 @@ export default {
       const email = String(body.email || "").trim().toLowerCase();
       const password = String(body.password || "");
       const expectedEmail = String(env.OWNER_LOGIN_EMAIL).trim().toLowerCase();
+      const accountKey = await sha256Hex(email);
+      const attempts = await env.DB.prepare("SELECT COUNT(*) AS n FROM owner_login_attempts_v2 WHERE account_key=? AND attempted_at > datetime('now','-15 minutes')").bind(accountKey).first();
+      if (Number(attempts?.n || 0) >= 8) return response({ error: "Too many sign-in attempts. Try again in 15 minutes." }, 429, origin);
       if (!safeEqual(email, expectedEmail) || !safeEqual(password, env.OWNER_LOGIN_PASSWORD)) {
+        await env.DB.prepare("INSERT INTO owner_login_attempts_v2 (account_key) VALUES (?)").bind(accountKey).run();
         return response({ error: "Email or password is incorrect." }, 401, origin);
       }
+      await env.DB.prepare("DELETE FROM owner_login_attempts_v2 WHERE attempted_at <= datetime('now','-1 day')").run();
       const raw = crypto.getRandomValues(new Uint8Array(32));
       const session = Array.from(raw, b => b.toString(16).padStart(2, "0")).join("");
       const tokenHash = await sha256Hex(session);
