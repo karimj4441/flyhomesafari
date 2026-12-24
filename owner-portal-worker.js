@@ -137,6 +137,14 @@ const loginAttempts=new Map();
 async function login(request,env) {
   if(!env.DB||!env.OWNER_EMAIL||!env.OWNER_PASSWORD||!env.OWNER_TOTP_SECRET||!env.SESSION_SECRET)
     return response({error:"Owner login is not configured yet."},503);
+  if(new TextEncoder().encode(String(env.SESSION_SECRET)).length<32)
+    return response({error:"Owner session secret is too short. Configure at least 32 random bytes."},503);
+  try {
+    if(base32Bytes(env.OWNER_TOTP_SECRET).length<16)
+      return response({error:"Authenticator secret is too short. Re-enroll with a stronger secret."},503);
+  } catch {
+    return response({error:"Authenticator secret is invalid. Check its Base32 format."},503);
+  }
   const ip=request.headers.get("CF-Connecting-IP")||"unknown";
   const rateKey=Array.from(await hmac(env.SESSION_SECRET,"login:"+ip)).map(x=>x.toString(16).padStart(2,"0")).join("");
   const recent=await env.DB.prepare("SELECT COUNT(*) AS attempts FROM owner_login_attempts WHERE rate_key=? AND attempted_at >= datetime('now','-10 minutes')").bind(rateKey).first();
