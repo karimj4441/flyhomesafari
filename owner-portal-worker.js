@@ -178,10 +178,10 @@ export default {
       });
     }
     if (origin && origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
-    if (url.pathname === "/api/owner/login" && request.method === "POST") {
-      if (origin !== ORIGIN) return response({ error: "Origin not allowed" }, 403);
-      return login(request,env);
+    if (request.method === "POST" && url.pathname.startsWith("/api/owner/") && origin !== ORIGIN) {
+      return response({ error: "Origin not allowed" }, 403);
     }
+    if (url.pathname === "/api/owner/login" && request.method === "POST") return login(request,env);
     if (url.pathname === "/api/owner/logout" && request.method === "POST") return new Response(JSON.stringify({logged_out:true}),{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Set-Cookie":"fhs_owner_session=; Path=/api/owner; HttpOnly; Secure; SameSite=Strict; Max-Age=0"}});
     if (url.pathname === "/api/owner/session" && request.method === "GET") return response({authenticated:await verifySession(request,env)},200,origin);
     if (!env.DB) return response({ error: "Owner database is not configured." }, 503, origin);
