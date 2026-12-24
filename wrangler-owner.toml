@@ -7,11 +7,14 @@ binding = "DB"
 database_name = "fly-home-safari-owner"
 database_id = "343c7c7e-c087-49a1-a4f4-5427802bd056"
 
-# Configure these as Worker environment variables in Cloudflare:
-# OWNER_EMAIL = the exact email allowed to use the private portal
-# CF_ACCESS_TEAM_DOMAIN = your-team.cloudflareaccess.com (no https://)
-# CF_ACCESS_AUD = the Application Audience (AUD) tag from Cloudflare Access
-# Do not commit secrets or Access service tokens to this repository.
+# Configure these in the Cloudflare Worker settings; never commit secret values:
+# OWNER_EMAIL = exact owner email allowed to use the private portal
+# OWNER_PASSWORD = unique owner password (Worker secret)
+# OWNER_TOTP_SECRET = Base32 authenticator secret (Worker secret)
+# SESSION_SECRET = random secret of at least 32 bytes (Worker secret)
+# TRAVELPAYOUTS_API_TOKEN = optional Travelpayouts API token (Worker secret)
 
-# Add a Worker route in Cloudflare after the Pages hostname is proxied:
+# After the D1 migration and Worker secrets are configured and verified,
+# attach this Worker to the API route only:
 # flyhomesafari.com/api/owner/*
+# The public website remains hosted separately on GitHub Pages.
