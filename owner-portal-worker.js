@@ -230,13 +230,13 @@ export default {
       out.headers.set("Set-Cookie", sessionCookie("", 0));
       return out;
     }
-    const loggedIn = await ownerSession(request, env);
+    let authenticated = await ownerSession(request, env);
     const accessToken = request.headers.get("Cf-Access-Jwt-Assertion") || "";
-    if (!loggedIn && accessToken) {
-      try { await verifyAccessJwt(accessToken, env); }
+    if (!authenticated && accessToken) {
+      try { await verifyAccessJwt(accessToken, env); authenticated = true; }
       catch (error) { console.error("Owner Access verification failed:", error?.message || "unknown"); }
     }
-    if (!loggedIn && !accessToken) return response({ error: "Owner sign-in required." }, 401, origin);
+    if (!authenticated) return response({ error: "Owner sign-in required." }, 401, origin);
 
     if (url.pathname === "/api/owner/report" && request.method === "GET") {
       const days = Math.min(365, Math.max(1, Number(url.searchParams.get("days") || 30)));
