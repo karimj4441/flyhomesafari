@@ -2,7 +2,7 @@
 
 ## Purpose and safety
 
-The public website is hosted through GitHub Pages and the domain was registered with Namecheap. The private owner API is intended to run on a Cloudflare Worker. Do not change DNS, nameservers, proxy settings, or mail records until the existing configuration has been inspected and a safe route plan is confirmed.
+The public website is hosted through GitHub Pages and the domain is registered and managed through Spaceship. The private owner API is intended to run on a Cloudflare Worker. Do not change DNS, nameservers, proxy settings, or mail records until the existing configuration has been inspected and a safe route plan is confirmed.
 
 ## Current repository state
 
