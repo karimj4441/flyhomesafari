@@ -540,8 +540,12 @@ footer a{color:#fff!important}
 <footer><div class="wrap foot"><div><strong>FLY HOME SAFARI</strong><br>Your Journey. Our Priority.<br><span class="ownership-line">Owned by Miimi Agent and Management</span></div><div><a href="#faq" style="color:#c8d8e8">FAQs</a> · <a href="/more-help.html" style="color:#c8d8e8">Help</a> · <a href="/privacy-policy.html" style="color:#c8d8e8">Privacy</a> · <a href="/terms.html" style="color:#c8d8e8">Terms</a> · <a href="/flights-from-united-kingdom.html" style="color:#c8d8e8">Flights from the United Kingdom</a> · Serving travellers worldwide</div><div>© <span id="year"></span> Fly Home Safari</div></div></footer>
 <script>
 document.getElementById("year").textContent=new Date().getFullYear();
+window.dataLayer=window.dataLayer||[];
+function fhs_track_event(eventName,details){var payload=details||{};payload.event=eventName;window.dataLayer.push(payload);}
+fhs_track_event("fhs_page_ready",{page_type:"homepage"});
+var flightFallback=document.querySelector("#flightWidgetFallback a");if(flightFallback){flightFallback.addEventListener("click",function(){fhs_track_event("fhs_flight_partner_click",{partner:"aviasales",link_type:"fallback"});});}
 (function(){var checkin=document.getElementById("checkin");var checkout=document.getElementById("checkout");if(!checkin||!checkout)return;function localDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}function tomorrowFrom(d){var next=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);next.setDate(next.getDate()+1);return next;}function updateCheckoutMin(){var today=new Date();var minimum=checkin.value?tomorrowFrom(new Date(checkin.value+"T12:00:00")):tomorrowFrom(today);checkin.min=localDate(today);checkout.min=localDate(minimum);if(checkout.value&&checkout.value<checkout.min)checkout.value="";}checkin.addEventListener("change",updateCheckoutMin);updateCheckoutMin();})();
-function switchTab(which){var flights=which==="flights";document.getElementById("flightForm").hidden=!flights;document.getElementById("hotelForm").hidden=flights;document.getElementById("flightTab").classList.toggle("active",flights);document.getElementById("hotelTab").classList.toggle("active",!flights);document.getElementById("flightTab").setAttribute("aria-selected",String(flights));document.getElementById("hotelTab").setAttribute("aria-selected",String(!flights));document.getElementById("flightTab").tabIndex=flights?0:-1;document.getElementById("hotelTab").tabIndex=flights?-1:0;document.getElementById("partnerNotice").classList.remove("show");}
+function switchTab(which){var flights=which==="flights";fhs_track_event("fhs_search_tab_view",{search_type:flights?"flights":"hotels"});document.getElementById("flightForm").hidden=!flights;document.getElementById("hotelForm").hidden=flights;document.getElementById("flightTab").classList.toggle("active",flights);document.getElementById("hotelTab").classList.toggle("active",!flights);document.getElementById("flightTab").setAttribute("aria-selected",String(flights));document.getElementById("hotelTab").setAttribute("aria-selected",String(!flights));document.getElementById("flightTab").tabIndex=flights?0:-1;document.getElementById("hotelTab").tabIndex=flights?-1:0;document.getElementById("partnerNotice").classList.remove("show");}
 (function(){var tabs=[document.getElementById("flightTab"),document.getElementById("hotelTab")];tabs.forEach(function(tab,index){tab.tabIndex=index===0?0:-1;tab.addEventListener("keydown",function(event){var next=index;if(event.key==="ArrowRight")next=(index+1)%tabs.length;else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabs.length-1;else return;event.preventDefault();tabs[next].focus();tabs[next].click();});});})();
 function showPartnerNotice(){switchTab("hotels");document.getElementById("partnerNotice").textContent="Holiday packages are not available through this search yet. You can still compare flights and open hotel searches with our booking partners.";document.getElementById("partnerNotice").classList.add("show");}
 function searchHotels(){
@@ -561,6 +565,7 @@ if(!checkin||checkin<todayText){showError("Please choose a check-in date today o
 if(!checkout||checkout<=checkin){showError("Please choose a check-out date after your check-in date.",document.getElementById("checkout"));return;}
 if(!Number.isInteger(guests)||guests<1||guests>8){showError("Please choose between 1 and 8 guests.",document.getElementById("guests"));return;}
 if(!Number.isInteger(rooms)||rooms<1||rooms>4){showError("Please choose between 1 and 4 rooms.",document.getElementById("rooms"));return;}
+fhs_track_event("fhs_hotel_search",{guest_count:guests,room_count:rooms,search_destination:destination});
 var booking=new URL("https://www.booking.com/searchresults.html");
 booking.searchParams.set("ss",destination);booking.searchParams.set("checkin",checkin);booking.searchParams.set("checkout",checkout);booking.searchParams.set("group_adults",String(guests));booking.searchParams.set("no_rooms",String(rooms));booking.searchParams.set("lang","en-us");
 var expedia=new URL("https://www.expedia.com/Hotels-Search");
@@ -670,7 +675,8 @@ function addProvider(name,description,url){
   action.className="hotel-provider-action";
   action.textContent="Open search ↗";
   link.appendChild(label);link.appendChild(detail);link.appendChild(action);
-  providers.appendChild(link);
+  link.addEventListener("click",function(){fhs_track_event("fhs_hotel_provider_click",{partner:name.toLowerCase().replace(/[^a-z0-9]+/g,"_"),link_type:"fallback"});});
+   providers.appendChild(link);
 }
 var bookingAffiliate=new URL("https://www.stay22.com/allez/booking");
 bookingAffiliate.searchParams.set("aid","flyhomesafari");
@@ -700,7 +706,7 @@ panel.appendChild(summary);
 panel.appendChild(layout);
 panel.appendChild(disclosure);
 panel.appendChild(fallback);
-panel.hidden=false;panel.classList.add("show");notice.classList.remove("show");
+panel.hidden=false;panel.classList.add("show");notice.classList.remove("show");fhs_track_event("fhs_hotel_results_displayed",{guest_count:guests,room_count:rooms,provider:"stay22"});
 }
 
 /* Bind hotel search directly and provide visible feedback if it fails. */
