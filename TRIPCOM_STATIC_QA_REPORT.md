@@ -12,7 +12,7 @@
 - Confirmed every banner iframe URL includes Alliance ID `11870293`, Site ID `339264157`, and a distinct `trip_sub1` placement label.
 - Confirmed the Hotels Search Box embed preserves the supplied Alliance ID, Site ID, widget ID and `trip_sub1` exactly; the latest account-generated size is 900 × 200.
 - Confirmed the five registered deep links each include Alliance ID `11870293`, Site ID `339264157`, the expected `trip_sub1` value, and `trip_sub3=D22806408`.
-- Confirmed the preview has a viewport meta tag, responsive card layout, meaningful iframe titles, a nearby affiliate disclosure, and `noindex,nofollow`.
+- Confirmed the preview has a viewport meta tag, responsive card layout, meaningful iframe titles, and `noindex,nofollow`. The customer-facing preview contains no affiliate-disclosure copy; review applicable disclosure requirements before any live affiliate placement.
 - Confirmed the preview is a standalone file on this branch and is not linked from the public homepage.
 - Confirmed the branch contains six preparation files and no deletions relative to `main`; the production homepage source remains unchanged.
 
