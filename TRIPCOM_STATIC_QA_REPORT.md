@@ -10,15 +10,15 @@
 - Added a separate Hotels Search Box preview with the account-generated widget ID `S22820716` and tracking label `fhs_searchbox_hotels`.
 - Confirmed all eight iframe IDs are unique.
 - Confirmed every banner iframe URL includes Alliance ID `11870293`, Site ID `339264157`, and a distinct `trip_sub1` placement label.
-- Confirmed the Hotels Search Box embed preserves the supplied Alliance ID, Site ID, widget ID and `trip_sub1` exactly.
+- Confirmed the Hotels Search Box embed preserves the supplied Alliance ID, Site ID, widget ID and `trip_sub1` exactly; the latest account-generated size is 900 × 200.
 - Confirmed the five registered deep links each include Alliance ID `11870293`, Site ID `339264157`, the expected `trip_sub1` value, and `trip_sub3=D22806408`.
 - Confirmed the preview has a viewport meta tag, responsive card layout, meaningful iframe titles, a nearby affiliate disclosure, and `noindex,nofollow`.
 - Confirmed the preview is a standalone file on this branch and is not linked from the public homepage.
-- Confirmed the branch contains four added files and no deletions relative to `main`; the production homepage source remains unchanged.
+- Confirmed the branch contains six preparation files and no deletions relative to `main`; the production homepage source remains unchanged.
 
 ## Hotels Search Box
 
-The account-generated Hotels Search Box uses widget ID `S22820716`, 320 × 320 dimensions, and `trip_sub1=fhs_searchbox_hotels`. Its embed is preserved exactly in the affiliate register and separate preview file. Static URL checks do not establish that the iframe renders or that clicks are attributed.
+The account-generated Hotels Search Box uses widget ID `S22820716`, 900 × 200 dimensions, and `trip_sub1=fhs_searchbox_hotels`. Its embed is preserved exactly in the affiliate register and separate preview file. Static URL checks do not establish that the iframe renders or that clicks are attributed.
 
 ## Important tracking distinction
 
