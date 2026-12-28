@@ -1,0 +1,41 @@
+# Trip.com integration — static QA report
+
+**Date:** 28 December 2026  
+**Branch:** `tripcom-affiliate-prep`  
+**Status:** Static checks passed; browser and live attribution checks remain pending.
+
+## Checks completed
+
+- Confirmed the preview HTML contains eight iframe embeds.
+- Confirmed all eight iframe IDs are unique.
+- Confirmed every iframe URL includes Alliance ID `11870293`, Site ID `339264157`, and a distinct `trip_sub1` placement label.
+- Confirmed the five registered deep links each include Alliance ID `11870293`, Site ID `339264157`, the expected `trip_sub1` value, and `trip_sub3=D22806408`.
+- Confirmed the preview has a viewport meta tag, responsive card layout, meaningful iframe titles, a nearby affiliate disclosure, and `noindex,nofollow`.
+- Confirmed the preview is a standalone file on this branch and is not linked from the public homepage.
+- Confirmed the branch contains three added files and no deletions relative to `main`; the production homepage source remains unchanged.
+
+## Important tracking distinction
+
+The generated banner iframe URLs currently use the Alliance ID, Site ID, and placement-specific `trip_sub1` values as supplied in the prepared embeds. The five deep links additionally include `trip_sub3=D22806408`.
+
+Do not append or alter tracking parameters on Trip.com-generated URLs without checking the Affiliate Platform's instructions. Trip.com says generated affiliate links should not be modified because parameter changes can affect tracking. Keep the original supplied embed URLs intact unless Trip.com confirms a change is supported.
+
+## Reporting timing from Trip.com
+
+Trip.com's official reporting FAQ states:
+- Booking reports are updated on T+1 (the day after the order is placed).
+- Commission reports are updated on the 5th of each month for completed bookings from the previous month.
+
+Therefore, a widget loading is not proof of a click; a click is not proof of a booking; and a same-day empty booking report is not conclusive evidence of a tracking failure.
+
+## Still pending — must not be marked passed
+
+- Load all eight widgets in a real browser on desktop and mobile.
+- Check that each frame displays useful content and has no clipping or horizontal overflow.
+- Click-test the widgets and deep links using a controlled, legitimate test path that does not create fake bookings or incur charges.
+- Verify placement-level attribution in Trip.com reports after the platform's reporting delay.
+- Confirm existing Aviasales and Stay22 searches still work after any eventual production integration.
+
+## Release boundary
+
+This report is documentation only. No live website file, GTM setting, GA4 setting, Trip.com account setting, or production integration has been changed. Do not merge or publish until the outstanding browser and attribution checks are completed and the exact production placements are reviewed.
