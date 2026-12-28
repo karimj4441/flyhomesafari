@@ -659,7 +659,7 @@ addProvider("Expedia","Explore additional hotels and stays",expediaAffiliate.hre
 fallback.appendChild(fallbackHeading);
 fallback.appendChild(fallbackIntro);
 fallback.appendChild(providers);
-var topbar=document.createElement("div");topbar.className="hotel-results-topbar";var backButton=document.createElement("button");backButton.type="button";backButton.className="hotel-results-back";backButton.textContent="← Back to search";backButton.addEventListener("click",function(){panel.hidden=true;mapPanel.hidden=true;mapToggle.setAttribute("aria-expanded","false");mapToggle.textContent="⌖ Explore map";document.getElementById("booking").scrollIntoView({behavior:"smooth",block:"start"});});topbar.appendChild(backButton);
+var topbar=document.createElement("div");topbar.className="hotel-results-topbar";var backButton=document.createElement("button");backButton.type="button";backButton.className="hotel-results-back";backButton.textContent="← Back to search";backButton.addEventListener("click",function(){panel.hidden=true;document.getElementById("booking").scrollIntoView({behavior:"smooth",block:"start"});});topbar.appendChild(backButton);
 panel.appendChild(topbar);
 panel.appendChild(heading);
 panel.appendChild(summary);
