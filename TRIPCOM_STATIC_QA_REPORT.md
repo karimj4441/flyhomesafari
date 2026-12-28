@@ -2,7 +2,7 @@
 
 **Date:** 28 December 2026  
 **Branch:** `tripcom-affiliate-prep`  
-**Status:** Static checks passed; browser and live attribution checks remain pending.
+**Status:** Static checks passed; user-reported desktop and mobile visual checks passed; live attribution checks remain pending.
 
 ## Checks completed
 
@@ -14,7 +14,8 @@
 - Confirmed the five registered deep links each include Alliance ID `11870293`, Site ID `339264157`, the expected `trip_sub1` value, and `trip_sub3=D22806408`.
 - Confirmed the preview has a viewport meta tag, responsive card layout, meaningful iframe titles, and `noindex,nofollow`. The customer-facing preview contains no affiliate-disclosure copy; review applicable disclosure requirements before any live affiliate placement.
 - Confirmed the preview is a standalone file on this branch and is not linked from the public homepage.
-- Confirmed the branch contains six preparation files and no deletions relative to `main`; the production homepage source remains unchanged.
+- Confirmed the branch contains seven added preparation/preview files and no deletions or production-file modifications relative to `main`; the production homepage source remains unchanged.
+- User reported that the hotel search box displayed correctly in the desktop browser and that the eight-banner preview was visible on desktop and worked on mobile. These are user-reported visual checks, not independent browser automation or attribution verification.
 
 ## Hotels Search Box
 
@@ -36,8 +37,7 @@ Therefore, a widget loading is not proof of a click; a click is not proof of a b
 
 ## Still pending — must not be marked passed
 
-- Load all eight widgets in a real browser on desktop and mobile.
-- Check that each frame displays useful content and has no clipping or horizontal overflow.
+- Independently verify each of the eight widgets in a real browser on desktop and mobile. The user has reported that the preview was visible on desktop and worked on mobile, but individual iframe content and clipping have not been independently inspected.
 - Click-test the widgets and deep links using a controlled, legitimate test path that does not create fake bookings or incur charges.
 - Verify placement-level attribution in Trip.com reports after the platform's reporting delay.
 - Confirm existing Aviasales and Stay22 searches still work after any eventual production integration.
