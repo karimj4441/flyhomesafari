@@ -29,6 +29,7 @@ The placement label is the most useful dimension for distinguishing which Fly Ho
 | Dynamic flight banner | `fhs_dynamic_flights` | Flights |
 | Dynamic Paris hotel banner | `fhs_dynamic_hotels_paris` | Hotels |
 | Dynamic train banner | `fhs_dynamic_trains` | Trains |
+| Hotels Search Box | `fhs_searchbox_hotels` | Hotels search |
 
 ## Important distinction: site analytics versus affiliate attribution
 
@@ -48,7 +49,7 @@ If a future, separately approved website/GTM change is made, use a single consis
   - `affiliate_partner`: `trip_com`
   - `affiliate_product`: `flights`, `flight_hotel`, `hotels`, `attractions`, `trains`, or `homepage`
   - `affiliate_placement`: exact `trip_sub1` value
-  - `link_type`: `deep_link`, `static_banner`, or `dynamic_banner`
+  - `link_type`: `deep_link`, `static_banner`, `dynamic_banner`, or `search_box`
   - `destination`: a non-personal label where known, such as `london_paris`, `london`, or `paris`
 
 Do not send personal information, email addresses, phone numbers, booking references, or payment details to GA4.
