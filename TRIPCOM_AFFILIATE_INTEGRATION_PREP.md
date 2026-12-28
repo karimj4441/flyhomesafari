@@ -26,10 +26,10 @@ Generated in the Trip.com Affiliate Platform for the registered site, English la
 
 - Widget ID: `S22820716`
 - Tracking label: `fhs_searchbox_hotels`
-- Dimensions: 320 × 320
+- Dimensions: 900 × 200
 
 ```html
-<iframe border="0" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&SID=339264157&trip_sub1=fhs_searchbox_hotels" style="width:320px;height:320px" frameborder="0" scrolling="no" style="border:none" id="S22820716"></iframe>
+<iframe border="0" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&SID=339264157&trip_sub1=fhs_searchbox_hotels" style="width:900px;height:200px" frameborder="0" scrolling="no" style="border:none" id="S22820716"></iframe>
 ```
 
 The embed is prepared for isolated testing only. Do not modify its generated URL or install it on the live homepage until browser and attribution checks are complete.
