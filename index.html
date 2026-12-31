@@ -439,7 +439,7 @@ footer a{color:#fff!important}
 <a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="brand-logo" src="/assets/fly-home-safari-logo.svg" alt="Fly Home Safari logo" width="54" height="48"><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
-<nav class="navlinks" aria-label="Primary navigation"><a href="#booking">Flights</a><a href="#booking" onclick="switchTab('hotels')">Hotels</a><a href="#destinations">Destinations</a><a href="/travel-offers.html">Travel offers</a><a href="#why">About us</a></nav>
+<nav class="navlinks" aria-label="Primary navigation"><a href="#booking">Flights</a><a href="#booking" onclick="switchTab('hotels')">Hotels</a><a href="#destinations">Destinations</a><a href="#travel-offers">Travel offers</a><a href="#why">About us</a></nav>
 <a class="support" href="#contact">Help &amp; support</a>
 </div></header>
 <main id="home" tabindex="-1">
@@ -487,6 +487,42 @@ footer a{color:#fff!important}
 <a class="trust-item" href="#travel-ideas"><div class="trust-icon">☀</div><div><strong>Travel your way</strong><span>Trips for work, study or a break</span></div></a>
 <a class="trust-item" href="#faq"><div class="trust-icon">♡</div><div><strong>Here to help</strong><span>Friendly support when you need it</span></div></a>
 </div>
+<section class="content" id="travel-offers" aria-labelledby="travelOffersHeading" style="padding-top:34px;padding-bottom:42px">
+  <div class="wrap">
+    <div class="section-top">
+      <div>
+        <div class="eyebrow" style="color:#0755a5">MORE WAYS TO EXPLORE</div>
+        <h2 id="travelOffersHeading">Plan your stay and your next flight</h2>
+        <p>Explore hotel options and flight offers with our travel booking partners.</p>
+      </div>
+    </div>
+    <div style="background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:hidden">
+      <h3 style="margin:0 0 10px;font-size:18px">Search hotels worldwide</h3>
+      <div style="width:100%;max-width:900px;height:200px;margin:0 auto;overflow:hidden">
+        <iframe title="Trip.com worldwide hotel search" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_homepage_hotel_search" loading="lazy" scrolling="no" style="display:block;width:100%;height:200px;max-width:900px;border:0"></iframe>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px">
+      <article style="background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:hidden">
+        <h3 style="margin:0 0 8px;font-size:17px">Worldwide flight offers</h3>
+        <div style="width:300px;height:250px;max-width:100%;margin:auto;overflow:hidden">
+          <iframe title="Trip.com flight offers" src="https://www.trip.com/partners/widgets/SB22809369?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_homepage_flight_offers" loading="lazy" scrolling="no" style="display:block;width:300px;height:250px;max-width:100%;border:0"></iframe>
+        </div>
+      </article>
+      <article style="background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px">
+        <h3 style="margin:0 0 8px;font-size:17px">New York hotel options</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Open the New York hotel search linked to your new Trip.com campaign.</p>
+        <a href="https://www.trip.com/hotels/list?city=633&amp;display=New%20York&amp;optionId=633&amp;optionType=City&amp;optionName=New%20York&amp;Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_hotels_global&amp;trip_sub3=D22989115" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:var(--blue);color:#fff;padding:11px 15px;border-radius:7px;font-weight:800;font-size:13px">Explore New York hotels</a>
+      </article>
+      <article style="background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px">
+        <h3 style="margin:0 0 8px;font-size:17px">London to New York flights</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 14px">Open the route-specific flight search linked to your new Trip.com campaign.</p>
+        <a href="https://www.trip.com/flights/London-to-New%20York/tickets-LON-NYC?flighttype=S&amp;dcity=LON&amp;acity=NYC&amp;Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_flights_global&amp;trip_sub3=D22989129" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:var(--blue);color:#fff;padding:11px 15px;border-radius:7px;font-weight:800;font-size:13px">Explore this flight route</a>
+      </article>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin:12px 2px 0">Booking prices, availability and conditions are confirmed by the travel provider. Some booking links may earn Fly Home Safari a commission.</p>
+  </div>
+</section>
 <section class="content" id="destinations" aria-labelledby="destinationsHeading"><div class="wrap">
 <div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little wonder is waiting</div><h2 id="destinationsHeading">Find a place to fall in love with</h2><p>Beautiful places, unforgettable moments and journeys that stay with you.</p></div><div class="destination-controls" role="group" aria-label="Destination carousel controls"><button type="button" id="destinationPrev" aria-label="Previous destinations">‹</button><button type="button" id="destinationNext" aria-label="Next destinations">›</button></div></div>
 <div class="destination-showcase"><div class="destinations" id="destinationCarousel" role="region" aria-label="Featured travel destinations" tabindex="0">
