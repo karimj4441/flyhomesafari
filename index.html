@@ -434,6 +434,20 @@ footer a{color:#fff!important}
 .contact p a{background:transparent!important;color:#263746!important;padding:0!important;border-radius:0!important;font-weight:700;text-shadow:0 0 9px rgba(255,255,255,.95);white-space:normal!important}
 .contact .contact-note{background:#dfe6eb!important;color:#34495a!important;border:1px solid #d1dbe2!important;box-shadow:0 2px 10px rgba(32,50,71,.06)}
 .contact .contact-note:hover{background:#d5dfe6!important}
+
+/* Mobile-only full-screen Trip.com hotel search; desktop layout remains unchanged. */
+.tripcom-mobile-expand{display:none}
+.tripcom-fullscreen[hidden]{display:none!important}
+@media(max-width:650px){
+  #hotelForm .tripcom-search-frame{width:100%;max-width:100%;overflow:hidden}
+  #hotelForm .tripcom-search-frame iframe{display:block;width:100%;max-width:100%;min-width:0;border:0}
+  .tripcom-mobile-expand{display:block;width:100%;margin-top:12px;padding:14px 16px;border:0;border-radius:9px;background:#174b43;color:#fff;font-size:15px;font-weight:800}
+  .tripcom-fullscreen{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;width:100vw;height:100dvh;height:100vh}
+  .tripcom-fullscreen-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 15px;padding-top:max(12px,env(safe-area-inset-top));background:#fff;border-bottom:1px solid #e3e8ed;color:#20352f}
+  .tripcom-fullscreen-bar button{border:0;border-radius:8px;padding:10px 13px;background:#174b43;color:#fff;font-weight:700}
+  .tripcom-fullscreen iframe{display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;border:0}
+  body.tripcom-modal-open{overflow:hidden}
+}
 </style>
 </head>
 <body>
@@ -476,6 +490,11 @@ footer a{color:#fff!important}
 <div class="tripcom-search-card" style="margin-top:16px">
   <div class="tripcom-search-frame">
     <iframe title="Search hotels worldwide with Trip.com" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_main_hotel_search" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <button type="button" class="tripcom-mobile-expand" id="tripcomMobileExpand" aria-haspopup="dialog">Open full-screen hotel search ↗</button>
+  <div class="tripcom-fullscreen" id="tripcomFullscreen" hidden role="dialog" aria-modal="true" aria-label="Full-screen Trip.com hotel search">
+    <div class="tripcom-fullscreen-bar"><strong>Hotel search</strong><button type="button" id="tripcomFullscreenClose" aria-label="Close full-screen hotel search">Close ✕</button></div>
+    <iframe title="Full-screen worldwide hotel search with Trip.com" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_main_hotel_search_fullscreen" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 </div>
 <p class="search-assurance" style="margin:12px 0 0">Choose your destination and travel dates in the search above. Trip.com displays available options and handles booking, payment and confirmation. Fly Home Safari may earn a commission from eligible tracked bookings.</p>
@@ -572,6 +591,18 @@ function fhs_track_event(eventName,details){var payload=details||{};payload.even
 fhs_track_event("fhs_page_ready",{page_type:"homepage"});
 var flightFallback=document.querySelector("#flightWidgetFallback a");if(flightFallback){flightFallback.addEventListener("click",function(){fhs_track_event("fhs_flight_partner_click",{partner:"aviasales",link_type:"fallback"});});}
 (function(){var checkin=document.getElementById("checkin");var checkout=document.getElementById("checkout");if(!checkin||!checkout)return;function localDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}function tomorrowFrom(d){var next=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);next.setDate(next.getDate()+1);return next;}function updateCheckoutMin(){var today=new Date();var minimum=checkin.value?tomorrowFrom(new Date(checkin.value+"T12:00:00")):tomorrowFrom(today);checkin.min=localDate(today);checkout.min=localDate(minimum);if(checkout.value&&checkout.value<checkout.min)checkout.value="";}checkin.addEventListener("change",updateCheckoutMin);updateCheckoutMin();})();
+
+/* Full-screen Trip.com hotel search on mobile only. */
+(function(){
+  var openButton=document.getElementById("tripcomMobileExpand");
+  var closeButton=document.getElementById("tripcomFullscreenClose");
+  var overlay=document.getElementById("tripcomFullscreen");
+  if(!openButton||!closeButton||!overlay)return;
+  function closeSearch(){overlay.hidden=true;document.body.classList.remove("tripcom-modal-open");openButton.focus();}
+  openButton.addEventListener("click",function(){overlay.hidden=false;document.body.classList.add("tripcom-modal-open");closeButton.focus();});
+  closeButton.addEventListener("click",closeSearch);
+  document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!overlay.hidden)closeSearch();});
+})();
 function switchTab(which){var flights=which==="flights";fhs_track_event("fhs_search_tab_view",{search_type:flights?"flights":"hotels"});document.getElementById("flightForm").hidden=!flights;document.getElementById("hotelForm").hidden=flights;document.getElementById("flightTab").classList.toggle("active",flights);document.getElementById("hotelTab").classList.toggle("active",!flights);document.getElementById("flightTab").setAttribute("aria-selected",String(flights));document.getElementById("hotelTab").setAttribute("aria-selected",String(!flights));document.getElementById("flightTab").tabIndex=flights?0:-1;document.getElementById("hotelTab").tabIndex=flights?-1:0;document.getElementById("partnerNotice").classList.remove("show");}
 (function(){var tabs=[document.getElementById("flightTab"),document.getElementById("hotelTab")];tabs.forEach(function(tab,index){tab.tabIndex=index===0?0:-1;tab.addEventListener("keydown",function(event){var next=index;if(event.key==="ArrowRight")next=(index+1)%tabs.length;else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabs.length-1;else return;event.preventDefault();tabs[next].focus();tabs[next].click();});});})();
 function showPartnerNotice(){switchTab("hotels");document.getElementById("partnerNotice").textContent="Holiday packages are not available through this search yet. You can still compare flights and open hotel searches with our booking partners.";document.getElementById("partnerNotice").classList.add("show");}
