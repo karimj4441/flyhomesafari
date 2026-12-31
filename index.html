@@ -321,6 +321,25 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
 .hotel-results-back{border:1px solid #d8e0e8;border-radius:8px;background:#fff;color:#203247;padding:9px 14px;font-weight:700;cursor:pointer}
 @media(max-width:700px){#hotelAlternatives:not([hidden]){padding:12px 12px 34px!important}#hotelAlternatives .hotel-live-list iframe{height:72vh!important;min-height:500px!important}}
 
+
+/* Trip.com affiliate offers: contained homepage integration */
+.tripcom-section{background:#f5f8fc}
+.tripcom-search-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 17px;overflow:hidden}
+.tripcom-search-card h3,.tripcom-widget-card h3{font-size:15px;margin:0 0 12px;color:#203b59}
+.tripcom-search-frame{width:100%;max-width:900px;min-height:200px;margin:auto;overflow:hidden}
+.tripcom-search-frame iframe{display:block;width:100%;height:200px;border:0}
+.tripcom-featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.tripcom-featured{display:flex;flex-direction:column;gap:7px;min-height:142px;padding:17px;background:#fff;border:1px solid #dce5ef;border-radius:10px;transition:transform .2s,box-shadow .2s}
+.tripcom-featured:hover{transform:translateY(-2px);box-shadow:0 8px 20px #17324d12}
+.tripcom-featured strong{font-size:16px;color:#183b5d}.tripcom-featured>span:last-child{font-size:12px;color:#65758a}
+.tripcom-tag{font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.tripcom-widget-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tripcom-widget-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:hidden}
+.tripcom-widget-card iframe{display:block;width:300px;height:250px;max-width:100%;border:0;margin:auto}
+.tripcom-disclosure{margin:15px 0 0;color:#7a8795;font-size:10px;text-align:right}
+@media(max-width:900px){.tripcom-featured-grid,.tripcom-widget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tripcom-featured-grid,.tripcom-widget-grid{grid-template-columns:1fr}.tripcom-search-card{padding:12px}.tripcom-search-frame{min-height:200px}.tripcom-disclosure{text-align:left}}
+
 </style>
 
 <!-- Travelpayouts flight search loader is included once in the document head. -->
@@ -439,7 +458,7 @@ footer a{color:#fff!important}
 <a class="skip-link" href="#home">Skip to main content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img class="brand-logo" src="/assets/fly-home-safari-logo.svg" alt="Fly Home Safari logo" width="54" height="48"><span>FLY HOME SAFARI<small>YOUR JOURNEY. OUR PRIORITY.</small></span></a>
-<nav class="navlinks" aria-label="Primary navigation"><a href="#booking">Flights</a><a href="#booking" onclick="switchTab('hotels')">Hotels</a><a href="#destinations">Destinations</a><a href="/travel-offers.html">Travel offers</a><a href="#why">About us</a></nav>
+<nav class="navlinks" aria-label="Primary navigation"><a href="#booking">Flights</a><a href="#booking" onclick="switchTab('hotels')">Hotels</a><a href="#destinations">Destinations</a><a href="#travel-offers">Travel offers</a><a href="#why">About us</a></nav>
 <a class="support" href="#contact">Help &amp; support</a>
 </div></header>
 <main id="home" tabindex="-1">
@@ -487,6 +506,31 @@ footer a{color:#fff!important}
 <a class="trust-item" href="#travel-ideas"><div class="trust-icon">☀</div><div><strong>Travel your way</strong><span>Trips for work, study or a break</span></div></a>
 <a class="trust-item" href="#faq"><div class="trust-icon">♡</div><div><strong>Here to help</strong><span>Friendly support when you need it</span></div></a>
 </div>
+
+<section class="content tripcom-section" id="travel-offers" aria-labelledby="tripcomHeading">
+<div class="wrap">
+<div class="section-top"><div><div class="eyebrow" style="color:#0755a5">Explore more ways to travel</div><h2 id="tripcomHeading">Travel offers, all in one place</h2><p>Search stays and discover travel ideas for your next journey.</p></div></div>
+<div class="tripcom-search-card"><h3>Find hotels around the world</h3><div class="tripcom-search-frame"><iframe title="Search hotels worldwide with Trip.com" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_searchbox_hotels_home" loading="lazy" scrolling="no"></iframe></div></div>
+<div class="tripcom-featured-grid">
+<a class="tripcom-featured" href="https://www.trip.com/hotels/list?city=192&amp;display=Paris&amp;optionId=192&amp;optionType=City&amp;optionName=Paris&amp;Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_hotels_paris&amp;trip_sub3=D22984782" target="_blank" rel="sponsored nofollow noopener"><span class="tripcom-tag">Hotel inspiration</span><strong>Explore hotels in Paris</strong><span>Browse stays in the City of Light ↗</span></a>
+<a class="tripcom-featured" href="https://www.trip.com/flights/Paris-to-London/tickets-PAR-LON?flighttype=S&amp;dcity=PAR&amp;acity=LON&amp;Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_flights_paris_london&amp;trip_sub3=D22985083" target="_blank" rel="sponsored nofollow noopener"><span class="tripcom-tag">Flight inspiration</span><strong>Paris to London</strong><span>Explore flight options for this route ↗</span></a>
+<a class="tripcom-featured" href="https://www.trip.com/hotels/list?city=633&amp;display=New%20York&amp;optionId=633&amp;optionType=City&amp;optionName=New%20York&amp;Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_hotels_global&amp;trip_sub3=D22989115" target="_blank" rel="sponsored nofollow noopener"><span class="tripcom-tag">Hotel inspiration</span><strong>Explore hotels in New York</strong><span>Browse stays across New York ↗</span></a>
+<a class="tripcom-featured" href="https://www.trip.com/flights/London-to-New%20York/tickets-LON-NYC?flighttype=S&amp;dcity=LON&amp;acity=NYC&amp;Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_flights_global&amp;trip_sub3=D22989129" target="_blank" rel="sponsored nofollow noopener"><span class="tripcom-tag">Flight inspiration</span><strong>London to New York</strong><span>Explore flight options for this route ↗</span></a>
+</div>
+<div class="tripcom-widget-grid">
+<article class="tripcom-widget-card"><h3>Worldwide travel ideas</h3><iframe title="Worldwide travel ideas" src="https://www.trip.com/partners/widgets/SB22809418?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_banner_homepage" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>Flight offers</h3><iframe title="Flight offers" src="https://www.trip.com/partners/widgets/SB22809369?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_banner_flights" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>Hotel offers</h3><iframe title="Hotel offers" src="https://www.trip.com/partners/widgets/SB22809432?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_banner_hotels" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>Tours and attractions</h3><iframe title="Tours and attractions" src="https://www.trip.com/partners/widgets/SB22809467?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_banner_attractions" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>Hotel ideas in London</h3><iframe title="London hotel ideas" src="https://www.trip.com/partners/widgets/DB22809586?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_dynamic_hotels" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>More flight ideas</h3><iframe title="More flight ideas" src="https://www.trip.com/partners/widgets/DB22809614?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_dynamic_flights" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>Hotel ideas in Paris</h3><iframe title="Paris hotel ideas" src="https://www.trip.com/partners/widgets/DB22809712?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_dynamic_hotels_paris" loading="lazy" scrolling="no"></iframe></article>
+<article class="tripcom-widget-card"><h3>Train offers</h3><iframe title="Train offers" src="https://www.trip.com/partners/widgets/DB22809810?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_dynamic_trains" loading="lazy" scrolling="no"></iframe></article>
+</div>
+<p class="tripcom-disclosure">Some booking links may earn Fly Home Safari a commission. Booking terms and availability are confirmed by the travel provider.</p>
+</div>
+</section>
+
 <section class="content" id="destinations" aria-labelledby="destinationsHeading"><div class="wrap">
 <div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little wonder is waiting</div><h2 id="destinationsHeading">Find a place to fall in love with</h2><p>Beautiful places, unforgettable moments and journeys that stay with you.</p></div><div class="destination-controls" role="group" aria-label="Destination carousel controls"><button type="button" id="destinationPrev" aria-label="Previous destinations">‹</button><button type="button" id="destinationNext" aria-label="Next destinations">›</button></div></div>
 <div class="destination-showcase"><div class="destinations" id="destinationCarousel" role="region" aria-label="Featured travel destinations" tabindex="0">
