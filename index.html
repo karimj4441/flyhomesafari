@@ -435,37 +435,31 @@ footer a{color:#fff!important}
 .contact .contact-note{background:#dfe6eb!important;color:#34495a!important;border:1px solid #d1dbe2!important;box-shadow:0 2px 10px rgba(32,50,71,.06)}
 .contact .contact-note:hover{background:#d5dfe6!important}
 
-/* Mobile-only full-screen Trip.com hotel search; desktop layout remains unchanged. */
-.tripcom-mobile-expand{display:none}
-.tripcom-fullscreen[hidden]{display:none!important}
+/* Mobile hotel search follows the approved, touch-friendly booking layout. */
+.hotel-mobile-form{display:none}
 @media(max-width:650px){
-  /* The inline partner widget is clipped on narrow phones; use the full-screen search instead. */
-  #hotelForm .tripcom-search-frame{display:none}
-  #hotelForm .tripcom-search-card{padding:14px}
-  #hotelForm .tripcom-mobile-expand{
-    display:block;width:100%;min-height:54px;margin:0;padding:16px 18px;
-    border:0;border-radius:10px;background:#174b72;color:#fff;
-    font-size:16px;font-weight:800;line-height:1.3;text-align:center;cursor:pointer
+  #hotelForm .hotel-desktop-widget{display:none}
+  #hotelForm .hotel-mobile-form{display:grid;gap:16px;padding:10px 4px 4px}
+  .hotel-form-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .hotel-form-field label{font-size:13px;font-weight:800;color:#65758a}
+  .hotel-form-field input,.hotel-form-field select{
+    width:100%;min-width:0;height:62px;border:1.5px solid #dce5ef;border-radius:14px;
+    background:#fff;color:#203247;padding:0 15px;font:600 16px Arial,Helvetica,sans-serif;
+    appearance:auto
   }
-  .tripcom-fullscreen{
-    position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;
-    width:100%;height:100vh;height:100dvh;overflow:hidden;
-    padding-bottom:env(safe-area-inset-bottom)
+  .hotel-form-field input::placeholder{color:#9aa6b5;font-weight:500}
+  .hotel-date-row,.hotel-guest-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .hotel-mobile-submit{
+    width:100%;min-height:66px;border:0;border-radius:14px;background:#285b9f;color:#fff;
+    font-size:20px;font-weight:800;cursor:pointer;margin-top:2px
   }
-  .tripcom-fullscreen-bar{
-    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
-    padding:12px 15px;padding-top:max(12px,env(safe-area-inset-top));
-    background:#fff;border-bottom:1px solid #e3e8ed;color:#20352f
-  }
-  .tripcom-fullscreen-bar button{
-    border:0;border-radius:8px;min-height:44px;padding:10px 15px;
-    background:#174b72;color:#fff;font-weight:700
-  }
-  .tripcom-fullscreen iframe{
-    display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;border:0;
-    overscroll-behavior:contain
-  }
-  body.tripcom-modal-open{overflow:hidden}
+  .hotel-mobile-submit:active{transform:translateY(1px)}
+  #travel-offers .tripcom-search-frame{display:none}
+  #travel-offers .tripcom-search-card:after{content:"Use the Hotels search above to choose your destination, dates and guests.";display:block;color:#65758a;font-size:13px;padding:5px 3px}
+}
+@media(max-width:360px){
+  .hotel-date-row,.hotel-guest-row{gap:8px}
+  .hotel-form-field input,.hotel-form-field select{padding:0 10px;font-size:15px}
 }
 </style>
 </head>
@@ -506,15 +500,22 @@ footer a{color:#fff!important}
   <h2>Find your place to stay</h2>
   <p>Search accommodation around the world with our Trip.com booking partner.</p>
 </div>
-<div class="tripcom-search-card" style="margin-top:16px">
-  <div class="tripcom-search-frame">
+<div class="tripcom-search-card hotel-search-shell" style="margin-top:16px">
+  <div class="tripcom-search-frame hotel-desktop-widget">
     <iframe title="Search hotels worldwide with Trip.com" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_main_hotel_search" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <button type="button" class="tripcom-mobile-expand" id="tripcomMobileExpand" aria-haspopup="dialog">Search hotels</button>
-  <div class="tripcom-fullscreen" id="tripcomFullscreen" hidden role="dialog" aria-modal="true" aria-label="Full-screen Trip.com hotel search">
-    <div class="tripcom-fullscreen-bar"><strong>Hotel search</strong><button type="button" id="tripcomFullscreenClose" aria-label="Close full-screen hotel search">Close ✕</button></div>
-    <iframe title="Full-screen worldwide hotel search with Trip.com" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_main_hotel_search_fullscreen" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  </div>
+  <form class="hotel-mobile-form" id="hotelMobileForm">
+    <div class="hotel-form-field hotel-destination-field"><label for="hotelDestination">Destination</label><input id="hotelDestination" name="destination" type="text" placeholder="Where do you want to stay?" autocomplete="off" required></div>
+    <div class="hotel-date-row">
+      <div class="hotel-form-field"><label for="hotelCheckIn">Check-in</label><input id="hotelCheckIn" name="checkin" type="date" required></div>
+      <div class="hotel-form-field"><label for="hotelCheckOut">Check-out</label><input id="hotelCheckOut" name="checkout" type="date" required></div>
+    </div>
+    <div class="hotel-guest-row">
+      <div class="hotel-form-field"><label for="hotelAdults">Guests</label><select id="hotelAdults" name="adults"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option></select></div>
+      <div class="hotel-form-field"><label for="hotelRooms">Rooms</label><select id="hotelRooms" name="rooms"><option value="1" selected>1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option><option value="5">5 rooms</option></select></div>
+    </div>
+    <button class="hotel-mobile-submit" type="submit">Search hotels</button>
+  </form>
 </div>
 <p class="search-assurance" style="margin:12px 0 0">Choose your destination and travel dates in the search above. Trip.com displays available options and handles booking, payment and confirmation. Fly Home Safari may earn a commission from eligible tracked bookings.</p>
 </div>
@@ -611,16 +612,25 @@ fhs_track_event("fhs_page_ready",{page_type:"homepage"});
 var flightFallback=document.querySelector("#flightWidgetFallback a");if(flightFallback){flightFallback.addEventListener("click",function(){fhs_track_event("fhs_flight_partner_click",{partner:"aviasales",link_type:"fallback"});});}
 (function(){var checkin=document.getElementById("checkin");var checkout=document.getElementById("checkout");if(!checkin||!checkout)return;function localDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}function tomorrowFrom(d){var next=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);next.setDate(next.getDate()+1);return next;}function updateCheckoutMin(){var today=new Date();var minimum=checkin.value?tomorrowFrom(new Date(checkin.value+"T12:00:00")):tomorrowFrom(today);checkin.min=localDate(today);checkout.min=localDate(minimum);if(checkout.value&&checkout.value<checkout.min)checkout.value="";}checkin.addEventListener("change",updateCheckoutMin);updateCheckoutMin();})();
 
-/* Full-screen Trip.com hotel search on mobile only. */
 (function(){
-  var openButton=document.getElementById("tripcomMobileExpand");
-  var closeButton=document.getElementById("tripcomFullscreenClose");
-  var overlay=document.getElementById("tripcomFullscreen");
-  if(!openButton||!closeButton||!overlay)return;
-  function closeSearch(){overlay.hidden=true;document.body.classList.remove("tripcom-modal-open");openButton.focus();}
-  openButton.addEventListener("click",function(){overlay.hidden=false;document.body.classList.add("tripcom-modal-open");closeButton.focus();});
-  closeButton.addEventListener("click",closeSearch);
-  document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!overlay.hidden)closeSearch();});
+  var form=document.getElementById("hotelMobileForm");
+  var checkin=document.getElementById("hotelCheckIn");
+  var checkout=document.getElementById("hotelCheckOut");
+  if(!form||!checkin||!checkout)return;
+  function dateString(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
+  var today=new Date();today.setHours(0,0,0,0);
+  checkin.min=dateString(today);
+  function updateCheckout(){var base=checkin.value?new Date(checkin.value+"T12:00:00"):today;var next=new Date(base);next.setDate(next.getDate()+1);checkout.min=dateString(next);if(checkout.value&&checkout.value<=checkin.value)checkout.value="";}
+  checkin.addEventListener("change",updateCheckout);updateCheckout();
+  form.addEventListener("submit",function(event){
+    event.preventDefault();
+    var destination=document.getElementById("hotelDestination").value.trim();
+    if(!destination){document.getElementById("hotelDestination").focus();return;}
+    if(!checkin.value||!checkout.value||checkout.value<=checkin.value){checkout.setCustomValidity("Choose a check-out date after check-in.");checkout.reportValidity();checkout.addEventListener("change",function(){checkout.setCustomValidity("");},{once:true});return;}
+    var params=new URLSearchParams({city:"0",cityName:destination,checkIn:checkin.value,checkOut:checkout.value,adult:document.getElementById("hotelAdults").value,children:"0",crn:document.getElementById("hotelRooms").value,searchType:"CT",searchValue:destination,Allianceid:"11870293",SID:"339264157",trip_sub1:"fhs_mobile_hotel_form"});
+    fhs_track_event("fhs_hotel_search_submit",{provider:"tripcom",destination:destination,rooms:document.getElementById("hotelRooms").value});
+    window.open("https://www.trip.com/hotels/list?"+params.toString(),"_blank","noopener,noreferrer");
+  });
 })();
 function switchTab(which){var flights=which==="flights";fhs_track_event("fhs_search_tab_view",{search_type:flights?"flights":"hotels"});document.getElementById("flightForm").hidden=!flights;document.getElementById("hotelForm").hidden=flights;document.getElementById("flightTab").classList.toggle("active",flights);document.getElementById("hotelTab").classList.toggle("active",!flights);document.getElementById("flightTab").setAttribute("aria-selected",String(flights));document.getElementById("hotelTab").setAttribute("aria-selected",String(!flights));document.getElementById("flightTab").tabIndex=flights?0:-1;document.getElementById("hotelTab").tabIndex=flights?-1:0;document.getElementById("partnerNotice").classList.remove("show");}
 (function(){var tabs=[document.getElementById("flightTab"),document.getElementById("hotelTab")];tabs.forEach(function(tab,index){tab.tabIndex=index===0?0:-1;tab.addEventListener("keydown",function(event){var next=index;if(event.key==="ArrowRight")next=(index+1)%tabs.length;else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabs.length-1;else return;event.preventDefault();tabs[next].focus();tabs[next].click();});});})();
