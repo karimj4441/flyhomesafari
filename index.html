@@ -227,9 +227,6 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
   #hotelForm .search-actions{gap:12px;margin-top:16px}
   #hotelForm .fineprint{font-size:12px;line-height:1.55}
   #hotelForm .search-btn{min-height:50px;font-size:15px;border-radius:9px}
-  #hotelForm .stay22-panel{padding:16px!important;margin-top:17px!important}
-  #hotelForm .stay22-panel h3{font-size:19px!important;line-height:1.3}
-  #hotelForm .stay22-panel p{font-size:13px;line-height:1.55}
   #hotelAlternatives{overflow-wrap:anywhere;line-height:1.55}
   #hotelAlternatives a{display:inline-block;padding:8px 0;font-weight:700}
 }
@@ -377,18 +374,7 @@ header{box-shadow:0 2px 16px rgba(24,59,50,.08)}
   ]
 }
 </script>
-<!-- Stay22 affiliate monetization script -->
-<script>
-(function (s, t, a, y, twenty, two) {
-  s.Stay22 = s.Stay22 || {};
-  s.Stay22.params = { imaID: '6b29aa85ad340f03bb4efd5a' };
-  twenty = t.createElement(a);
-  two = t.getElementsByTagName(a)[0];
-  twenty.async = 1;
-  twenty.src = y;
-  two.parentNode.insertBefore(twenty, two);
-})(window, document, 'script', 'https://lma.stay22.com/letmeallez.js');
-</script>
+<!-- Hotel search is provided by the Trip.com partner widget in the Hotels tab. -->
 <style>body{background:#171a1f}</style>
 <style>body{background:#171a1f}</style>
 <style>
@@ -482,20 +468,17 @@ footer a{color:#fff!important}
 <div class="journey-next-step"><div><strong>Found a flight? Make the rest of your trip just as easy.</strong><span>Explore accommodation at your destination after comparing your flight options.</span></div><button type="button" id="flightHotelSuggestion">Explore places to stay</button></div>
 </div>
 <div id="hotelForm" role="tabpanel" aria-labelledby="hotelTab" hidden>
-<div class="fields">
-<div class="field"><label for="destination">DESTINATION</label><input id="destination" placeholder="City, hotel or landmark" autocomplete="off" required></div>
-<div class="field"><label for="checkin">CHECK-IN</label><input id="checkin" type="date" required></div>
-<div class="field"><label for="checkout">CHECK-OUT</label><input id="checkout" type="date" required></div>
-<div class="field"><label for="guests">GUESTS</label><select id="guests"><option value="2">2 guests</option><option value="1">1 guest</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option></select></div>
-<div class="field"><label for="rooms">ROOMS</label><select id="rooms"><option value="1">1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4 rooms</option></select></div>
+<div class="flight-search-intro">
+  <div class="flight-search-kicker">HOTELS · WORLDWIDE</div>
+  <h2>Find your place to stay</h2>
+  <p>Search accommodation around the world with our Trip.com booking partner.</p>
 </div>
-<div class="search-actions"><span class="fineprint">Compare accommodation on established booking websites. Prices and availability are confirmed by the booking provider.</span><button class="search-btn" id="hotelSearchButton" type="button" onclick="searchHotels();return false;">Search hotels&nbsp; →</button></div>
-<div id="hotelAlternatives" class="search-note" role="status" aria-live="polite" hidden></div>
-<div class="stay22-panel" style="margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink)">
-  <div style="font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue)">ACCOMMODATION DISCOVERY</div>
-  <h3 style="margin:8px 0;font-size:22px">Explore places to stay around the world</h3>
-  <p style="margin:0 0 14px;color:var(--muted)">Search a destination, dates and guests above to see Stay22 live accommodation listings, prices and availability in an interactive map-and-list view. Select a property to continue to its booking provider. Eligible bookings are tracked through Fly Home Safari.</p>
+<div class="tripcom-search-card" style="margin-top:16px">
+  <div class="tripcom-search-frame">
+    <iframe title="Search hotels worldwide with Trip.com" src="https://www.trip.com/partners/widgets/S22820716?Allianceid=11870293&amp;SID=339264157&amp;trip_sub1=fhs_main_hotel_search" loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
 </div>
+<p class="search-assurance" style="margin:12px 0 0">Choose your destination and travel dates in the search above. Trip.com displays available options and handles booking, payment and confirmation. Fly Home Safari may earn a commission from eligible tracked bookings.</p>
 </div>
 <div class="search-note" id="partnerNotice" role="status">Choose Flights or Hotels above to continue planning your journey.</div>
 </div>
@@ -572,7 +555,7 @@ footer a{color:#fff!important}
 <div class="section-top"><div><div class="eyebrow" style="color:#0755a5">A little more information</div><h2 id="faqHeading">Frequently asked questions</h2></div><p>Helpful answers before you travel.</p></div>
 <div class="faq-list">
 <details><summary>Can I search for flights on Fly Home Safari?</summary><p>Yes. Our flight search is powered by our travel partner. You can compare available flight options and continue to the partner or airline checkout to complete your booking.</p></details>
-<details><summary>Can I book hotels yet?</summary><p>Yes. Enter your destination, dates, guests and rooms to explore Stay22’s interactive accommodation map and listing options. Select a property to continue to its booking provider, where the provider confirms current prices, availability and booking conditions. Fly Home Safari may earn a commission from eligible bookings made through tracked Stay22 links or map listings, at no extra cost to you; tracking and commissions are not guaranteed.</p></details>
+<details><summary>Can I book hotels yet?</summary><p>Yes. Use the Hotels search to explore accommodation worldwide through Trip.com. Trip.com confirms current prices, availability and booking conditions and handles the booking process. Fly Home Safari may earn a commission from eligible tracked bookings at no extra cost to you.</p></details>
 <details><summary>Does Fly Home Safari serve international travellers?</summary><p>Yes. Fly Home Safari is designed for international travellers searching for journeys between destinations around the world.</p></details>
 <details><summary>Who handles payment and ticket confirmation?</summary><p>When you choose a flight offer, the partner or airline handles its checkout and booking confirmation. Please review the provider's fare rules, baggage allowance and change or refund conditions before paying.</p></details>
 <details><summary>How can I get help?</summary><p>Start with our <a href="/more-help.html">More Help page</a> for quick guidance. If you still need assistance, email our customer support team at <a href="mailto:support@flyhomesafari.com">support@flyhomesafari.com</a>.</p></details>
@@ -593,185 +576,11 @@ function switchTab(which){var flights=which==="flights";fhs_track_event("fhs_sea
 (function(){var tabs=[document.getElementById("flightTab"),document.getElementById("hotelTab")];tabs.forEach(function(tab,index){tab.tabIndex=index===0?0:-1;tab.addEventListener("keydown",function(event){var next=index;if(event.key==="ArrowRight")next=(index+1)%tabs.length;else if(event.key==="ArrowLeft")next=(index+tabs.length-1)%tabs.length;else if(event.key==="Home")next=0;else if(event.key==="End")next=tabs.length-1;else return;event.preventDefault();tabs[next].focus();tabs[next].click();});});})();
 function showPartnerNotice(){switchTab("hotels");document.getElementById("partnerNotice").textContent="Holiday packages are not available through this search yet. You can still compare flights and open hotel searches with our booking partners.";document.getElementById("partnerNotice").classList.add("show");}
 function searchHotels(){
-var destination=document.getElementById("destination").value.trim();
-var checkin=document.getElementById("checkin").value;
-var checkout=document.getElementById("checkout").value;
-var guests=Number(document.getElementById("guests").value);
-var rooms=Number(document.getElementById("rooms").value);
-var notice=document.getElementById("partnerNotice");
-var panel=document.getElementById("hotelAlternatives");
-panel.hidden=true;
-panel.textContent="";
-function showError(message,field){notice.textContent=message;notice.classList.add("show");if(field)field.focus();}
-if(!destination){showError("Please enter a city, hotel or destination first.",document.getElementById("destination"));return;}
-var today=new Date();var todayText=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
-if(!checkin||checkin<todayText){showError("Please choose a check-in date today or later.",document.getElementById("checkin"));return;}
-if(!checkout||checkout<=checkin){showError("Please choose a check-out date after your check-in date.",document.getElementById("checkout"));return;}
-if(!Number.isInteger(guests)||guests<1||guests>8){showError("Please choose between 1 and 8 guests.",document.getElementById("guests"));return;}
-if(!Number.isInteger(rooms)||rooms<1||rooms>4){showError("Please choose between 1 and 4 rooms.",document.getElementById("rooms"));return;}
-fhs_track_event("fhs_hotel_search",{guest_count:guests,room_count:rooms,search_destination:destination});
-var booking=new URL("https://www.booking.com/searchresults.html");
-booking.searchParams.set("ss",destination);booking.searchParams.set("checkin",checkin);booking.searchParams.set("checkout",checkout);booking.searchParams.set("group_adults",String(guests));booking.searchParams.set("no_rooms",String(rooms));booking.searchParams.set("lang","en-us");
-var expedia=new URL("https://www.expedia.com/Hotels-Search");
-expedia.searchParams.set("destination",destination);expedia.searchParams.set("startDate",checkin);expedia.searchParams.set("endDate",checkout);expedia.searchParams.set("adults",String(guests));expedia.searchParams.set("rooms",String(rooms));
-var startDate=checkin.split("-").map(Number);
-var endDate=checkout.split("-").map(Number);
-var nights=Math.round((Date.UTC(endDate[0],endDate[1]-1,endDate[2])-Date.UTC(startDate[0],startDate[1]-1,startDate[2]))/86400000);
-panel.textContent="";
-var heading=document.createElement("h3");
-heading.className="hotel-results-title";
-heading.textContent="Stay options for "+destination;
-var summary=document.createElement("p");
-summary.className="hotel-results-summary";
-summary.textContent=checkin+" to "+checkout+" · "+nights+" night"+(nights===1?"":"s")+" · "+guests+" guest"+(guests===1?"":"s")+" · "+rooms+" room"+(rooms===1?"":"s");
-var layout=document.createElement("div");
-layout.className="hotel-live-layout";
-var listWrap=document.createElement("section");
-listWrap.className="hotel-live-list";
-var listHeading=document.createElement("h4");
-listHeading.textContent="Available places to stay";
-var listFrame=document.createElement("iframe");
-listFrame.title="Hotel and accommodation results for "+destination;
-listFrame.loading="lazy";
-listFrame.referrerPolicy="strict-origin-when-cross-origin";
-var listUrl=new URL("https://www.stay22.com/embed/gm");
-listUrl.searchParams.set("aid","flyhomesafari");
-listUrl.searchParams.set("address",destination);
-listUrl.searchParams.set("checkin",checkin);
-listUrl.searchParams.set("checkout",checkout);
-listUrl.searchParams.set("adults",String(guests));
-listUrl.searchParams.set("rooms",String(rooms));
-listUrl.searchParams.set("viewmode","listview");
-listUrl.searchParams.set("campaign","flyhomesafari_hotel_list");
-listFrame.src=listUrl.toString();
-listWrap.appendChild(listHeading);
-listWrap.appendChild(listFrame);
-var mapWrap=document.createElement("section");
-mapWrap.className="hotel-live-map-wrap";
-var mapToggle=document.createElement("button");
-mapToggle.type="button";
-mapToggle.className="hotel-map-toggle";
-mapToggle.setAttribute("aria-expanded","false");
-mapToggle.textContent="⌖ Explore map";
-var mapPanel=document.createElement("div");
-mapPanel.className="hotel-map-panel";
-mapPanel.hidden=true;
-var mapHeading=document.createElement("h4");
-mapHeading.textContent="Explore "+destination;
-var mapClose=document.createElement("button");
-mapClose.type="button";
-mapClose.className="hotel-map-close";
-mapClose.textContent="Close map";
-var mapFrame=document.createElement("iframe");
-mapFrame.title="Interactive accommodation map for "+destination;
-mapFrame.loading="lazy";
-mapFrame.referrerPolicy="strict-origin-when-cross-origin";
-var mapUrl=new URL("https://www.stay22.com/embed/gm");
-mapUrl.searchParams.set("aid","flyhomesafari");
-mapUrl.searchParams.set("address",destination);
-mapUrl.searchParams.set("checkin",checkin);
-mapUrl.searchParams.set("checkout",checkout);
-mapUrl.searchParams.set("adults",String(guests));
-mapUrl.searchParams.set("rooms",String(rooms));
-mapUrl.searchParams.set("viewmode","map");
-mapUrl.searchParams.set("campaign","flyhomesafari_hotel_map");
-mapToggle.addEventListener("click",function(){
-  var opening=mapPanel.hidden;
-  mapPanel.hidden=!opening;
-  mapToggle.setAttribute("aria-expanded",String(opening));
-  mapToggle.textContent=opening?"⌖ Hide map":"⌖ Explore map";
-  if(opening&&!mapFrame.src)mapFrame.src=mapUrl.toString();
-});
-mapClose.addEventListener("click",function(){
-  mapPanel.hidden=true;
-  mapToggle.setAttribute("aria-expanded","false");
-  mapToggle.textContent="⌖ Explore map";
-});
-mapPanel.appendChild(mapHeading);
-mapPanel.appendChild(mapClose);
-mapPanel.appendChild(mapFrame);
-mapWrap.appendChild(mapToggle);
-mapWrap.appendChild(mapPanel);
-layout.appendChild(listWrap);
-layout.appendChild(mapWrap);
-var disclosure=document.createElement("small");
-disclosure.className="hotel-results-disclosure";
-disclosure.textContent="Live accommodation listings, prices and availability are supplied by Stay22 and its booking partners. Select a property to continue to its booking provider. Prices, taxes and booking conditions are confirmed by the provider. Fly Home Safari may earn a commission on eligible tracked bookings.";
-var fallback=document.createElement("section");
-fallback.className="hotel-fallback";
-var fallbackHeading=document.createElement("h4");
-fallbackHeading.textContent="Still looking? Explore more booking options";
-var fallbackIntro=document.createElement("p");
-fallbackIntro.textContent="If you have not found the right stay above, you can also search these external booking websites.";
-var providers=document.createElement("div");
-providers.className="hotel-provider-grid";
-function addProvider(name,description,url){
-  var link=document.createElement("a");
-  link.className="hotel-provider";
-  link.href=url;
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-  var label=document.createElement("strong");
-  label.textContent=name;
-  var detail=document.createElement("span");
-  detail.textContent=description;
-  var action=document.createElement("span");
-  action.className="hotel-provider-action";
-  action.textContent="Open search ↗";
-  link.appendChild(label);link.appendChild(detail);link.appendChild(action);
-  link.addEventListener("click",function(){fhs_track_event("fhs_hotel_provider_click",{partner:name.toLowerCase().replace(/[^a-z0-9]+/g,"_"),link_type:"fallback"});});
-   providers.appendChild(link);
+  switchTab("hotels");
+  var widget=document.querySelector("#hotelForm .tripcom-search-frame iframe");
+  if(widget&&widget.contentWindow){widget.contentWindow.focus();}
+  fhs_track_event("fhs_hotel_search_opened",{provider:"tripcom"});
 }
-var bookingAffiliate=new URL("https://www.stay22.com/allez/booking");
-bookingAffiliate.searchParams.set("aid","flyhomesafari");
-bookingAffiliate.searchParams.set("address",destination);
-bookingAffiliate.searchParams.set("checkin",checkin);
-bookingAffiliate.searchParams.set("checkout",checkout);
-bookingAffiliate.searchParams.set("adults",String(guests));
-bookingAffiliate.searchParams.set("campaign","flyhomesafari_hotel_fallback_booking");
-bookingAffiliate.searchParams.set("lang","en");
-var expediaAffiliate=new URL("https://www.stay22.com/allez/expedia");
-expediaAffiliate.searchParams.set("aid","flyhomesafari");
-expediaAffiliate.searchParams.set("address",destination);
-expediaAffiliate.searchParams.set("checkin",checkin);
-expediaAffiliate.searchParams.set("checkout",checkout);
-expediaAffiliate.searchParams.set("adults",String(guests));
-expediaAffiliate.searchParams.set("campaign","flyhomesafari_hotel_fallback_expedia");
-expediaAffiliate.searchParams.set("lang","en");
-addProvider("Booking.com","Search more accommodation options",bookingAffiliate.href);
-addProvider("Expedia","Explore additional hotels and stays",expediaAffiliate.href);
-fallback.appendChild(fallbackHeading);
-fallback.appendChild(fallbackIntro);
-fallback.appendChild(providers);
-var topbar=document.createElement("div");topbar.className="hotel-results-topbar";var backButton=document.createElement("button");backButton.type="button";backButton.className="hotel-results-back";backButton.textContent="← Back to search";backButton.addEventListener("click",function(){panel.hidden=true;mapPanel.hidden=true;mapToggle.setAttribute("aria-expanded","false");mapToggle.textContent="⌖ Explore map";document.getElementById("booking").scrollIntoView({behavior:"smooth",block:"start"});});topbar.appendChild(backButton);
-panel.appendChild(topbar);
-panel.appendChild(heading);
-panel.appendChild(summary);
-panel.appendChild(layout);
-panel.appendChild(disclosure);
-panel.appendChild(fallback);
-panel.hidden=false;panel.classList.add("show");notice.classList.remove("show");fhs_track_event("fhs_hotel_results_displayed",{guest_count:guests,room_count:rooms,provider:"stay22"});
-}
-
-/* Bind hotel search directly and provide visible feedback if it fails. */
-(function(){
-  var button=document.getElementById("hotelSearchButton");
-  if(!button)return;
-  button.onclick=function(event){
-    if(event)event.preventDefault();
-    try{
-      searchHotels();
-    }catch(error){
-      var notice=document.getElementById("partnerNotice");
-      if(notice){
-        notice.textContent="Hotel search could not be prepared. Please refresh the page and try again.";
-        notice.classList.add("show");
-      }
-      console.error("Fly Home Safari hotel search error:",error);
-    }
-    return false;
-  };
-})();
 
 function setFlightDestination(place){document.getElementById("flightHotelSuggestion").setAttribute("data-destination",place);var banner=document.getElementById("selectedFlightDestination");banner.hidden=false;banner.textContent="DESTINATION SELECTED: "+place;document.getElementById("flightSearchHeading").textContent="Find flights to "+place;var intro=document.querySelector(".flight-search-intro p");if(intro)intro.textContent="Your destination is "+place+". Confirm it in the flight search, then enter your departure city and travel dates.";var root=document.getElementById("tpwl-search");function applyDestination(){var fields=root?root.querySelectorAll("input,select"):[];var candidates=Array.from(fields).filter(function(field){var hint=((field.getAttribute("placeholder")||"")+" "+(field.getAttribute("aria-label")||"")+" "+(field.name||"")+" "+(field.id||"")).toLowerCase();return /destination|arrival|\bto\b/.test(hint)&&!/from|departure|origin/.test(hint);});if(!candidates.length)return false;var field=candidates[0];field.value=place;field.dispatchEvent(new Event("input",{bubbles:true}));field.dispatchEvent(new Event("change",{bubbles:true}));return true;}if(!applyDestination()&&root&&window.MutationObserver){var observer=new MutationObserver(function(){if(applyDestination())observer.disconnect();});observer.observe(root,{childList:true,subtree:true});window.setTimeout(function(){observer.disconnect();},12000);}document.getElementById("suggestionNote").textContent="Destination selected: "+place+". Please confirm the destination in the flight search and complete your departure city and dates.";}
 var destinationGuides={
@@ -792,10 +601,10 @@ function updateSeasonalBanner(){var title=document.getElementById("seasonalTitle
 
 document.getElementById("destinationPrev").addEventListener("click",function(){document.getElementById("destinationCarousel").scrollBy({left:-320,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 document.getElementById("destinationNext").addEventListener("click",function(){document.getElementById("destinationCarousel").scrollBy({left:320,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
-document.getElementById("destinationHotelLink").addEventListener("click",function(){var place=document.getElementById("destinationPageTitle").textContent.replace(/ holiday ideas$/,"");switchTab("hotels");document.getElementById("destination").value=place;document.getElementById("partnerNotice").textContent="Your destination is ready. Add your dates and guests, then open a booking search. Some eligible links may be optimized by Stay22 and include affiliate tracking; tracking and commissions are not guaranteed.";document.getElementById("partnerNotice").classList.add("show");});
+document.getElementById("destinationHotelLink").addEventListener("click",function(){var place=document.getElementById("destinationPageTitle").textContent.replace(/ holiday ideas$/,"");switchTab("hotels");document.getElementById("destination").value=place;document.getElementById("partnerNotice").textContent="Your destination is ready. Add your dates and guests, then open a booking search. Some eligible links may be provided by Trip.com and may include affiliate tracking; tracking and commissions are not guaranteed.";document.getElementById("partnerNotice").classList.add("show");});
 document.getElementById("flightHotelSuggestion").addEventListener("click",function(){switchTab("hotels");var selectedDestination=this.getAttribute("data-destination");var hotelDestination=document.getElementById("destination");if(selectedDestination)hotelDestination.value=selectedDestination;hotelDestination.focus();document.getElementById("suggestionNote").textContent=selectedDestination?"Destination copied to your hotel search: "+selectedDestination+". Add your dates to continue.":"Enter the destination of your trip in the hotel search to continue planning your stay.";});
 document.getElementById("destinationBack").addEventListener("click",function(){document.getElementById("destinationPage").hidden=true;history.replaceState(null,"","#destinations");document.getElementById("destinations").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
-document.querySelectorAll("[data-trip]").forEach(function(card){card.addEventListener("click",function(){var kind=card.getAttribute("data-trip");switchTab(kind);if(kind==="hotels"){var dest=card.getAttribute("data-hotel-destination");if(dest){document.getElementById("destination").value=dest;}showPartnerNotice();document.getElementById("partnerNotice").textContent="Add your travel dates and guests, then open a booking search. Some eligible links may be optimized by Stay22 and include affiliate tracking; tracking and commissions are not guaranteed.";}else{document.getElementById("suggestionNote").textContent="Start with the worldwide flight search above and choose your departure and destination.";}});});
+document.querySelectorAll("[data-trip]").forEach(function(card){card.addEventListener("click",function(){var kind=card.getAttribute("data-trip");switchTab(kind);if(kind==="hotels"){var dest=card.getAttribute("data-hotel-destination");if(dest){document.getElementById("destination").value=dest;}showPartnerNotice();document.getElementById("partnerNotice").textContent="Add your travel dates and guests, then open a booking search. Some eligible links may be provided by Trip.com and may include affiliate tracking; tracking and commissions are not guaranteed.";}else{document.getElementById("suggestionNote").textContent="Start with the worldwide flight search above and choose your departure and destination.";}});});
 function openFlightPartner(){window.open("https://aviasales.tpm.li/747Cp28D","_blank","noopener,noreferrer");}
 (function(){var params=new URLSearchParams(window.location.search);var hotel=params.get("hotel");var flight=params.get("flight");if(hotel){var field=document.getElementById("destination");if(field){field.value=hotel;switchTab("hotels");var notice=document.getElementById("partnerNotice");notice.textContent="Hotel destination selected: "+hotel+". Add your check-in and check-out dates and guests, then compare the available direct booking options.";notice.classList.add("show");}return;}if(flight){switchTab("flights");setFlightDestination(flight);}})();
 </script>
